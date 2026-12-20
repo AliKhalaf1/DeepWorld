@@ -1,0 +1,2 @@
+21:53:07  Run folder: D:\Projects\nn_project\deepworld\runs\deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42
+21:53:10  ICEWS05-15: 10488 entities, 251 relations, days train/valid/test = 3243/404/370

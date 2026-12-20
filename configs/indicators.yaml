@@ -1,0 +1,30 @@
+# Catalogue of economic indicators. Experiments pick from this list by name or by group.
+#
+# source:     wdi = World Bank WDI (yearly, current vintage)
+#             weo = IMF WEO Historical Forecasts (as published in each Spring/Fall edition)
+#             imf = IMF monthly statistics (successors of IFS: CPI, ER, IL datasets)
+# lag_months: a value for period P becomes usable on the 1st day of the month that comes
+#             `lag_months` months after the month following P's end.
+#             yearly 2016, lag 12 -> usable from 2018-01-01;  monthly 2018-01, lag 2 -> from 2018-04-01
+#             WEO editions instead use their release rule (Spring: Apr 30, Fall: Oct 31 of the edition year).
+# transform:  none | log | slog (sign(x) * log(1 + |x|), for heavy-tailed rates)
+# yoy:        imf series given as levels are converted to year-over-year % change before transforming.
+# max_stale:  how many periods old the latest observation may be before it counts as missing.
+
+wdi_gdp_growth:     {group: slow, source: wdi, code: NY.GDP.MKTP.KD.ZG,    lag_months: 12, transform: none, max_stale: 2, label: "GDP growth (annual %)"}
+wdi_gdp_pc_log:     {group: slow, source: wdi, code: NY.GDP.PCAP.KD,       lag_months: 12, transform: log,  max_stale: 2, label: "GDP per capita (constant US$), log"}
+wdi_population_log: {group: slow, source: wdi, code: SP.POP.TOTL,          lag_months: 12, transform: log,  max_stale: 2, label: "Population, log"}
+wdi_inflation:      {group: slow, source: wdi, code: FP.CPI.TOTL.ZG,       lag_months: 12, transform: slog, max_stale: 2, label: "Inflation, consumer prices (annual %)"}
+wdi_unemployment:   {group: slow, source: wdi, code: SL.UEM.TOTL.ZS,       lag_months: 12, transform: none, max_stale: 2, label: "Unemployment (% of labor force, ILO)"}
+wdi_trade_gdp:      {group: slow, source: wdi, code: NE.TRD.GNFS.ZS,       lag_months: 12, transform: log,  max_stale: 2, label: "Trade (% of GDP), log"}
+wdi_fdi_gdp:        {group: slow, source: wdi, code: BX.KLT.DINV.WD.GD.ZS, lag_months: 12, transform: slog, max_stale: 2, label: "FDI net inflows (% of GDP)"}
+wdi_military_gdp:   {group: slow, source: wdi, code: MS.MIL.XPND.GD.ZS,    lag_months: 12, transform: none, max_stale: 2, label: "Military expenditure (% of GDP)"}
+wdi_aid_gni:        {group: slow, source: wdi, code: DT.ODA.ODAT.GN.ZS,    lag_months: 12, transform: slog, max_stale: 2, label: "Net ODA received (% of GNI)"}
+
+weo_gdp_growth:     {group: slow, source: weo, code: ngdp_rpch,   transform: none, label: "WEO real GDP growth, current-year estimate"}
+weo_inflation:      {group: slow, source: weo, code: pcpi_pch,    transform: slog, label: "WEO CPI inflation, current-year estimate"}
+weo_current_account: {group: slow, source: weo, code: bca_gdp_bp6, transform: none, label: "WEO current account (% of GDP), current-year estimate"}
+
+imf_cpi_inflation:  {group: fast, source: imf, dataflow: CPI, key: "CPI._T.YOY_PCH_PA_PT.M", yoy: false, lag_months: 2, transform: slog, max_stale: 6, label: "CPI inflation, y/y %, monthly"}
+imf_fx_depreciation: {group: fast, source: imf, dataflow: ER, key: "XDC_USD.PA_RT.M",        yoy: true,  lag_months: 2, transform: slog, max_stale: 6, label: "Domestic currency per USD, y/y % change, monthly"}
+imf_reserves_growth: {group: fast, source: imf, dataflow: IL, key: "RXF11_REVS.USD.M",       yoy: true,  lag_months: 2, transform: slog, max_stale: 6, label: "Reserves excl. gold (USD), y/y % change, monthly"}

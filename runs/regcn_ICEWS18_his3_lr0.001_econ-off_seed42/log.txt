@@ -1,0 +1,34 @@
+02:48:30  Run folder: D:\Projects\nn_project\deepworld\runs\regcn_ICEWS18_his3_lr0.001_econ-off_seed42
+02:48:32  ICEWS18: 23033 entities, 256 relations, days train/valid/test = 240/30/34
+02:49:21  epoch   0 | loss 481.5323 (ent 7.553 rel 3.914 static 475.0711) | valid ent_raw_mrr 0.1838 | best 0.1838 @ 0 | 43.5s
+02:50:09  epoch   1 | loss 4.8150 (ent 5.490 rel 3.221 static 0.0056) | valid ent_raw_mrr 0.2497 | best 0.2497 @ 1 | 43.5s
+02:50:55  epoch   2 | loss 4.4040 (ent 4.950 rel 3.122 static 0.0027) | valid ent_raw_mrr 0.2724 | best 0.2724 @ 2 | 41.7s
+02:51:41  epoch   3 | loss 4.1904 (ent 4.672 rel 3.061 static 0.0015) | valid ent_raw_mrr 0.2856 | best 0.2856 @ 3 | 41.5s
+02:52:27  epoch   4 | loss 4.0585 (ent 4.504 rel 3.015 static 0.0012) | valid ent_raw_mrr 0.2933 | best 0.2933 @ 4 | 41.6s
+02:53:12  epoch   5 | loss 3.9686 (ent 4.390 rel 2.981 static 0.0010) | valid ent_raw_mrr 0.3007 | best 0.3007 @ 5 | 41.6s
+02:53:58  epoch   6 | loss 3.8981 (ent 4.302 rel 2.952 static 0.0008) | valid ent_raw_mrr 0.3059 | best 0.3059 @ 6 | 41.6s
+02:54:44  epoch   7 | loss 3.8418 (ent 4.232 rel 2.929 static 0.0007) | valid ent_raw_mrr 0.3096 | best 0.3096 @ 7 | 41.6s
+02:55:29  epoch   8 | loss 3.7951 (ent 4.175 rel 2.907 static 0.0006) | valid ent_raw_mrr 0.3123 | best 0.3123 @ 8 | 41.5s
+02:56:15  epoch   9 | loss 3.7556 (ent 4.125 rel 2.891 static 0.0007) | valid ent_raw_mrr 0.3149 | best 0.3149 @ 9 | 41.6s
+02:57:01  epoch  10 | loss 3.7198 (ent 4.082 rel 2.872 static 0.0006) | valid ent_raw_mrr 0.3165 | best 0.3165 @ 10 | 41.5s
+02:57:46  epoch  11 | loss 3.6896 (ent 4.045 rel 2.857 static 0.0007) | valid ent_raw_mrr 0.3187 | best 0.3187 @ 11 | 41.5s
+02:58:32  epoch  12 | loss 3.6613 (ent 4.011 rel 2.844 static 0.0007) | valid ent_raw_mrr 0.3185 | best 0.3187 @ 11 | 41.5s
+02:59:18  epoch  13 | loss 3.6368 (ent 3.981 rel 2.832 static 0.0007) | valid ent_raw_mrr 0.3182 | best 0.3187 @ 11 | 41.5s
+03:00:03  epoch  14 | loss 3.6162 (ent 3.956 rel 2.821 static 0.0007) | valid ent_raw_mrr 0.3198 | best 0.3198 @ 14 | 41.5s
+03:00:49  epoch  15 | loss 3.5944 (ent 3.929 rel 2.810 static 0.0011) | valid ent_raw_mrr 0.3199 | best 0.3199 @ 15 | 41.5s
+03:01:35  epoch  16 | loss 3.5788 (ent 3.910 rel 2.802 static 0.0012) | valid ent_raw_mrr 0.3210 | best 0.3210 @ 16 | 41.5s
+03:02:20  epoch  17 | loss 3.5626 (ent 3.891 rel 2.794 static 0.0010) | valid ent_raw_mrr 0.3206 | best 0.3210 @ 16 | 41.5s
+03:03:06  epoch  18 | loss 3.5462 (ent 3.871 rel 2.784 static 0.0010) | valid ent_raw_mrr 0.3198 | best 0.3210 @ 16 | 41.5s
+03:03:52  epoch  19 | loss 3.5319 (ent 3.853 rel 2.777 static 0.0017) | valid ent_raw_mrr 0.3225 | best 0.3225 @ 19 | 41.5s
+03:04:37  epoch  20 | loss 3.5258 (ent 3.846 rel 2.774 static 0.0011) | valid ent_raw_mrr 0.3208 | best 0.3225 @ 19 | 41.5s
+03:05:23  epoch  21 | loss 3.5123 (ent 3.830 rel 2.766 static 0.0015) | valid ent_raw_mrr 0.3212 | best 0.3225 @ 19 | 41.5s
+03:06:08  epoch  22 | loss 3.5039 (ent 3.820 rel 2.763 static 0.0011) | valid ent_raw_mrr 0.3208 | best 0.3225 @ 19 | 41.5s
+03:06:54  epoch  23 | loss 3.4905 (ent 3.804 rel 2.755 static 0.0013) | valid ent_raw_mrr 0.3212 | best 0.3225 @ 19 | 41.5s
+03:07:40  epoch  24 | loss 3.4790 (ent 3.790 rel 2.749 static 0.0011) | valid ent_raw_mrr 0.3205 | best 0.3225 @ 19 | 41.5s
+03:07:40  early stop: no validation improvement for 5 epochs
+03:07:49  TEST (single_step, best epoch 19):
+ent_raw     MRR  31.15 | H@1  20.60 | H@3  35.41 | H@10  51.90
+ent_filter  MRR  32.70 | H@1  22.60 | H@3  36.77 | H@10  52.50
+03:07:49  TEST (multi_step, best epoch 19):
+ent_raw     MRR  27.87 | H@1  18.02 | H@3  31.50 | H@10  47.02
+ent_filter  MRR  29.12 | H@1  19.59 | H@3  32.69 | H@10  47.61

@@ -1,0 +1,132 @@
+{
+  "run": "deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43",
+  "best_epoch": 23,
+  "best_valid_ent_raw_mrr": 0.3226461112499237,
+  "test": {
+    "single_step": {
+      "ent_raw_mrr": 0.3094504773616791,
+      "ent_raw_hits@1": 0.20321929454803467,
+      "ent_raw_hits@3": 0.3525179326534271,
+      "ent_raw_hits@10": 0.518649697303772,
+      "ent_filter_mrr": 0.3250117301940918,
+      "ent_filter_hits@1": 0.22315067052841187,
+      "ent_filter_hits@3": 0.36600062251091003,
+      "ent_filter_hits@10": 0.5245938301086426,
+      "rel_raw_mrr": 0.4063057005405426,
+      "rel_raw_hits@1": 0.25395095348358154,
+      "rel_raw_hits@3": 0.4735795855522156,
+      "rel_raw_hits@10": 0.7282066941261292,
+      "rel_filter_mrr": 0.45485472679138184,
+      "rel_filter_hits@1": 0.3256433606147766,
+      "rel_filter_hits@3": 0.5074477791786194,
+      "rel_filter_hits@10": 0.7412554621696472
+    },
+    "multi_step": {
+      "ent_raw_mrr": 0.2762768566608429,
+      "ent_raw_hits@1": 0.1785144805908203,
+      "ent_raw_hits@3": 0.31202948093414307,
+      "ent_raw_hits@10": 0.46848320960998535,
+      "ent_filter_mrr": 0.2885623276233673,
+      "ent_filter_hits@1": 0.19377334415912628,
+      "ent_filter_hits@3": 0.32329195737838745,
+      "ent_filter_hits@10": 0.47441720962524414,
+      "rel_raw_mrr": 0.3976832330226898,
+      "rel_raw_hits@1": 0.24828943610191345,
+      "rel_raw_hits@3": 0.45888587832450867,
+      "rel_raw_hits@10": 0.7164698839187622,
+      "rel_filter_mrr": 0.44454923272132874,
+      "rel_filter_hits@1": 0.3177414536476135,
+      "rel_filter_hits@3": 0.4911292791366577,
+      "rel_filter_hits@10": 0.7302452325820923
+    },
+    "single_step_shuffled_at_test": {
+      "ent_raw_mrr": 0.3086344301700592,
+      "ent_raw_hits@1": 0.2027449905872345,
+      "ent_raw_hits@3": 0.35140782594680786,
+      "ent_raw_hits@10": 0.5163084268569946,
+      "ent_filter_mrr": 0.3242489993572235,
+      "ent_filter_hits@1": 0.22284792363643646,
+      "ent_filter_hits@3": 0.36467859148979187,
+      "ent_filter_hits@10": 0.5221213102340698,
+      "rel_raw_mrr": 0.4060540795326233,
+      "rel_raw_hits@1": 0.2536381185054779,
+      "rel_raw_hits@3": 0.4738318920135498,
+      "rel_raw_hits@10": 0.7271167635917664,
+      "rel_filter_mrr": 0.4547513723373413,
+      "rel_filter_hits@1": 0.325512170791626,
+      "rel_filter_hits@3": 0.5074982643127441,
+      "rel_filter_hits@10": 0.7409223914146423
+    },
+    "multi_step_shuffled_at_test": {
+      "ent_raw_mrr": 0.2750932276248932,
+      "ent_raw_hits@1": 0.17834292352199554,
+      "ent_raw_hits@3": 0.3102230429649353,
+      "ent_raw_hits@10": 0.46515288949012756,
+      "ent_filter_mrr": 0.2872346341609955,
+      "ent_filter_hits@1": 0.19347058236598969,
+      "ent_filter_hits@3": 0.32162681221961975,
+      "ent_filter_hits@10": 0.4707639515399933,
+      "rel_raw_mrr": 0.3970450758934021,
+      "rel_raw_hits@1": 0.2473609894514084,
+      "rel_raw_hits@3": 0.45963266491889954,
+      "rel_raw_hits@10": 0.7158845663070679,
+      "rel_filter_mrr": 0.4440649449825287,
+      "rel_filter_hits@1": 0.31690382957458496,
+      "rel_filter_hits@3": 0.4922192096710205,
+      "rel_filter_hits@10": 0.7294480204582214
+    }
+  },
+  "config": {
+    "name": "deepworld",
+    "dataset": "ICEWS18",
+    "data_dir": "datasets",
+    "runs_dir": "runs",
+    "device": "cuda",
+    "seed": 43,
+    "model": {
+      "dim": 200,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "input_dropout": 0.2,
+      "hidden_dropout": 0.2,
+      "feat_dropout": 0.2,
+      "self_loop": true,
+      "layer_norm": true,
+      "use_static": true,
+      "num_bases": 100,
+      "static_weight": 0.5,
+      "angle": 10,
+      "discount": 1
+    },
+    "train": {
+      "history_len": 3,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "grad_norm": 1.0,
+      "epochs": 40,
+      "patience": 5,
+      "task_weight": 0.7,
+      "evaluate_every": 1,
+      "select_metric": "ent_raw_mrr"
+    },
+    "eval": {
+      "history_len": 3,
+      "topk": 0
+    },
+    "econ": {
+      "mode": "on",
+      "groups": [
+        "fast"
+      ],
+      "indicators": [],
+      "hidden": 64,
+      "catalogue": "configs/indicators.yaml",
+      "features_dir": "datasets/features"
+    }
+  },
+  "indicators": [
+    "imf_cpi_inflation",
+    "imf_fx_depreciation",
+    "imf_reserves_growth"
+  ]
+}

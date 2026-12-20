@@ -1,0 +1,141 @@
+{
+  "run": "deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44",
+  "best_epoch": 23,
+  "best_valid_ent_raw_mrr": 0.32405659556388855,
+  "test": {
+    "single_step": {
+      "ent_raw_mrr": 0.31088367104530334,
+      "ent_raw_hits@1": 0.2038954496383667,
+      "ent_raw_hits@3": 0.35452619194984436,
+      "ent_raw_hits@10": 0.5208901166915894,
+      "ent_filter_mrr": 0.3264157772064209,
+      "ent_filter_hits@1": 0.2235543578863144,
+      "ent_filter_hits@3": 0.36784741282463074,
+      "ent_filter_hits@10": 0.5273993611335754,
+      "rel_raw_mrr": 0.4080756902694702,
+      "rel_raw_hits@1": 0.2555454671382904,
+      "rel_raw_hits@3": 0.47533556818962097,
+      "rel_raw_hits@10": 0.730346143245697,
+      "rel_filter_mrr": 0.4558209478855133,
+      "rel_filter_hits@1": 0.32495713233947754,
+      "rel_filter_hits@3": 0.5114340782165527,
+      "rel_filter_hits@10": 0.7439701557159424
+    },
+    "multi_step": {
+      "ent_raw_mrr": 0.27897411584854126,
+      "ent_raw_hits@1": 0.17989706993103027,
+      "ent_raw_hits@3": 0.31732767820358276,
+      "ent_raw_hits@10": 0.472741961479187,
+      "ent_filter_mrr": 0.29145002365112305,
+      "ent_filter_hits@1": 0.19561006128787994,
+      "ent_filter_hits@3": 0.32783329486846924,
+      "ent_filter_hits@10": 0.47774752974510193,
+      "rel_raw_mrr": 0.3996456265449524,
+      "rel_raw_hits@1": 0.24834999442100525,
+      "rel_raw_hits@3": 0.4634675681591034,
+      "rel_raw_hits@10": 0.722403883934021,
+      "rel_filter_mrr": 0.4460146129131317,
+      "rel_filter_hits@1": 0.31539005041122437,
+      "rel_filter_hits@3": 0.4995559751987457,
+      "rel_filter_hits@10": 0.7353920936584473
+    },
+    "single_step_shuffled_at_test": {
+      "ent_raw_mrr": 0.30189982056617737,
+      "ent_raw_hits@1": 0.19794127345085144,
+      "ent_raw_hits@3": 0.34358665347099304,
+      "ent_raw_hits@10": 0.5070642828941345,
+      "ent_filter_mrr": 0.3164931833744049,
+      "ent_filter_hits@1": 0.2164698839187622,
+      "ent_filter_hits@3": 0.3565748333930969,
+      "ent_filter_hits@10": 0.5129882097244263,
+      "rel_raw_mrr": 0.4067898392677307,
+      "rel_raw_hits@1": 0.25498032569885254,
+      "rel_raw_hits@3": 0.47290343046188354,
+      "rel_raw_hits@10": 0.728277325630188,
+      "rel_filter_mrr": 0.4548705518245697,
+      "rel_filter_hits@1": 0.3252195119857788,
+      "rel_filter_hits@3": 0.5070239305496216,
+      "rel_filter_hits@10": 0.741992175579071
+    },
+    "multi_step_shuffled_at_test": {
+      "ent_raw_mrr": 0.27023550868034363,
+      "ent_raw_hits@1": 0.17436674237251282,
+      "ent_raw_hits@3": 0.3066202402114868,
+      "ent_raw_hits@10": 0.45702898502349854,
+      "ent_filter_mrr": 0.28182974457740784,
+      "ent_filter_hits@1": 0.18893934786319733,
+      "ent_filter_hits@3": 0.3169744908809662,
+      "ent_filter_hits@10": 0.4618629515171051,
+      "rel_raw_mrr": 0.3976125419139862,
+      "rel_raw_hits@1": 0.24707841873168945,
+      "rel_raw_hits@3": 0.46078312397003174,
+      "rel_raw_hits@10": 0.7173478603363037,
+      "rel_filter_mrr": 0.44408154487609863,
+      "rel_filter_hits@1": 0.31460288166999817,
+      "rel_filter_hits@3": 0.4948834478855133,
+      "rel_filter_hits@10": 0.7311736941337585
+    }
+  },
+  "config": {
+    "name": "deepworld",
+    "dataset": "ICEWS18",
+    "data_dir": "datasets",
+    "runs_dir": "runs",
+    "device": "cuda",
+    "seed": 44,
+    "model": {
+      "dim": 200,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "input_dropout": 0.2,
+      "hidden_dropout": 0.2,
+      "feat_dropout": 0.2,
+      "self_loop": true,
+      "layer_norm": true,
+      "use_static": true,
+      "num_bases": 100,
+      "static_weight": 0.5,
+      "angle": 10,
+      "discount": 1
+    },
+    "train": {
+      "history_len": 3,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "grad_norm": 1.0,
+      "epochs": 40,
+      "patience": 5,
+      "task_weight": 0.7,
+      "evaluate_every": 1,
+      "select_metric": "ent_raw_mrr"
+    },
+    "eval": {
+      "history_len": 3,
+      "topk": 0
+    },
+    "econ": {
+      "mode": "on",
+      "groups": [
+        "slow"
+      ],
+      "indicators": [],
+      "hidden": 64,
+      "catalogue": "configs/indicators.yaml",
+      "features_dir": "datasets/features"
+    }
+  },
+  "indicators": [
+    "wdi_gdp_growth",
+    "wdi_gdp_pc_log",
+    "wdi_population_log",
+    "wdi_inflation",
+    "wdi_unemployment",
+    "wdi_trade_gdp",
+    "wdi_fdi_gdp",
+    "wdi_military_gdp",
+    "wdi_aid_gni",
+    "weo_gdp_growth",
+    "weo_inflation",
+    "weo_current_account"
+  ]
+}

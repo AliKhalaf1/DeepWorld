@@ -1,0 +1,48 @@
+{
+  "name": "deepworld",
+  "dataset": "ICEWS18",
+  "data_dir": "datasets",
+  "runs_dir": "runs",
+  "device": "cuda",
+  "seed": 43,
+  "model": {
+    "dim": 200,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "input_dropout": 0.2,
+    "hidden_dropout": 0.2,
+    "feat_dropout": 0.2,
+    "self_loop": true,
+    "layer_norm": true,
+    "use_static": true,
+    "num_bases": 100,
+    "static_weight": 0.5,
+    "angle": 10,
+    "discount": 1
+  },
+  "train": {
+    "history_len": 3,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "grad_norm": 1.0,
+    "epochs": 40,
+    "patience": 5,
+    "task_weight": 0.7,
+    "evaluate_every": 1,
+    "select_metric": "ent_raw_mrr"
+  },
+  "eval": {
+    "history_len": 3,
+    "topk": 0
+  },
+  "econ": {
+    "mode": "on",
+    "groups": [
+      "fast"
+    ],
+    "indicators": [],
+    "hidden": 64,
+    "catalogue": "configs/indicators.yaml",
+    "features_dir": "datasets/features"
+  }
+}

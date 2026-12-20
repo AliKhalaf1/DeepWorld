@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Large data (downloadable / regenerable)
+datasets/
+
+# Model weights — keep configs, logs and metrics from runs
+runs/**/checkpoint.pt
+*.pt
+*.pth
+*.ckpt

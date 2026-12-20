@@ -1,0 +1,92 @@
+{
+  "run": "regcn_ICEWS18_his3_lr0.001_econ-off_seed44",
+  "best_epoch": 25,
+  "best_valid_ent_raw_mrr": 0.32295653223991394,
+  "test": {
+    "single_step": {
+      "ent_raw_mrr": 0.3093719184398651,
+      "ent_raw_hits@1": 0.20278535783290863,
+      "ent_raw_hits@3": 0.3532949984073639,
+      "ent_raw_hits@10": 0.5177919268608093,
+      "ent_filter_mrr": 0.32494813203811646,
+      "ent_filter_hits@1": 0.22250479459762573,
+      "ent_filter_hits@3": 0.36721163988113403,
+      "ent_filter_hits@10": 0.5234130620956421,
+      "rel_raw_mrr": 0.407786101102829,
+      "rel_raw_hits@1": 0.2557271122932434,
+      "rel_raw_hits@3": 0.4749217927455902,
+      "rel_raw_hits@10": 0.7284690737724304,
+      "rel_filter_mrr": 0.4557643532752991,
+      "rel_filter_hits@1": 0.32544153928756714,
+      "rel_filter_hits@3": 0.5103744268417358,
+      "rel_filter_hits@10": 0.7417095899581909
+    },
+    "multi_step": {
+      "ent_raw_mrr": 0.2792287766933441,
+      "ent_raw_hits@1": 0.1800282597541809,
+      "ent_raw_hits@3": 0.3179433047771454,
+      "ent_raw_hits@10": 0.4738823473453522,
+      "ent_filter_mrr": 0.2920762002468109,
+      "ent_filter_hits@1": 0.19595317542552948,
+      "ent_filter_hits@3": 0.3295186161994934,
+      "ent_filter_hits@10": 0.47863560914993286,
+      "rel_raw_mrr": 0.39842718839645386,
+      "rel_raw_hits@1": 0.24900595843791962,
+      "rel_raw_hits@3": 0.46106570959091187,
+      "rel_raw_hits@10": 0.7168533802032471,
+      "rel_filter_mrr": 0.44409361481666565,
+      "rel_filter_hits@1": 0.31490564346313477,
+      "rel_filter_hits@3": 0.4950953722000122,
+      "rel_filter_hits@10": 0.7307296395301819
+    }
+  },
+  "config": {
+    "name": "regcn",
+    "dataset": "ICEWS18",
+    "data_dir": "datasets",
+    "runs_dir": "runs",
+    "device": "cuda",
+    "seed": 44,
+    "model": {
+      "dim": 200,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "input_dropout": 0.2,
+      "hidden_dropout": 0.2,
+      "feat_dropout": 0.2,
+      "self_loop": true,
+      "layer_norm": true,
+      "use_static": true,
+      "num_bases": 100,
+      "static_weight": 0.5,
+      "angle": 10,
+      "discount": 1
+    },
+    "train": {
+      "history_len": 3,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "grad_norm": 1.0,
+      "epochs": 40,
+      "patience": 5,
+      "task_weight": 0.7,
+      "evaluate_every": 1,
+      "select_metric": "ent_raw_mrr"
+    },
+    "eval": {
+      "history_len": 3,
+      "topk": 0
+    },
+    "econ": {
+      "mode": "off",
+      "groups": [
+        "slow",
+        "fast"
+      ],
+      "indicators": [],
+      "hidden": 64,
+      "catalogue": "configs/indicators.yaml",
+      "features_dir": "datasets/features"
+    }
+  }
+}

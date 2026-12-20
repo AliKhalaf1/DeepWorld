@@ -1,0 +1,24 @@
+11:32:53  Run folder: D:\Projects\nn_project\deepworld\runs\regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+11:32:56  ICEWS05-15: 10488 entities, 251 relations, days train/valid/test = 3243/404/370
+11:37:28  epoch   0 | loss 34.1967 (ent 4.196 rel 3.289 static 30.2726) | valid ent_raw_mrr 0.4409 | best 0.4409 @ 0 | 261.6s
+11:41:58  epoch   1 | loss 3.3078 (ent 3.388 rel 3.075 static 0.0136) | valid ent_raw_mrr 0.4631 | best 0.4631 @ 1 | 261.4s
+11:46:28  epoch   2 | loss 3.1582 (ent 3.215 rel 3.015 static 0.0032) | valid ent_raw_mrr 0.4699 | best 0.4699 @ 2 | 261.4s
+11:50:58  epoch   3 | loss 3.0873 (ent 3.125 rel 2.979 static 0.0057) | valid ent_raw_mrr 0.4751 | best 0.4751 @ 3 | 261.4s
+11:55:28  epoch   4 | loss 3.0305 (ent 3.061 rel 2.953 static 0.0019) | valid ent_raw_mrr 0.4771 | best 0.4771 @ 4 | 261.4s
+11:59:59  epoch   5 | loss 2.9963 (ent 3.017 rel 2.935 static 0.0038) | valid ent_raw_mrr 0.4784 | best 0.4784 @ 5 | 261.5s
+12:04:29  epoch   6 | loss 2.9643 (ent 2.981 rel 2.920 static 0.0012) | valid ent_raw_mrr 0.4813 | best 0.4813 @ 6 | 261.4s
+12:08:59  epoch   7 | loss 2.9420 (ent 2.950 rel 2.909 static 0.0046) | valid ent_raw_mrr 0.4800 | best 0.4813 @ 6 | 261.3s
+12:13:29  epoch   8 | loss 2.9196 (ent 2.927 rel 2.898 static 0.0009) | valid ent_raw_mrr 0.4814 | best 0.4814 @ 8 | 261.3s
+12:17:59  epoch   9 | loss 2.9027 (ent 2.906 rel 2.889 static 0.0021) | valid ent_raw_mrr 0.4819 | best 0.4819 @ 9 | 261.4s
+12:22:29  epoch  10 | loss 2.8869 (ent 2.887 rel 2.882 static 0.0012) | valid ent_raw_mrr 0.4817 | best 0.4819 @ 9 | 261.5s
+12:27:00  epoch  11 | loss 2.8740 (ent 2.871 rel 2.875 static 0.0019) | valid ent_raw_mrr 0.4813 | best 0.4819 @ 9 | 261.7s
+12:31:30  epoch  12 | loss 2.8616 (ent 2.857 rel 2.869 static 0.0010) | valid ent_raw_mrr 0.4791 | best 0.4819 @ 9 | 261.4s
+12:36:00  epoch  13 | loss 2.8504 (ent 2.844 rel 2.863 static 0.0004) | valid ent_raw_mrr 0.4810 | best 0.4819 @ 9 | 261.4s
+12:40:30  epoch  14 | loss 2.8406 (ent 2.832 rel 2.859 static 0.0003) | valid ent_raw_mrr 0.4804 | best 0.4819 @ 9 | 261.3s
+12:40:30  early stop: no validation improvement for 5 epochs
+12:40:47  TEST (single_step, best epoch 9):
+ent_raw     MRR  46.48 | H@1  35.15 | H@3  52.80 | H@10  67.93
+ent_filter  MRR  47.72 | H@1  37.09 | H@3  53.39 | H@10  68.08
+12:40:47  TEST (multi_step, best epoch 9):
+ent_raw     MRR  37.68 | H@1  26.84 | H@3  42.49 | H@10  58.82
+ent_filter  MRR  38.58 | H@1  28.27 | H@3  42.96 | H@10  59.01

@@ -1,0 +1,132 @@
+2026-12-20 02:48:28  [1/21] start: regcn_ICEWS18_his3_lr0.001_econ-off_seed42
+2026-12-20 03:08:04  [1/21] finished in 19.6 min: regcn_ICEWS18_his3_lr0.001_econ-off_seed42
+2026-12-20 03:08:04  [2/21] start: regcn_ICEWS18_his3_lr0.001_econ-off_seed43
+2026-12-20 03:33:48  [2/21] finished in 25.7 min: regcn_ICEWS18_his3_lr0.001_econ-off_seed43
+2026-12-20 03:33:48  [3/21] start: regcn_ICEWS18_his3_lr0.001_econ-off_seed44
+2026-12-20 03:56:55  [3/21] finished in 23.1 min: regcn_ICEWS18_his3_lr0.001_econ-off_seed44
+2026-12-20 03:56:55  [4/21] start: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 04:19:38  [4/21] finished in 22.7 min: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 04:19:38  [5/21] start: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 04:43:54  [5/21] finished in 24.3 min: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 04:43:54  [6/21] start: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 05:05:05  [6/21] finished in 21.2 min: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 05:05:05  [7/21] start: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42
+2026-12-20 06:04:31  [7/21] finished in 59.4 min: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42
+2026-12-20 06:04:31  [8/21] start: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 08:08:49  [8/21] finished in 124.3 min: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 08:08:49  [9/21] start: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42
+2026-12-20 08:31:34  [9/21] finished in 22.7 min: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42
+2026-12-20 08:31:34  [10/21] start: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43
+2026-12-20 08:55:23  [10/21] finished in 23.8 min: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43
+2026-12-20 08:55:23  [11/21] start: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44
+2026-12-20 09:19:02  [11/21] finished in 23.7 min: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44
+2026-12-20 09:19:02  [12/21] start: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42
+2026-12-20 09:38:38  [12/21] finished in 19.6 min: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42
+2026-12-20 09:38:38  [13/21] start: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43
+2026-12-20 10:07:44  [13/21] finished in 29.1 min: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43
+2026-12-20 10:07:44  [14/21] start: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44
+2026-12-20 10:28:05  [14/21] finished in 20.3 min: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44
+2026-12-20 10:28:05  [15/21] start: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42
+2026-12-20 10:48:51  [15/21] finished in 20.8 min: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42
+2026-12-20 10:48:51  [16/21] start: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43
+2026-12-20 11:12:47  [16/21] finished in 23.9 min: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43
+2026-12-20 11:12:47  [17/21] start: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44
+2026-12-20 11:32:51  [17/21] finished in 20.1 min: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44
+2026-12-20 11:32:51  [18/21] start: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+2026-12-20 12:41:09  [18/21] finished in 68.3 min: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+2026-12-20 12:41:09  [19/21] start: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 14:29:06  [19/21] finished in 107.9 min: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 14:29:06  [20/21] start: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44
+2026-12-20 15:46:24  [20/21] finished in 77.3 min: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44
+2026-12-20 15:46:24  [21/21] start: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 17:22:22  [21/21] finished in 96.0 min: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 17:22:22  queue complete
+2026-12-20 17:23:12  [1/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed42
+2026-12-20 17:23:12  [2/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed43
+2026-12-20 17:23:12  [3/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed44
+2026-12-20 17:23:12  [4/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 17:23:12  [5/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 17:23:12  [6/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 17:23:12  [7/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42
+2026-12-20 17:23:12  [8/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 17:23:12  [9/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42
+2026-12-20 17:23:12  [10/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43
+2026-12-20 17:23:12  [11/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44
+2026-12-20 17:23:12  [12/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42
+2026-12-20 17:23:12  [13/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43
+2026-12-20 17:23:12  [14/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44
+2026-12-20 17:23:12  [15/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42
+2026-12-20 17:23:12  [16/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43
+2026-12-20 17:23:12  [17/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44
+2026-12-20 17:23:12  [18/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+2026-12-20 17:23:12  [19/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 17:23:12  [20/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44
+2026-12-20 17:23:12  [21/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 17:23:12  [22/24] start: deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42
+2026-12-20 20:29:58  stopped by user request during [22/24]; ICEWS05-15 shuffled control not run
+2026-12-20 21:38:03  [1/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed42
+2026-12-20 21:38:03  [2/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed43
+2026-12-20 21:38:03  [3/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed44
+2026-12-20 21:38:03  [4/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 21:38:03  [5/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 21:38:03  [6/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 21:38:03  [7/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42
+2026-12-20 21:38:03  [8/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 21:38:03  [9/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42
+2026-12-20 21:38:03  [10/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43
+2026-12-20 21:38:03  [11/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44
+2026-12-20 21:38:03  [12/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42
+2026-12-20 21:38:03  [13/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43
+2026-12-20 21:38:03  [14/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44
+2026-12-20 21:38:03  [15/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42
+2026-12-20 21:38:03  [16/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43
+2026-12-20 21:38:03  [17/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44
+2026-12-20 21:38:03  [18/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+2026-12-20 21:38:03  [19/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 21:38:03  [20/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44
+2026-12-20 21:38:03  [21/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 21:38:03  [22/24] start: deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42
+2026-12-20 21:40:55  [1/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed42
+2026-12-20 21:40:55  [2/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed43
+2026-12-20 21:40:55  [3/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed44
+2026-12-20 21:40:55  [4/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 21:40:55  [5/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 21:40:55  [6/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 21:40:55  [7/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42
+2026-12-20 21:40:55  [8/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 21:40:55  [9/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42
+2026-12-20 21:40:55  [10/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43
+2026-12-20 21:40:55  [11/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44
+2026-12-20 21:40:55  [12/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42
+2026-12-20 21:40:55  [13/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43
+2026-12-20 21:40:55  [14/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44
+2026-12-20 21:40:55  [15/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42
+2026-12-20 21:40:55  [16/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43
+2026-12-20 21:40:55  [17/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44
+2026-12-20 21:40:55  [18/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+2026-12-20 21:40:55  [19/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 21:40:55  [20/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44
+2026-12-20 21:40:55  [21/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 21:40:55  [22/24] start: deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42
+2026-12-20 21:53:05  [1/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed42
+2026-12-20 21:53:05  [2/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed43
+2026-12-20 21:53:05  [3/24] done already: regcn_ICEWS18_his3_lr0.001_econ-off_seed44
+2026-12-20 21:53:05  [4/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 21:53:05  [5/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 21:53:05  [6/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 21:53:05  [7/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42
+2026-12-20 21:53:05  [8/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42
+2026-12-20 21:53:05  [9/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42
+2026-12-20 21:53:05  [10/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43
+2026-12-20 21:53:05  [11/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44
+2026-12-20 21:53:05  [12/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42
+2026-12-20 21:53:05  [13/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43
+2026-12-20 21:53:05  [14/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44
+2026-12-20 21:53:05  [15/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42
+2026-12-20 21:53:05  [16/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43
+2026-12-20 21:53:05  [17/24] done already: deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44
+2026-12-20 21:53:05  [18/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+2026-12-20 21:53:05  [19/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43
+2026-12-20 21:53:05  [20/24] done already: regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44
+2026-12-20 21:53:05  [21/24] done already: deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44
+2026-12-20 21:53:05  [22/24] start: deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42
