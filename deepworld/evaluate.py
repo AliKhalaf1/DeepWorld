@@ -83,21 +83,20 @@ def _predicted_graph(queries, ent_scores, topk, num_entities, num_rels, time):
 
 @torch.no_grad()
 def evaluate(model, history_graphs, days, static_graph, history_len, num_entities, num_rels,
-             multi_step=False, topk=0, return_ranks=False):
+             multi_step=False, topk=0, return_ranks=False, recurrence_fusion=False):
     """single-step: after each day, its true events join the history (RE-GCN default, 'w. GT' in the paper).
     multi-step:  history stays at the last known days (topk=0) or is extended with predictions (topk>0);
-                 this is the setting of the paper's main table."""
+                 this is the setting of the paper's main table.
+    recurrence_fusion: mix the model's scores with how often each answer occurred in history_graphs."""
     model.eval()
     window = list(history_graphs[-history_len:])
     ranks = defaultdict(list)
     all_queries = []
-    recurrence_index = REGCN.build_recurrence_index(
-        history_graphs,
-        num_rels
-    )
+    recurrence_index = REGCN.build_recurrence_index(history_graphs, num_rels) if recurrence_fusion else None
     for day in days:
         all_queries.append(day.queries)
-        ent_scores, rel_scores = model.predict(window, day.queries, static_graph, recurrence_fusion=True, recurrence_index=recurrence_index)
+        ent_scores, rel_scores = model.predict(window, day.queries, static_graph, recurrence_fusion=recurrence_fusion,
+                                               recurrence_index=recurrence_index)
         for kind, scores, target_col, filt in (("ent", ent_scores, 2, day.ent_filter),
                                                ("rel", rel_scores, 1, day.rel_filter)):
             targets = day.queries[:, target_col]

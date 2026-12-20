@@ -43,6 +43,8 @@ JOBS = (
     + [j for s in (43, 44) for j in (job(I0515, s), job(I0515, s, "on"))]
     # 5. ICEWS05-15 shuffled-features control (does the gain there come from the economic content?)
     + [job(I0515, s, "shuffled") for s in SEEDS]
+    # 6. ICEWS05-15 slow vs fast indicators (proposal §3.4; the dataset where econ helps)
+    + [job(I0515, s, "on", "slow") for s in SEEDS] + [job(I0515, s, "on", "fast") for s in SEEDS]
 )
 
 

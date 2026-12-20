@@ -36,6 +36,7 @@ train:
 eval:
   history_len: 3
   topk: 0                # multi-step: 0 = keep history fixed at the last known days
+  recurrence_fusion: false  # true = mix scores with past answer frequencies; test then also reports *_no_recurrence
 
 econ:
   mode: "off"            # off = plain RE-GCN | on = economic features | shuffled = features of the wrong country (control)

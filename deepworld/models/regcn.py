@@ -97,21 +97,11 @@ class REGCN(nn.Module):
         entity_history = defaultdict(Counter)
         relation_history = defaultdict(Counter)
 
-        for snapshot in snapshots:
-
-            for triple in snapshot:
-
-                s, r, o = map(int, triple[:3])
-
-                # Original direction
+        # Snapshots are RelGraphs; their edges already include the inverse direction (rel id + num_relations).
+        for g in snapshots:
+            for s, r, o in zip(g.src.tolist(), g.rel.tolist(), g.dst.tolist()):
                 entity_history[(s, r)][o] += 1
                 relation_history[(s, o)][r] += 1
-
-                # Inverse direction
-                inverse_r = r + num_relations
-
-                entity_history[(o, inverse_r)][s] += 1
-                relation_history[(o, s)][inverse_r] += 1
 
         return entity_history, relation_history
     def _get_recurrence_weights(

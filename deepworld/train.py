@@ -45,7 +45,8 @@ def econ_tag(cfg):
 
 
 def run_name(cfg):
-    return f"{cfg.name}_{cfg.dataset}_his{cfg.train.history_len}_lr{cfg.train.lr}_{econ_tag(cfg)}_seed{cfg.seed}"
+    rec = "_recfuse" if cfg.eval.get("recurrence_fusion") else ""
+    return f"{cfg.name}_{cfg.dataset}_his{cfg.train.history_len}_lr{cfg.train.lr}_{econ_tag(cfg)}{rec}_seed{cfg.seed}"
 
 
 def build_fusion(cfg, data):
@@ -94,17 +95,22 @@ def load_everything(cfg, device):
 
 def test_both_modes(model, cfg, data, history_graphs, test_days, static_graph):
     """Test in single- and multi-step mode. For econ 'on' models, also with the countries' features
-    swapped at test time (same trained weights): a drop shows the model uses the right country's data."""
+    swapped at test time (same trained weights): a drop shows the model uses the right country's data.
+    With recurrence fusion on, also test without it (same weights): the fusion ablation for free."""
+    fused = bool(cfg.eval.get("recurrence_fusion"))
     common = dict(history_len=cfg.eval.history_len, num_entities=data.num_entities, num_rels=data.num_relations)
 
-    def run():
+    def run(recurrence_fusion=fused):
+        kw = dict(common, recurrence_fusion=recurrence_fusion)
         return {
-            "single_step": evaluate(model, history_graphs, test_days, static_graph, **common),
+            "single_step": evaluate(model, history_graphs, test_days, static_graph, **kw),
             "multi_step": evaluate(model, history_graphs, test_days, static_graph, multi_step=True,
-                                   topk=cfg.eval.topk, **common),
+                                   topk=cfg.eval.topk, **kw),
         }
 
     results = run()
+    if fused:
+        results.update({f"{k}_no_recurrence": v for k, v in run(recurrence_fusion=False).items()})
     fusion = model.fusion
     if fusion is not None and cfg.econ.mode == "on":
         fusion.set_country_permutation(derangement(len(fusion.country_perm) - 1, SHUFFLE_SEED))
@@ -116,10 +122,13 @@ def test_both_modes(model, cfg, data, history_graphs, test_days, static_graph):
 def train(cfg):
     set_seed(cfg.seed)
     device = get_device(cfg.device)
-    run_dir = make_run_dir(resolve_path(cfg.runs_dir), run_name(cfg))
+    run_dir = resolve_path(cfg.runs_dir) / run_name(cfg)
+    resume = cfg.train.get("resume") and (run_dir / "last.pt").exists()
+    if not resume:
+        run_dir = make_run_dir(resolve_path(cfg.runs_dir), run_name(cfg))
     log = get_logger(run_dir)
     save_json(to_dict(cfg), run_dir / "config.json")
-    log.info(f"Run folder: {run_dir}")
+    log.info(f"Run folder: {run_dir}" + (" (resuming)" if resume else ""))
 
     data, splits, train_graphs, valid_days, test_days, static_graph = load_everything(cfg, device)
     log.info(f"{data.name}: {data.num_entities} entities, {data.num_relations} relations, "
@@ -130,11 +139,19 @@ def train(cfg):
     optimizer = torch.optim.Adam(model.parameters(), lr=t.lr, weight_decay=t.weight_decay)
     train_targets = [torch.from_numpy(tr).long().to(device) for _, tr in splits["train"]]
     eval_args = dict(history_len=cfg.eval.history_len, num_entities=data.num_entities,
-                     num_rels=data.num_relations)
+                     num_rels=data.num_relations, recurrence_fusion=bool(cfg.eval.get("recurrence_fusion")))
 
-    best, best_epoch, history = -1.0, -1, []
-    ckpt_path = run_dir / "checkpoint.pt"
-    for epoch in range(t.epochs):
+    best, best_epoch, history, start_epoch = -1.0, -1, [], 0
+    ckpt_path, last_path = run_dir / "checkpoint.pt", run_dir / "last.pt"
+    if resume:
+        # ponytail: RNG states are not restored, so a resumed run is not bit-identical to an uninterrupted one
+        state = torch.load(last_path, map_location=device, weights_only=True)
+        model.load_state_dict(state["model"])
+        optimizer.load_state_dict(state["optimizer"])
+        best, best_epoch, history, start_epoch = state["best"], state["best_epoch"], state["history"], state["epoch"] + 1
+        log.info(f"resumed after epoch {state['epoch']} (best {best:.4f} @ {best_epoch})")
+    run_start = time.time()
+    for epoch in range(start_epoch, t.epochs):
         model.train()
         start = time.time()
         if model.fusion is not None:
@@ -172,10 +189,17 @@ def train(cfg):
                  f"static {avg['static']:.4f}) | valid {t.select_metric} {row.get(f'valid_{t.select_metric}', float('nan')):.4f} "
                  f"| best {best:.4f} @ {best_epoch}{gate_txt} | {row['seconds']}s")
         save_json(history, run_dir / "history.json")
+        torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "epoch": epoch,
+                    "best": best, "best_epoch": best_epoch, "history": history}, last_path)
         patience = t.get("patience")
         if patience and epoch - best_epoch >= patience:
             log.info(f"early stop: no validation improvement for {patience} epochs")
             break
+        max_hours = t.get("max_hours")
+        hours = (time.time() - run_start) / 3600
+        if max_hours and epoch + 1 < t.epochs and hours * (1 + 1 / (epoch + 1 - start_epoch)) > max_hours:
+            log.info(f"time budget: stopping after epoch {epoch} ({hours:.1f} h); rerun with train.resume=true")
+            return {"run": run_dir.name, "stopped_after_epoch": epoch}
 
     model.load_state_dict(torch.load(ckpt_path, map_location=device)["model"])
     test = test_both_modes(model, cfg, data, train_graphs + [d.graph for d in valid_days], test_days, static_graph)

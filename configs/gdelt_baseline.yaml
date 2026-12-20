@@ -1,0 +1,51 @@
+# GDELT baseline: plain RE-GCN, no economic features.
+# RE-GCN's GDELT split (data-release.tar.gz): 7691 entities, 240 CAMEO relations, 15-minute snapshots, Jan-Mar 2018.
+# No static graph: GDELT names ('EGYPT (EGY@ OPP REF ...)') are not ICEWS 'Role (Country)' names.
+# No econ: the country map (deepworld/features/country_map.py) only understands ICEWS names.
+name: baseline_regcn
+dataset: GDELT
+data_dir: datasets
+runs_dir: runs
+device: cuda
+seed: 42
+
+model:
+  dim: 200
+  num_layers: 2
+  dropout: 0.2
+  input_dropout: 0.2
+  hidden_dropout: 0.2
+  feat_dropout: 0.2
+  self_loop: true
+  layer_norm: true
+  use_static: false
+  num_bases: 100
+  static_weight: 0.5
+  angle: 10
+  discount: 1
+
+train:
+  history_len: 7
+  lr: 0.001
+  weight_decay: 1.0e-5
+  grad_norm: 1.0
+  epochs: 30
+  patience: 5
+  task_weight: 0.7
+  evaluate_every: 1
+  select_metric: ent_raw_mrr
+  resume: true           # continue from runs/<name>/last.pt if it exists
+  max_hours: 10.5        # stop cleanly before Kaggle's 12 h session limit; rerun to continue
+
+eval:
+  history_len: 7
+  topk: 0
+  recurrence_fusion: true   # also tests without it, so results.json holds both (keys *_no_recurrence)
+
+econ:
+  mode: "off"
+  groups: [slow, fast]
+  indicators: []
+  hidden: 64
+  catalogue: configs/indicators.yaml
+  features_dir: datasets/features
