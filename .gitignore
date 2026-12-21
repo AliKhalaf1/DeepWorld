@@ -13,3 +13,6 @@ runs/**/checkpoint.pt
 *.pt
 *.pth
 *.ckpt
+
+# Local notes for Claude sessions
+CLAUDE.md

@@ -235,7 +235,7 @@ Country groups are World Bank income groups of the subject's country.
 - more seeds on ICEWS05-15, for significance;
 - a "vintage" version of WDI/IMF, the values as first published;
 - feeding the indicators to the decoder as well, or fusing pairwise subject–object economic differences, which suit trade, sanctions and aid events;
-- GDELT, which covers a longer period at finer time steps.
+- GDELT as a third dataset. RE-GCN's GDELT split covers only January–March 2018, in 15-minute steps. It is a test of scale, not of long-run economics, and its entity names need a separate country lookup.
 
 ## Where everything is
 
