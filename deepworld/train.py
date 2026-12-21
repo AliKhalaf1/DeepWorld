@@ -17,7 +17,7 @@ from .models.regcn import REGCN
 from .utils import get_device, get_logger, make_run_dir, save_json, set_seed
 
 
-ECON_MODES = ("off", "on", "shuffled", "country")
+ECON_MODES = ("off", "on", "shuffled", "country", "country_econ")
 SHUFFLE_SEED = 12345  # fixed, so every seed / run uses the same country swap
 
 
@@ -68,7 +68,8 @@ def build_fusion(cfg, data):
     entity_country = np.array([index[r["iso3"]] if r["iso3"] else 0 for r in rows])
     fusion = EconFusion(table["values"][:, :, cols], table["missing"][:, :, cols], entity_country,
                         table["times"], cfg.model.dim, hidden=cfg.econ.hidden,
-                        country_only=cfg.econ.mode == "country")
+                        country_only=cfg.econ.mode == "country",
+                        country_econ=cfg.econ.mode == "country_econ")
     if cfg.econ.mode == "shuffled":
         fusion.set_country_permutation(derangement(len(table["countries"]) - 1, SHUFFLE_SEED))
     return fusion

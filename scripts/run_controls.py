@@ -15,7 +15,7 @@ from scripts.train_memory import DEFAULT_CONFIG, read_json, run
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("fast", "country", "shuffled", "slots64", "local", "global"))
+    parser.add_argument("trial", choices=("fast", "country", "country_econ", "shuffled", "slots64", "local", "global"))
     parser.add_argument("seed", type=int)
     parser.add_argument("--backbone", type=Path)
     parser.add_argument("--resume", action="store_true", help="Continue a fast-only last.pt")
@@ -28,7 +28,7 @@ def main():
         parser.error("These trials require CUDA")
     deadline = time.perf_counter() + args.seconds
     path = args.backbone
-    if args.trial in ("fast", "country"):
+    if args.trial in ("fast", "country", "country_econ"):
         cfg = load_config(resolve_path("configs/icews0515_baseline.yaml"))
         cfg.seed, cfg.runs_dir = args.seed, args.runs_dir
         if args.trial == "fast":
@@ -40,23 +40,25 @@ def main():
                 cfg.train.resume = True
             train(cfg, backbone_seconds=args.seconds - 120, defer_test=False)
             return
-        cfg.name, cfg.econ.mode, cfg.econ.groups = "control", "country", []
+        cfg.name, cfg.econ.mode = "control", args.trial
+        if args.trial == "country":
+            cfg.econ.groups = []
         cfg.train.epochs, cfg.train.patience = 10, 0
         result = train(cfg, backbone_seconds=args.seconds - 240)
         path = resolve_path(args.runs_dir) / result["run"]
     if path is None:
         parser.error("--backbone is required for a frozen memory trial")
-    mode = args.trial if args.trial in ("country", "shuffled") else "on"
+    mode = args.trial if args.trial in ("country", "country_econ", "shuffled") else "on"
     cfg = read_json(path / "config.json")
     if cfg["seed"] != args.seed or cfg["econ"]["mode"] != mode or cfg["train"]["epochs"] != 10:
         raise ValueError(f"Unexpected backbone configuration in {path}")
-    if len(read_json(path / "backbone.json")["history"]) != 10:
+    if [e["steps"] for e in read_json(path / "backbone.json")["history"]] != [3242] * 10:
         raise ValueError("Need ten complete backbone epochs for this comparison")
     settings = load_config(resolve_path(DEFAULT_CONFIG))
     settings.seed, settings.backbone_mode = args.seed, mode
     settings.memory_econ = settings.compare_frequency = False
     settings.runs_dir = args.runs_dir
-    source = path.name if mode == "country" else f"{mode}{args.seed}"
+    source = path.name if mode in ("country", "country_econ") else f"{mode}{args.seed}"
     settings.output_name = f"memory_{args.trial}_{source}"
     if args.trial == "slots64":
         settings.events = 64

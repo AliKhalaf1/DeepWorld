@@ -26,7 +26,8 @@ def derangement(n, seed):
 
 
 class EconFusion(nn.Module):
-    def __init__(self, values, missing, entity_country, times, dim, hidden=64, country_only=False):
+    def __init__(self, values, missing, entity_country, times, dim, hidden=64,
+                 country_only=False, country_econ=False):
         """
         values, missing: (num_days, num_countries, num_features) arrays; country 0 = unknown
         entity_country:  (num_entities,) country index per entity, 0 = unknown
@@ -39,8 +40,12 @@ class EconFusion(nn.Module):
         self.register_buffer("country_perm", torch.arange(x.shape[1]))
         self.day_index = {int(t): i for i, t in enumerate(times)}
         self.country_only = country_only
-        first = nn.Embedding(x.shape[1], hidden) if country_only else nn.Linear(x.shape[-1], hidden)
+        if country_only and country_econ:
+            raise ValueError("Choose either country-only or joint fusion")
+        first = nn.Embedding(x.shape[1], hidden) if country_only or country_econ else nn.Linear(x.shape[-1], hidden)
         self.encoder = nn.Sequential(first, nn.ReLU(), nn.Linear(hidden, dim))
+        # Start from exactly the country-only network without advancing the RNG.
+        self.econ_weight = nn.Parameter(torch.zeros(hidden, x.shape[-1])) if country_econ else None
         self.unknown = nn.Parameter(torch.zeros(dim))
         self.gate = nn.Linear(2 * dim, dim)
         self.reset_gate_stats()
@@ -62,9 +67,16 @@ class EconFusion(nn.Module):
 
     def forward(self, h, time):
         countries = self.country_perm[self.entity_country]                       # (E,)
-        x = countries if self.country_only else self.table[self.day_index[int(time)]][countries]
         known = (self.entity_country > 0).unsqueeze(1)
-        z = torch.where(known, self.encoder(x), self.unknown.expand(h.shape[0], -1))
+        if self.econ_weight is not None:
+            daily = self.table[self.day_index[int(time)]]
+            adjustment = torch.nn.functional.linear(daily, self.econ_weight)
+            hidden = self.encoder[0](self.entity_country) + adjustment[countries]
+            encoded = self.encoder[2](self.encoder[1](hidden))
+        else:
+            x = countries if self.country_only else self.table[self.day_index[int(time)]][countries]
+            encoded = self.encoder(x)
+        z = torch.where(known, encoded, self.unknown.expand(h.shape[0], -1))
         g = torch.sigmoid(self.gate(torch.cat([h, z], dim=1)))
         with torch.no_grad():  # kept on the GPU (no sync per day); read with gate_mean()
             self._gate_sum = self._gate_sum + g[known.squeeze(1)].mean()

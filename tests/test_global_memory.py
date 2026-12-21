@@ -93,6 +93,26 @@ class MemoryTests(unittest.TestCase):
         model.fusion = fusion.to(self.device)
         self.assertIsNone(self._cache(model).econ)
 
+    def test_joint_country_economics(self):
+        values = np.zeros((2, 3, 2), dtype=np.float32)
+        values[1, 1, 0] = 1
+        args = (values, np.zeros_like(values), np.arange(3), range(2), 16)
+        torch.manual_seed(42)
+        control = EconFusion(*args, country_only=True)
+        control_rng = torch.get_rng_state()
+        torch.manual_seed(42)
+        joint = EconFusion(*args, country_econ=True)
+        self.assertTrue(torch.equal(control_rng, torch.get_rng_state()))
+        h = torch.zeros(3, 16)
+        torch.testing.assert_close(joint(h, 1), control(h, 1), rtol=0, atol=0)
+        joint(h, 1).sum().backward()
+        self.assertGreater(joint.econ_weight.grad[:, 0].abs().sum().item(), 0)
+        with torch.no_grad():
+            joint.econ_weight[:, 0].fill_(1)
+        torch.testing.assert_close(joint(h, 0), control(h, 0))
+        torch.testing.assert_close(joint(h, 1)[[0, 2]], control(h, 1)[[0, 2]])
+        self.assertFalse(torch.equal(joint(h, 1)[1], control(h, 1)[1]))
+
     def test_residual_ablation(self):
         cache = self._cache(self._model())
         rows = slice(None)
