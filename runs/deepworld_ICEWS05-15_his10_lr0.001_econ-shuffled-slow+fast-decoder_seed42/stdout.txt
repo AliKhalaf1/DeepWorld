@@ -1,0 +1,34 @@
+05:23:43  Run folder: D:\Projects\nn_project\deepworld\runs\deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed42
+05:23:46  ICEWS05-15: 10488 entities, 251 relations, days train/valid/test = 3243/404/370
+05:28:24  epoch   0 | loss 34.4219 (ent 3.935 rel 3.265 static 30.6875) | valid ent_raw_mrr 0.4491 | best 0.4491 @ 0 | pair |bonus| 1.277 gate 0.522 | 267.4s
+05:33:00  epoch   1 | loss 3.2526 (ent 3.333 rel 3.057 static 0.0025) | valid ent_raw_mrr 0.4686 | best 0.4686 @ 1 | pair |bonus| 1.159 gate 0.525 | 267.0s
+05:37:36  epoch   2 | loss 3.1308 (ent 3.186 rel 3.000 static 0.0010) | valid ent_raw_mrr 0.4755 | best 0.4755 @ 2 | pair |bonus| 1.065 gate 0.526 | 267.1s
+05:42:11  epoch   3 | loss 3.0611 (ent 3.098 rel 2.964 static 0.0033) | valid ent_raw_mrr 0.4791 | best 0.4791 @ 3 | pair |bonus| 1.020 gate 0.527 | 266.6s
+05:46:46  epoch   4 | loss 3.0091 (ent 3.038 rel 2.940 static 0.0005) | valid ent_raw_mrr 0.4820 | best 0.4820 @ 4 | pair |bonus| 1.018 gate 0.526 | 266.5s
+05:51:22  epoch   5 | loss 2.9737 (ent 2.992 rel 2.923 static 0.0024) | valid ent_raw_mrr 0.4826 | best 0.4826 @ 5 | pair |bonus| 0.994 gate 0.526 | 266.6s
+05:55:57  epoch   6 | loss 2.9421 (ent 2.954 rel 2.909 static 0.0015) | valid ent_raw_mrr 0.4822 | best 0.4826 @ 5 | pair |bonus| 0.982 gate 0.525 | 266.7s
+06:00:33  epoch   7 | loss 2.9192 (ent 2.924 rel 2.896 static 0.0034) | valid ent_raw_mrr 0.4839 | best 0.4839 @ 7 | pair |bonus| 0.977 gate 0.524 | 266.9s
+06:05:09  epoch   8 | loss 2.9010 (ent 2.902 rel 2.887 static 0.0035) | valid ent_raw_mrr 0.4826 | best 0.4839 @ 7 | pair |bonus| 0.959 gate 0.524 | 267.1s
+06:09:45  epoch   9 | loss 2.8838 (ent 2.882 rel 2.878 static 0.0032) | valid ent_raw_mrr 0.4833 | best 0.4839 @ 7 | pair |bonus| 0.946 gate 0.523 | 266.9s
+06:14:20  epoch  10 | loss 2.8678 (ent 2.863 rel 2.871 static 0.0024) | valid ent_raw_mrr 0.4843 | best 0.4843 @ 10 | pair |bonus| 0.967 gate 0.522 | 266.8s
+06:18:56  epoch  11 | loss 2.8592 (ent 2.848 rel 2.865 static 0.0058) | valid ent_raw_mrr 0.4832 | best 0.4843 @ 10 | pair |bonus| 0.965 gate 0.521 | 266.9s
+06:23:32  epoch  12 | loss 2.8426 (ent 2.833 rel 2.859 static 0.0015) | valid ent_raw_mrr 0.4850 | best 0.4850 @ 12 | pair |bonus| 0.953 gate 0.521 | 266.8s
+06:28:07  epoch  13 | loss 2.8322 (ent 2.821 rel 2.853 static 0.0016) | valid ent_raw_mrr 0.4860 | best 0.4860 @ 13 | pair |bonus| 0.937 gate 0.520 | 266.9s
+06:32:43  epoch  14 | loss 2.8242 (ent 2.808 rel 2.849 static 0.0037) | valid ent_raw_mrr 0.4858 | best 0.4860 @ 13 | pair |bonus| 0.943 gate 0.520 | 267.0s
+06:37:19  epoch  15 | loss 2.8141 (ent 2.799 rel 2.845 static 0.0015) | valid ent_raw_mrr 0.4851 | best 0.4860 @ 13 | pair |bonus| 0.952 gate 0.520 | 266.9s
+06:41:54  epoch  16 | loss 2.8055 (ent 2.788 rel 2.841 static 0.0016) | valid ent_raw_mrr 0.4865 | best 0.4865 @ 16 | pair |bonus| 0.951 gate 0.519 | 266.4s
+06:46:30  epoch  17 | loss 2.7980 (ent 2.779 rel 2.838 static 0.0009) | valid ent_raw_mrr 0.4864 | best 0.4865 @ 16 | pair |bonus| 0.939 gate 0.519 | 266.6s
+06:51:05  epoch  18 | loss 2.7936 (ent 2.773 rel 2.835 static 0.0018) | valid ent_raw_mrr 0.4861 | best 0.4865 @ 16 | pair |bonus| 0.941 gate 0.518 | 266.5s
+06:55:40  epoch  19 | loss 2.7859 (ent 2.762 rel 2.831 static 0.0034) | valid ent_raw_mrr 0.4868 | best 0.4868 @ 19 | pair |bonus| 0.935 gate 0.518 | 266.7s
+07:00:16  epoch  20 | loss 2.7810 (ent 2.757 rel 2.829 static 0.0026) | valid ent_raw_mrr 0.4852 | best 0.4868 @ 19 | pair |bonus| 0.930 gate 0.517 | 266.9s
+07:04:52  epoch  21 | loss 2.7766 (ent 2.752 rel 2.827 static 0.0021) | valid ent_raw_mrr 0.4846 | best 0.4868 @ 19 | pair |bonus| 0.917 gate 0.517 | 266.9s
+07:09:28  epoch  22 | loss 2.7681 (ent 2.743 rel 2.823 static 0.0012) | valid ent_raw_mrr 0.4843 | best 0.4868 @ 19 | pair |bonus| 0.904 gate 0.516 | 267.0s
+07:14:03  epoch  23 | loss 2.7645 (ent 2.739 rel 2.822 static 0.0009) | valid ent_raw_mrr 0.4840 | best 0.4868 @ 19 | pair |bonus| 0.925 gate 0.516 | 266.9s
+07:18:39  epoch  24 | loss 2.7605 (ent 2.733 rel 2.818 static 0.0020) | valid ent_raw_mrr 0.4836 | best 0.4868 @ 19 | pair |bonus| 0.929 gate 0.515 | 267.1s
+07:18:39  early stop: no validation improvement for 5 epochs
+07:18:56  TEST (single_step, best epoch 19):
+ent_raw     MRR  47.01 | H@1  35.68 | H@3  53.36 | H@10  68.40
+ent_filter  MRR  48.25 | H@1  37.64 | H@3  53.97 | H@10  68.57
+07:18:56  TEST (multi_step, best epoch 19):
+ent_raw     MRR  38.43 | H@1  27.47 | H@3  43.55 | H@10  59.47
+ent_filter  MRR  39.31 | H@1  28.82 | H@3  44.07 | H@10  59.66

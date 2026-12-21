@@ -13,12 +13,29 @@ from .data.graphs import build_graph, build_static_graph
 from .evaluate import evaluate, format_metrics, prepare_days
 from .features.econ_table import load_table
 from .models.fusion import EconFusion, derangement
+from .models.pair_fusion import PairEconScorer
 from .models.regcn import REGCN
 from .utils import get_device, get_logger, make_run_dir, save_json, set_seed
 
 
 ECON_MODES = ("off", "on", "shuffled")
+# where the economy enters: entity = fusion.py inside the encoder (the original design, default);
+# decoder = pair_fusion.py at the scoring step; both = the two together
+ECON_WHERE = ("entity", "decoder", "both")
 SHUFFLE_SEED = 12345  # fixed, so every seed / run uses the same country swap
+
+
+def econ_where(cfg):
+    where = cfg.econ.get("where") or "entity"  # configs and old runs without the key = original design
+    if where not in ECON_WHERE:
+        raise ValueError(f"econ.where must be one of {ECON_WHERE}")
+    return where
+
+
+def pair_same(cfg):
+    """Whether pair_fusion.py gets the same-country flag (econ.pair_same, default true)."""
+    same = cfg.econ.get("pair_same")
+    return True if same is None else bool(same)
 
 
 def selected_indicators(cfg):
@@ -39,9 +56,13 @@ def selected_indicators(cfg):
 def econ_tag(cfg):
     if cfg.econ.mode == "off":
         return "econ-off"
+    where = econ_where(cfg)
+    suffix = "" if where == "entity" else f"-{where}"  # original design keeps its old run names
+    if where != "entity" and not pair_same(cfg):
+        suffix += "-nosame"
     if cfg.econ.get("indicators"):
-        return f"econ-{cfg.econ.mode}-{len(cfg.econ.indicators)}ind"
-    return f"econ-{cfg.econ.mode}-" + "+".join(cfg.econ.get("groups") or ["slow", "fast"])
+        return f"econ-{cfg.econ.mode}-{len(cfg.econ.indicators)}ind{suffix}"
+    return f"econ-{cfg.econ.mode}-" + "+".join(cfg.econ.get("groups") or ["slow", "fast"]) + suffix
 
 
 def run_name(cfg):
@@ -49,12 +70,14 @@ def run_name(cfg):
     return f"{cfg.name}_{cfg.dataset}_his{cfg.train.history_len}_lr{cfg.train.lr}_{econ_tag(cfg)}{rec}_seed{cfg.seed}"
 
 
-def build_fusion(cfg, data):
-    """EconFusion for the selected indicators, or None when econ.mode is 'off'."""
+def build_econ(cfg, data):
+    """(EconFusion, PairEconScorer) for the selected indicators, each None where econ.where does not use it;
+    (None, None) when econ.mode is 'off'."""
     if cfg.econ.mode not in ECON_MODES:
         raise ValueError(f"econ.mode must be one of {ECON_MODES}")
     if cfg.econ.mode == "off":
-        return None
+        return None, None
+    where = econ_where(cfg)
     folder = resolve_path(cfg.econ.features_dir) / data.name
     table = load_table(folder / "econ_table.npz")
     names = selected_indicators(cfg)
@@ -64,21 +87,47 @@ def build_fusion(cfg, data):
     assert [r["entity_name"] for r in rows] == data.entity_names, "entity_country.csv does not match the dataset"
     index = {iso: i for i, iso in enumerate(table["countries"])}
     entity_country = np.array([index[r["iso3"]] if r["iso3"] else 0 for r in rows])
-    fusion = EconFusion(table["values"][:, :, cols], table["missing"][:, :, cols], entity_country,
-                        table["times"], cfg.model.dim, hidden=cfg.econ.hidden)
+    values, missing = table["values"][:, :, cols], table["missing"][:, :, cols]
+    fusion = pair = None
+    if where in ("entity", "both"):
+        fusion = EconFusion(values, missing, entity_country, table["times"], cfg.model.dim, hidden=cfg.econ.hidden)
+    if where in ("decoder", "both"):
+        pair = PairEconScorer(values, missing, entity_country, table["times"], data.num_relations,
+                              hidden=cfg.econ.get("pair_hidden") or 32, use_same=pair_same(cfg))
     if cfg.econ.mode == "shuffled":
-        fusion.set_country_permutation(derangement(len(table["countries"]) - 1, SHUFFLE_SEED))
-    return fusion
+        perm = derangement(len(table["countries"]) - 1, SHUFFLE_SEED)
+        for module in (fusion, pair):
+            if module is not None:
+                module.set_country_permutation(perm)
+    return fusion, pair
+
+
+def econ_modules(model):
+    """The model's economic modules that are in use (old fusion and/or decoder-side pair scorer)."""
+    return [m for m in (model.fusion, getattr(model, "pair", None)) if m is not None]
+
+
+def set_econ_permutation(model, perm):
+    """Swap the countries' economic rows in every economic module (None = restore the true rows)."""
+    for module in econ_modules(model):
+        module.set_country_permutation(perm)
+
+
+def shuffle_at_test(model):
+    """Apply the fixed derangement used for the shuffle-at-test check."""
+    n = len(econ_modules(model)[0].country_perm) - 1
+    set_econ_permutation(model, derangement(n, SHUFFLE_SEED))
 
 
 def build_model(cfg, data):
     m = cfg.model
+    fusion, pair = build_econ(cfg, data)
     return REGCN(data.num_entities, data.num_relations, data.num_words, data.num_static_rels,
                  dim=m.dim, num_layers=m.num_layers, dropout=m.dropout, input_dropout=m.input_dropout,
                  hidden_dropout=m.hidden_dropout, feat_dropout=m.feat_dropout, self_loop=m.self_loop,
                  layer_norm=m.layer_norm, use_static=m.use_static, num_bases=m.num_bases,
                  static_weight=m.static_weight, angle=m.angle, discount=m.discount,
-                 fusion=build_fusion(cfg, data))
+                 fusion=fusion, pair=pair)
 
 
 def load_everything(cfg, device):
@@ -111,11 +160,10 @@ def test_both_modes(model, cfg, data, history_graphs, test_days, static_graph):
     results = run()
     if fused:
         results.update({f"{k}_no_recurrence": v for k, v in run(recurrence_fusion=False).items()})
-    fusion = model.fusion
-    if fusion is not None and cfg.econ.mode == "on":
-        fusion.set_country_permutation(derangement(len(fusion.country_perm) - 1, SHUFFLE_SEED))
+    if econ_modules(model) and cfg.econ.mode == "on":
+        shuffle_at_test(model)
         results.update({f"{k}_shuffled_at_test": v for k, v in run().items()})
-        fusion.set_country_permutation(None)
+        set_econ_permutation(model, None)
     return results
 
 
@@ -156,6 +204,8 @@ def train(cfg):
         start = time.time()
         if model.fusion is not None:
             model.fusion.reset_gate_stats()
+        if model.pair is not None:
+            model.pair.reset_stats()
         sums = {"total": 0.0, "ent": 0.0, "rel": 0.0, "static": 0.0}
         order = list(range(1, len(train_graphs)))  # day 0 has no history
         random.shuffle(order)
@@ -177,6 +227,10 @@ def train(cfg):
         if model.fusion is not None:
             row["gate_mean"] = model.fusion.gate_mean()
             gate_txt = f" | econ gate {row['gate_mean']:.3f}"
+        if model.pair is not None:
+            row["pair_bonus_abs"] = model.pair.bonus_abs_mean()
+            row["pair_gate_mean"] = float(model.pair.relation_gates().mean())
+            gate_txt += f" | pair |bonus| {row['pair_bonus_abs']:.3f} gate {row['pair_gate_mean']:.3f}"
         if epoch % t.evaluate_every == 0:
             val = evaluate(model, train_graphs, valid_days, static_graph, **eval_args)
             row.update({f"valid_{k}": v for k, v in val.items()})
@@ -208,7 +262,12 @@ def train(cfg):
 
     results = {"run": run_dir.name, "best_epoch": best_epoch, f"best_valid_{t.select_metric}": best,
                "test": test, "config": to_dict(cfg)}
-    if model.fusion is not None:
+    if econ_modules(model):
         results["indicators"] = selected_indicators(cfg)
+    if model.pair is not None:  # which event types lean on the economy most (inverse relations marked)
+        names = list(data.relation_names) + [f"inverse {n}" for n in data.relation_names]
+        gates = model.pair.relation_gates()
+        order = torch.argsort(gates, descending=True).tolist()
+        results["pair_relation_gates"] = {names[i]: round(float(gates[i]), 4) for i in order}
     save_json(results, run_dir / "results.json")
     return results

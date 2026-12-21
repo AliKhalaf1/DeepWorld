@@ -66,9 +66,11 @@ for mode in ("multi_step",):
     cats = sorted({g for rs in with_bd.values() for _, bd in rs for g in bd[mode]})
     exps = sorted(with_bd)
     lines += ["| group | n queries | " + " | ".join(exps) + " |", "|---|---|" + "---|" * len(exps)]
-    for g in cats:
-        n = with_bd[exps[0]][0][1][mode][g]["n"]
-        lines.append(f"| {g} | {n} | " + " | ".join(fmt([bd[mode][g]["ent_filter_mrr"] for _, bd in with_bd[e]]) for e in exps) + " |")
+    for g in cats:  # a group missing from older breakdown.json files (re-run analyze.py) shows as "-"
+        n = next(bd[mode][g]["n"] for e in exps for _, bd in with_bd[e] if g in bd[mode])
+        cell = lambda e: (fmt([bd[mode][g]["ent_filter_mrr"] for _, bd in with_bd[e]])
+                          if all(g in bd[mode] for _, bd in with_bd[e]) else "-")
+        lines.append(f"| {g} | {n} | " + " | ".join(cell(e) for e in exps) + " |")
 
 text = "\n".join(lines) + "\n"
 print(text)

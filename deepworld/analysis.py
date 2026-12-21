@@ -36,6 +36,7 @@ def breakdown(per_query_ranks, queries, relation_names, entity_iso, iso_income, 
     """per_query_ranks: {'ent_raw': tensor, 'ent_filter': tensor, ...}; queries: (Q, 3) (subject, rel, object)."""
     rel = queries[:, 1].numpy() % num_rels           # inverse queries share the category of their relation
     subj = queries[:, 0].numpy()
+    obj = queries[:, 2].numpy()
     cat_of_rel = [event_category(n) for n in relation_names]
     groups = defaultdict(list)
     for i in range(len(queries)):
@@ -45,6 +46,8 @@ def breakdown(per_query_ranks, queries, relation_names, entity_iso, iso_income, 
             groups[f"event:{c}"].append(i)
         iso = entity_iso[subj[i]]
         groups["subject:" + (iso_income.get(iso, "Not classified") if iso else "no country")].append(i)
+        other = entity_iso[obj[i]]  # the answer's country: is this event between two countries?
+        groups["pair:" + ("unknown" if not (iso and other) else "domestic" if iso == other else "cross_border")].append(i)
     out = {}
     for g, idx in sorted(groups.items()):
         idx = torch.tensor(idx)

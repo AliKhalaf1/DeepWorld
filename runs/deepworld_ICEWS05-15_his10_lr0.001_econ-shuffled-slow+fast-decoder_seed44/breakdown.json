@@ -1,0 +1,314 @@
+{
+ "multi_step": {
+  "all": {
+   "n": 92318,
+   "ent_filter_mrr": 0.39352095127105713,
+   "ent_filter_hits@1": 0.28990012407302856,
+   "ent_filter_hits@3": 0.4383435547351837,
+   "ent_filter_hits@10": 0.5989623069763184,
+   "ent_raw_mrr": 0.3853638172149658,
+   "ent_raw_hits@1": 0.2778223156929016,
+   "ent_raw_hits@3": 0.434530645608902,
+   "ent_raw_hits@10": 0.5972183346748352
+  },
+  "event:aid": {
+   "n": 1198,
+   "ent_filter_mrr": 0.443101167678833,
+   "ent_filter_hits@1": 0.3589315414428711,
+   "ent_filter_hits@3": 0.4632721245288849,
+   "ent_filter_hits@10": 0.6268781423568726,
+   "ent_raw_mrr": 0.4417150914669037,
+   "ent_raw_hits@1": 0.3564273715019226,
+   "ent_raw_hits@3": 0.4632721245288849,
+   "ent_raw_hits@10": 0.6268781423568726
+  },
+  "event:economic_cooperation": {
+   "n": 346,
+   "ent_filter_mrr": 0.33989980816841125,
+   "ent_filter_hits@1": 0.21098266541957855,
+   "ent_filter_hits@3": 0.3843930661678314,
+   "ent_filter_hits@10": 0.5838150382041931,
+   "ent_raw_mrr": 0.33984336256980896,
+   "ent_raw_hits@1": 0.21098266541957855,
+   "ent_raw_hits@3": 0.3843930661678314,
+   "ent_raw_hits@10": 0.5838150382041931
+  },
+  "event:protests": {
+   "n": 590,
+   "ent_filter_mrr": 0.6158273220062256,
+   "ent_filter_hits@1": 0.5288135409355164,
+   "ent_filter_hits@3": 0.6627118587493896,
+   "ent_filter_hits@10": 0.7661017179489136,
+   "ent_raw_mrr": 0.6147612929344177,
+   "ent_raw_hits@1": 0.5271186232566833,
+   "ent_raw_hits@3": 0.6627118587493896,
+   "ent_raw_hits@10": 0.7644068002700806
+  },
+  "event:sanctions": {
+   "n": 518,
+   "ent_filter_mrr": 0.5492751598358154,
+   "ent_filter_hits@1": 0.42084941267967224,
+   "ent_filter_hits@3": 0.6409266591072083,
+   "ent_filter_hits@10": 0.7760617733001709,
+   "ent_raw_mrr": 0.5475882291793823,
+   "ent_raw_hits@1": 0.4189189076423645,
+   "ent_raw_hits@3": 0.6409266591072083,
+   "ent_raw_hits@10": 0.7760617733001709
+  },
+  "pair:cross_border": {
+   "n": 42824,
+   "ent_filter_mrr": 0.26725059747695923,
+   "ent_filter_hits@1": 0.16479076445102692,
+   "ent_filter_hits@3": 0.3049691617488861,
+   "ent_filter_hits@10": 0.468872606754303,
+   "ent_raw_mrr": 0.25587642192840576,
+   "ent_raw_hits@1": 0.14746403694152832,
+   "ent_raw_hits@3": 0.30018213391304016,
+   "ent_raw_hits@10": 0.4665374457836151
+  },
+  "pair:domestic": {
+   "n": 42256,
+   "ent_filter_mrr": 0.5566056966781616,
+   "ent_filter_hits@1": 0.4466111361980438,
+   "ent_filter_hits@3": 0.6160308718681335,
+   "ent_filter_hits@10": 0.7729316353797913,
+   "ent_raw_mrr": 0.5504505038261414,
+   "ent_raw_hits@1": 0.437831312417984,
+   "ent_raw_hits@3": 0.6129780411720276,
+   "ent_raw_hits@10": 0.7717483639717102
+  },
+  "pair:unknown": {
+   "n": 7238,
+   "ent_filter_mrr": 0.18850480020046234,
+   "ent_filter_hits@1": 0.11522520333528519,
+   "ent_filter_hits@3": 0.19010776281356812,
+   "ent_filter_hits@10": 0.3529980778694153,
+   "ent_raw_mrr": 0.18769389390945435,
+   "ent_raw_hits@1": 0.11494888365268707,
+   "ent_raw_hits@3": 0.18762089312076569,
+   "ent_raw_hits@10": 0.35147830843925476
+  },
+  "subject:High income": {
+   "n": 31559,
+   "ent_filter_mrr": 0.39318299293518066,
+   "ent_filter_hits@1": 0.2861941158771515,
+   "ent_filter_hits@3": 0.4468139111995697,
+   "ent_filter_hits@10": 0.5964701175689697,
+   "ent_raw_mrr": 0.380588173866272,
+   "ent_raw_hits@1": 0.2643619775772095,
+   "ent_raw_hits@3": 0.44456416368484497,
+   "ent_raw_hits@10": 0.5953294038772583
+  },
+  "subject:Low income": {
+   "n": 7411,
+   "ent_filter_mrr": 0.433167964220047,
+   "ent_filter_hits@1": 0.31939008831977844,
+   "ent_filter_hits@3": 0.493185818195343,
+   "ent_filter_hits@10": 0.6502496004104614,
+   "ent_raw_mrr": 0.42971450090408325,
+   "ent_raw_hits@1": 0.3149372637271881,
+   "ent_raw_hits@3": 0.490082323551178,
+   "ent_raw_hits@10": 0.6498448252677917
+  },
+  "subject:Lower middle income": {
+   "n": 21836,
+   "ent_filter_mrr": 0.4347640872001648,
+   "ent_filter_hits@1": 0.3374244272708893,
+   "ent_filter_hits@3": 0.47298040986061096,
+   "ent_filter_hits@10": 0.6336783170700073,
+   "ent_raw_mrr": 0.427333801984787,
+   "ent_raw_hits@1": 0.32794466614723206,
+   "ent_raw_hits@3": 0.4675306975841522,
+   "ent_raw_hits@10": 0.63202965259552
+  },
+  "subject:Not classified": {
+   "n": 868,
+   "ent_filter_mrr": 0.3556177616119385,
+   "ent_filter_hits@1": 0.23847925662994385,
+   "ent_filter_hits@3": 0.4020737409591675,
+   "ent_filter_hits@10": 0.6002303957939148,
+   "ent_raw_mrr": 0.35382646322250366,
+   "ent_raw_hits@1": 0.23847925662994385,
+   "ent_raw_hits@3": 0.4020737409591675,
+   "ent_raw_hits@10": 0.5956221222877502
+  },
+  "subject:Upper middle income": {
+   "n": 26792,
+   "ent_filter_mrr": 0.3755139112472534,
+   "ent_filter_hits@1": 0.2703045606613159,
+   "ent_filter_hits@3": 0.4163929522037506,
+   "ent_filter_hits@10": 0.5878247022628784,
+   "ent_raw_mrr": 0.3694467544555664,
+   "ent_raw_hits@1": 0.26343685388565063,
+   "ent_raw_hits@3": 0.4116900563240051,
+   "ent_raw_hits@10": 0.5851000547409058
+  },
+  "subject:no country": {
+   "n": 3852,
+   "ent_filter_mrr": 0.22000117599964142,
+   "ent_filter_hits@1": 0.14200414717197418,
+   "ent_filter_hits@3": 0.22793354094028473,
+   "ent_filter_hits@10": 0.4010903537273407,
+   "ent_raw_mrr": 0.21906021237373352,
+   "ent_raw_hits@1": 0.14148494601249695,
+   "ent_raw_hits@3": 0.22455866634845734,
+   "ent_raw_hits@10": 0.3987538814544678
+  }
+ },
+ "single_step": {
+  "all": {
+   "n": 92318,
+   "ent_filter_mrr": 0.480964332818985,
+   "ent_filter_hits@1": 0.3738057613372803,
+   "ent_filter_hits@3": 0.5376416444778442,
+   "ent_filter_hits@10": 0.6870383024215698,
+   "ent_raw_mrr": 0.4688064754009247,
+   "ent_raw_hits@1": 0.35473039746284485,
+   "ent_raw_hits@3": 0.5315973162651062,
+   "ent_raw_hits@10": 0.6854351162910461
+  },
+  "event:aid": {
+   "n": 1198,
+   "ent_filter_mrr": 0.5068638920783997,
+   "ent_filter_hits@1": 0.40317195653915405,
+   "ent_filter_hits@3": 0.5642737746238708,
+   "ent_filter_hits@10": 0.7003338932991028,
+   "ent_raw_mrr": 0.5049462914466858,
+   "ent_raw_hits@1": 0.3998330533504486,
+   "ent_raw_hits@3": 0.5642737746238708,
+   "ent_raw_hits@10": 0.7003338932991028
+  },
+  "event:economic_cooperation": {
+   "n": 346,
+   "ent_filter_mrr": 0.4071815311908722,
+   "ent_filter_hits@1": 0.2774566411972046,
+   "ent_filter_hits@3": 0.4566473960876465,
+   "ent_filter_hits@10": 0.7080925107002258,
+   "ent_raw_mrr": 0.40645211935043335,
+   "ent_raw_hits@1": 0.2774566411972046,
+   "ent_raw_hits@3": 0.45375722646713257,
+   "ent_raw_hits@10": 0.7080925107002258
+  },
+  "event:protests": {
+   "n": 590,
+   "ent_filter_mrr": 0.6524646878242493,
+   "ent_filter_hits@1": 0.5644067525863647,
+   "ent_filter_hits@3": 0.701694905757904,
+   "ent_filter_hits@10": 0.805084764957428,
+   "ent_raw_mrr": 0.6510114073753357,
+   "ent_raw_hits@1": 0.5627118349075317,
+   "ent_raw_hits@3": 0.699999988079071,
+   "ent_raw_hits@10": 0.805084764957428
+  },
+  "event:sanctions": {
+   "n": 518,
+   "ent_filter_mrr": 0.6128103137016296,
+   "ent_filter_hits@1": 0.49806949496269226,
+   "ent_filter_hits@3": 0.700772225856781,
+   "ent_filter_hits@10": 0.8204632997512817,
+   "ent_raw_mrr": 0.6109299659729004,
+   "ent_raw_hits@1": 0.4961389899253845,
+   "ent_raw_hits@3": 0.6988416910171509,
+   "ent_raw_hits@10": 0.8204632997512817
+  },
+  "pair:cross_border": {
+   "n": 42824,
+   "ent_filter_mrr": 0.40755152702331543,
+   "ent_filter_hits@1": 0.3008826971054077,
+   "ent_filter_hits@3": 0.46114328503608704,
+   "ent_filter_hits@10": 0.6132542490959167,
+   "ent_raw_mrr": 0.3895750045776367,
+   "ent_raw_hits@1": 0.2714599370956421,
+   "ent_raw_hits@3": 0.4534139633178711,
+   "ent_raw_hits@10": 0.6111759543418884
+  },
+  "pair:domestic": {
+   "n": 42256,
+   "ent_filter_mrr": 0.5922962427139282,
+   "ent_filter_hits@1": 0.481351763010025,
+   "ent_filter_hits@3": 0.6580603718757629,
+   "ent_filter_hits@10": 0.8035072088241577,
+   "ent_raw_mrr": 0.5844696760177612,
+   "ent_raw_hits@1": 0.46999242901802063,
+   "ent_raw_hits@3": 0.6532090306282043,
+   "ent_raw_hits@10": 0.802276611328125
+  },
+  "pair:unknown": {
+   "n": 7238,
+   "ent_filter_mrr": 0.265350341796875,
+   "ent_filter_hits@1": 0.17739707231521606,
+   "ent_filter_hits@3": 0.28723403811454773,
+   "ent_filter_hits@10": 0.4436308443546295,
+   "ent_raw_mrr": 0.262333482503891,
+   "ent_raw_hits@1": 0.17449571192264557,
+   "ent_raw_hits@3": 0.2841945290565491,
+   "ent_raw_hits@10": 0.4426637291908264
+  },
+  "subject:High income": {
+   "n": 31559,
+   "ent_filter_mrr": 0.49919581413269043,
+   "ent_filter_hits@1": 0.39633703231811523,
+   "ent_filter_hits@3": 0.5592699646949768,
+   "ent_filter_hits@10": 0.6875693202018738,
+   "ent_raw_mrr": 0.4828273355960846,
+   "ent_raw_hits@1": 0.36778733134269714,
+   "ent_raw_hits@3": 0.5550239086151123,
+   "ent_raw_hits@10": 0.6864602565765381
+  },
+  "subject:Low income": {
+   "n": 7411,
+   "ent_filter_mrr": 0.49576398730278015,
+   "ent_filter_hits@1": 0.38119012117385864,
+   "ent_filter_hits@3": 0.5595735907554626,
+   "ent_filter_hits@10": 0.715423047542572,
+   "ent_raw_mrr": 0.4907171428203583,
+   "ent_raw_hits@1": 0.37376871705055237,
+   "ent_raw_hits@3": 0.5541762113571167,
+   "ent_raw_hits@10": 0.7146134376525879
+  },
+  "subject:Lower middle income": {
+   "n": 21836,
+   "ent_filter_mrr": 0.4881034791469574,
+   "ent_filter_hits@1": 0.38111376762390137,
+   "ent_filter_hits@3": 0.5403004288673401,
+   "ent_filter_hits@10": 0.7023722529411316,
+   "ent_raw_mrr": 0.4781583249568939,
+   "ent_raw_hits@1": 0.36764976382255554,
+   "ent_raw_hits@3": 0.5330646634101868,
+   "ent_raw_hits@10": 0.7004488110542297
+  },
+  "subject:Not classified": {
+   "n": 868,
+   "ent_filter_mrr": 0.5309751033782959,
+   "ent_filter_hits@1": 0.42396312952041626,
+   "ent_filter_hits@3": 0.5829492807388306,
+   "ent_filter_hits@10": 0.7546082735061646,
+   "ent_raw_mrr": 0.5167799592018127,
+   "ent_raw_hits@1": 0.3963133692741394,
+   "ent_raw_hits@3": 0.5829492807388306,
+   "ent_raw_hits@10": 0.7546082735061646
+  },
+  "subject:Upper middle income": {
+   "n": 26792,
+   "ent_filter_mrr": 0.47342434525489807,
+   "ent_filter_hits@1": 0.36025679111480713,
+   "ent_filter_hits@3": 0.5319125056266785,
+   "ent_filter_hits@10": 0.693751871585846,
+   "ent_raw_mrr": 0.46111735701560974,
+   "ent_raw_hits@1": 0.3424902856349945,
+   "ent_raw_hits@3": 0.5238130688667297,
+   "ent_raw_hits@10": 0.6914750933647156
+  },
+  "subject:no country": {
+   "n": 3852,
+   "ent_filter_mrr": 0.30382534861564636,
+   "ent_filter_hits@1": 0.21651090681552887,
+   "ent_filter_hits@3": 0.33281412720680237,
+   "ent_filter_hits@10": 0.4792315661907196,
+   "ent_raw_mrr": 0.30143824219703674,
+   "ent_raw_hits@1": 0.2136552482843399,
+   "ent_raw_hits@3": 0.33047768473625183,
+   "ent_raw_hits@10": 0.47819313406944275
+  }
+ }
+}

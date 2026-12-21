@@ -23,11 +23,13 @@ I18, I0515 = "configs/icews18_baseline.yaml", "configs/icews0515_baseline.yaml"
 SEEDS = (42, 43, 44)
 
 
-def job(config, seed, econ="off", groups=None):
+def job(config, seed, econ="off", groups=None, where=None):
     name = "regcn" if econ == "off" else "deepworld"
     args = [config, "--seed", str(seed), "--name", name, "--econ", econ]
     if groups:
         args += ["--groups", groups]
+    if where:
+        args += ["--where", where]
     return args
 
 
@@ -45,6 +47,8 @@ JOBS = (
     + [job(I0515, s, "shuffled") for s in SEEDS]
     # 6. ICEWS05-15 slow vs fast indicators (proposal §3.4; the dataset where econ helps)
     + [job(I0515, s, "on", "slow") for s in SEEDS] + [job(I0515, s, "on", "fast") for s in SEEDS]
+    # 7. new design: pairwise decoder-side economic score (pair_fusion.py), each with its shuffled control
+    + [job(c, s, econ, where="decoder") for c in (I18, I0515) for econ in ("on", "shuffled") for s in SEEDS]
 )
 
 
@@ -52,6 +56,8 @@ def name_of(args):
     o = [f"seed={args[2]}", f"name={args[4]}", f'econ.mode="{args[6]}"']
     if "--groups" in args:
         o.append(f"econ.groups=[{args[args.index('--groups') + 1]}]")
+    if "--where" in args:
+        o.append(f"econ.where={args[args.index('--where') + 1]}")
     return run_name(load_config(ROOT / args[0], o))
 
 

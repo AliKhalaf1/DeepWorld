@@ -23,7 +23,7 @@ class REGCN(nn.Module):
     def __init__(self, num_entities, num_relations, num_words=0, num_static_rels=0, dim=200, num_layers=2,
                  dropout=0.2, input_dropout=0.2, hidden_dropout=0.2, feat_dropout=0.2, self_loop=True,
                  layer_norm=True, use_static=True, num_bases=100, static_weight=0.5, angle=10, discount=1,
-                 fusion=None):
+                 fusion=None, pair=None):
         super().__init__()
         self.num_entities = num_entities
         self.num_relations = num_relations
@@ -51,6 +51,7 @@ class REGCN(nn.Module):
         self.entity_decoder = ConvTransE(dim, input_dropout, hidden_dropout, feat_dropout)
         self.relation_decoder = ConvTransR(dim, input_dropout, hidden_dropout, feat_dropout)
         self.fusion = fusion  # None = plain RE-GCN
+        self.pair = pair      # decoder-side economic score (pair_fusion.py); None = not used
 
     def _norm(self, x):
         return F.normalize(x) if self.layer_norm else x
@@ -191,6 +192,8 @@ class REGCN(nn.Module):
         entity_scores = self.entity_decoder(
             ent, rel_h, queries
         )
+        if self.pair is not None:  # economy of the last history day (frozen in multi-step)
+            entity_scores = entity_scores + self.pair(queries, history[-1].time)
         relation_scores = self.relation_decoder(
             ent, rel_h, queries
         )
@@ -232,7 +235,10 @@ class REGCN(nn.Module):
         queries = add_inverse(triples, self.num_relations)
         embs, static_emb, rel_h = self.forward(history, static_graph)
         ent = self._norm(embs[-1])
-        loss_ent = F.cross_entropy(self.entity_decoder(ent, rel_h, queries), queries[:, 2])
+        ent_scores = self.entity_decoder(ent, rel_h, queries)
+        if self.pair is not None:  # economy of the last history day = the day before the target
+            ent_scores = ent_scores + self.pair(queries, history[-1].time)
+        loss_ent = F.cross_entropy(ent_scores, queries[:, 2])
         loss_rel = F.cross_entropy(self.relation_decoder(ent, rel_h, queries), queries[:, 1])
         loss_static = self._static_loss(static_emb, embs) if self.use_static else torch.zeros((), device=ent.device)
         return {"ent": loss_ent, "rel": loss_rel, "static": loss_static}
