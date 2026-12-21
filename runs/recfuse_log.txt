@@ -1,0 +1,33 @@
+﻿23:40:13 start runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42
+23:41:04 done (exit 0) runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42
+23:41:04 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed42
+23:41:09 done (exit 1) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed42
+23:41:09 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed42
+23:41:15 done (exit 1) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed42
+23:41:15 start runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+23:42:04 done (exit 0) runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+23:42:04 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed43
+23:42:10 done (exit 1) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed43
+23:42:10 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed43
+23:42:16 done (exit 1) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed43
+23:42:16 start runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44
+23:43:04 done (exit 0) runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44
+23:43:04 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed44
+23:43:09 done (exit 1) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed44
+23:43:09 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed44
+23:43:14 done (exit 1) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed44
+23:43:14 all done
+23:43:46 retry after restoring datasets/features
+23:43:46 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed42
+23:45:00 done (exit 0) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed42
+23:45:00 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed42
+23:45:48 done (exit 0) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed42
+23:45:48 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed43
+23:47:02 done (exit 0) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed43
+23:47:02 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed43
+23:47:52 done (exit 0) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed43
+23:47:52 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed44
+23:49:11 done (exit 0) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed44
+23:49:11 start runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed44
+23:50:02 done (exit 0) runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast-decoder_seed44
+23:50:02 all done

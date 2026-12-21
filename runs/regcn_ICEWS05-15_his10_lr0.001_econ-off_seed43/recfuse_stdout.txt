@@ -1,0 +1,16 @@
+﻿TEST (single_step, epoch 9):
+ent_raw     MRR  47.11 | H@1  35.67 | H@3  53.43 | H@10  68.82
+ent_filter  MRR  48.32 | H@1  37.55 | H@3  54.10 | H@10  69.00
+
+TEST (multi_step, epoch 9):
+ent_raw     MRR  39.63 | H@1  28.66 | H@3  44.81 | H@10  61.07
+ent_filter  MRR  40.55 | H@1  30.09 | H@3  45.35 | H@10  61.21
+
+TEST (single_step_no_recurrence, epoch 9):
+ent_raw     MRR  46.48 | H@1  35.15 | H@3  52.80 | H@10  67.93
+ent_filter  MRR  47.72 | H@1  37.09 | H@3  53.39 | H@10  68.08
+
+TEST (multi_step_no_recurrence, epoch 9):
+ent_raw     MRR  37.68 | H@1  26.84 | H@3  42.49 | H@10  58.82
+ent_filter  MRR  38.58 | H@1  28.27 | H@3  42.96 | H@10  59.01
+
