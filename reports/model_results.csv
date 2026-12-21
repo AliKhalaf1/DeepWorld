@@ -1,0 +1,569 @@
+experiment,dataset,protocol,ranking,model,seed,queries,alpha,added_decoder_parameters,mrr,hits@1,hits@3,hits@10,source
+cutoff,ICEWS05-15,train,filtered,RE-GCN / Recurrence (0.30),42,92318,0.3,,38.84148598,28.84161174,43.42814982,58.33964944,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,filtered,RE-GCN / Recurrence (0.30),43,92318,0.3,,38.23990524,28.12452614,42.82805026,58.27032924,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,filtered,RE-GCN / Recurrence (0.30),44,92318,0.3,,38.50814104,28.57405841,42.81288683,57.83054233,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,filtered,Economics / Recurrence (0.30),42,92318,0.3,,39.58352506,29.46445942,44.05533075,59.44019556,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,filtered,Economics / Recurrence (0.30),43,92318,0.3,,39.11477625,29.02359366,43.74444783,58.87150764,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,filtered,Economics / Recurrence (0.30),44,92318,0.3,,38.91728520,28.77878547,43.50939095,58.77727270,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,filtered,Shuffled / Recurrence (0.30),42,92318,0.3,,39.33159411,29.17415798,43.94592643,59.25496817,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,filtered,Shuffled / Recurrence (0.30),43,92318,0.3,,39.01732564,28.93693447,43.63179505,58.69819522,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,filtered,Shuffled / Recurrence (0.30),44,92318,0.3,,39.16865587,29.07017171,43.68487298,59.08706784,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,RE-GCN / Backbone,42,92318,,,37.24817932,26.71418488,42.25828052,57.58681893,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,RE-GCN / Backbone,43,92318,,,36.63682640,26.19207501,41.37221277,57.10803866,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,RE-GCN / Backbone,44,92318,,,36.57259345,26.00684464,41.52819514,57.01488256,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,RE-GCN / Graph memory,42,92318,,,38.04422021,27.47351527,42.97645092,58.55087638,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,RE-GCN / Graph memory,43,92318,,,37.89248168,27.12472081,43.11943352,58.24324489,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,RE-GCN / Graph memory,44,92318,,,38.12585473,27.63166428,43.22342277,58.13384056,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,RE-GCN / Recurrence (0.30),42,92318,0.3,,37.96909750,27.51251161,42.92445779,58.19558501,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,RE-GCN / Recurrence (0.30),43,92318,0.3,,37.34909892,26.73368156,42.43051112,58.13708901,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,RE-GCN / Recurrence (0.30),44,92318,0.3,,37.59991825,27.11713910,42.33952165,57.68430829,runs/ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Backbone,42,92318,,,37.81800866,27.17238367,42.76955724,58.47722292,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Backbone,43,92318,,,37.46835887,26.74126327,42.49767065,57.92803168,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Backbone,44,92318,,,37.03123033,26.16174519,42.26802886,57.68647790,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Graph memory,42,92318,,,39.21549618,28.30542326,44.63484883,60.07712483,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Graph memory,43,92318,,,38.65075111,27.87755430,43.82568896,59.35786963,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Graph memory,44,92318,,,38.72993588,27.88296938,44.07157898,59.14447904,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Economic memory,42,92318,,,39.20352161,28.35308313,44.58285570,59.98288393,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Economic memory,43,92318,,,38.54404390,27.65116096,43.91992986,59.31237936,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Economic memory,44,92318,,,38.74381483,27.93929577,44.21889484,59.03074145,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Recurrence (0.30),42,92318,0.3,,38.70938420,28.12669277,43.52455735,59.27338004,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Recurrence (0.30),43,92318,0.3,,38.22820783,27.63274908,43.24183762,58.72202516,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Economics / Recurrence (0.30),44,92318,0.3,,38.00703585,27.33702958,43.04902554,58.61912370,runs/ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Shuffled / Backbone,42,92318,,,37.71055341,26.94274187,42.90279150,58.38406086,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Shuffled / Backbone,43,92318,,,37.16810048,26.58094764,42.19978750,57.64314532,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Shuffled / Backbone,44,92318,,,37.44568229,26.81275606,42.29511023,58.07642937,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Shuffled / Economic memory,42,92318,,,38.91170621,28.15918922,44.06616390,59.60051417,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Shuffled / Economic memory,43,92318,,,38.38788271,27.49843001,43.63612831,59.25279856,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Shuffled / Economic memory,44,92318,,,38.79897594,28.19168568,43.80727410,59.15530920,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Shuffled / Recurrence (0.30),42,92318,0.3,,38.44547570,27.79739499,43.43248308,59.09681916,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Shuffled / Recurrence (0.30),43,92318,0.3,,38.14021349,27.56342292,43.05769205,58.55413079,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/fixed_history.json
+cutoff,ICEWS05-15,train,raw,Shuffled / Recurrence (0.30),44,92318,0.3,,38.27617764,27.67716050,43.23750436,58.96250010,runs/ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/fixed_history.json
+decoder,ICEWS05-15,multi,filtered,Frozen RE-GCN,42,92318,,0,39.28312957,28.91202271,43.87876689,59.74891186,runs/exposure/baseline_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Frozen RE-GCN,43,92318,,0,38.54249120,28.26534510,43.05552542,58.86067748,runs/exposure/baseline_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Frozen RE-GCN,44,92318,,0,38.56626451,28.04111838,43.25483739,59.07948613,runs/exposure/baseline_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Current indicators + actor gate,42,92318,,22688,39.21598494,28.80045176,43.85601878,59.71424580,runs/exposure/levels_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Current indicators + actor gate,43,92318,,22688,39.02948797,28.69646251,43.81810725,59.34812427,runs/exposure/levels_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Current indicators + actor gate,44,92318,,22688,38.58454227,28.04328501,43.35340858,59.15314555,runs/exposure/levels_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,12-month GRU,42,92318,,22496,39.16061223,28.72245908,43.80077422,59.69367027,runs/exposure/trajectory_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,12-month GRU,43,92318,,22496,38.46581578,28.04545164,43.05444360,58.98308158,runs/exposure/trajectory_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,12-month GRU,44,92318,,22496,38.60931098,28.07794809,43.24400425,59.31020975,runs/exposure/trajectory_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,12-month GRU + actor gate,42,92318,,29280,39.20310736,28.79178524,43.74119937,59.79765654,runs/exposure/exposure_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,12-month GRU + actor gate,43,92318,,29280,39.11966383,28.68129611,44.06183064,59.91464257,runs/exposure/exposure_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,12-month GRU + actor gate,44,92318,,29280,39.16404545,28.87627482,43.60254705,59.58859324,runs/exposure/exposure_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Trade dependence,42,92318,,13096,39.26982582,28.78203690,43.88201535,59.84531641,runs/exposure/trade_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Trade dependence,43,92318,,13096,38.57759833,28.12127769,43.13026667,59.21596885,runs/exposure/trade_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Trade dependence,44,92318,,13096,38.80359232,28.19385231,43.64046156,59.32429433,runs/exposure/trade_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Aid dependence,42,92318,,12964,39.27340508,28.88169289,43.82894039,59.72291231,runs/exposure/aid_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Aid dependence,43,92318,,12964,38.53760660,28.26426029,43.10427010,58.75885487,runs/exposure/aid_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Aid dependence,44,92318,,12964,38.57680559,28.05303335,43.26133430,59.06107426,runs/exposure/aid_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Relative GDP and shared price exposure,42,92318,,12964,39.36378956,28.94451916,43.94484162,59.84423161,runs/exposure/macro_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Relative GDP and shared price exposure,43,92318,,12964,38.67655993,28.35308313,43.21584105,59.15423036,runs/exposure/macro_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Relative GDP and shared price exposure,44,92318,,12964,38.81034851,28.18085253,43.70653629,59.45428014,runs/exposure/macro_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,All bilateral features,42,92318,,13360,39.34537172,28.97809744,43.94917488,59.75649357,runs/exposure/bilateral_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,All bilateral features,43,92318,,13360,38.75860870,28.47873569,43.19742620,59.22680497,runs/exposure/bilateral_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,All bilateral features,44,92318,,13360,38.84145319,28.24151218,43.59063208,59.52360034,runs/exposure/bilateral_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,GRU + actor gate + bilateral,42,92318,,29808,39.41733539,29.00301218,44.06832755,59.92547274,runs/exposure/full_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,GRU + actor gate + bilateral,43,92318,,29808,39.23947811,28.86111140,44.04666424,59.68067050,runs/exposure/full_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,GRU + actor gate + bilateral,44,92318,,29808,39.04273510,28.69429588,43.59388053,59.60376263,runs/exposure/full_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + actor gate,42,92318,,29024,39.35461044,28.91093791,44.24380958,59.64708924,runs/exposure/country_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + actor gate,43,92318,,29024,38.58064711,28.08769643,43.16817820,59.06215310,runs/exposure/country_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + actor gate,44,92318,,29024,38.77333701,28.22201550,43.78885925,59.33728814,runs/exposure/country_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + full economics,42,92318,,37136,39.43580687,29.13083136,44.07482743,59.81498957,runs/exposure/country_full_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + full economics,43,92318,,37136,38.70381415,28.25342715,43.35774183,59.16506052,runs/exposure/country_full_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + full economics,44,92318,,37136,38.90780509,28.49498391,43.51047575,59.45969224,runs/exposure/country_full_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + frozen economics,42,92318,,37136,39.41317201,29.02575731,44.13332045,59.76082683,runs/exposure/country_static_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + frozen economics,43,92318,,37136,38.62388432,28.19493413,43.04035902,59.04698968,runs/exposure/country_static_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + frozen economics,44,92318,,37136,39.15359080,28.71054411,43.85601878,59.79332328,runs/exposure/country_static_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + shuffled economics,42,92318,,37136,39.26725388,28.93260121,43.88960004,59.56151485,runs/exposure/country_shuffled_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + shuffled economics,43,92318,,37136,38.78115118,28.47007215,43.33174527,59.26796794,runs/exposure/country_shuffled_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Country ID + shuffled economics,44,92318,,37136,38.82508278,28.34550142,43.66212487,59.18997526,runs/exposure/country_shuffled_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Frozen bilateral features,42,92318,,13360,39.22190964,28.79286706,43.72603297,59.67633724,runs/exposure/bilateral_static_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Frozen bilateral features,43,92318,,13360,38.64644468,28.34333479,43.02627742,59.05674100,runs/exposure/bilateral_static_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Frozen bilateral features,44,92318,,13360,38.83056641,28.26101184,43.48014593,59.63408947,runs/exposure/bilateral_static_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Shuffled bilateral features,42,92318,,13360,39.31834102,28.93585265,43.86685193,59.83773470,runs/exposure/bilateral_shuffled_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Shuffled bilateral features,43,92318,,13360,38.55908215,28.24367881,43.11726987,59.06648636,runs/exposure/bilateral_shuffled_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Shuffled bilateral features,44,92318,,13360,38.64709735,28.11369300,43.41406822,59.20297503,runs/exposure/bilateral_shuffled_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,"Full economics, frozen",42,92318,,29808,39.53557312,29.17632461,44.24056113,59.84423161,runs/exposure/full_static_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,"Full economics, frozen",43,92318,,29808,39.36602771,28.99651229,44.18531656,59.69367027,runs/exposure/full_static_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,"Full economics, frozen",44,92318,,29808,39.38696384,29.06475365,44.07049417,59.83448625,runs/exposure/full_static_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,"Full economics, shuffled",42,92318,,29808,39.26248848,28.72787416,44.08024549,59.91247892,runs/exposure/full_shuffled_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,"Full economics, shuffled",43,92318,,29808,38.65681291,28.30542326,43.26783419,59.17697549,runs/exposure/full_shuffled_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,"Full economics, shuffled",44,92318,,29808,38.90142143,28.62063646,43.20825934,59.17697549,runs/exposure/full_shuffled_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Frozen national + current bilateral,42,92318,,29808,39.42534924,28.97268236,44.19073164,59.79007483,runs/exposure/national_fixed_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Frozen national + current bilateral,43,92318,,29808,39.21602070,28.71379256,44.13873851,59.75649357,runs/exposure/national_fixed_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Frozen national + current bilateral,44,92318,,29808,39.30497468,28.90552282,43.84951890,59.84423161,runs/exposure/national_fixed_seed44/results.json
+decoder,ICEWS05-15,multi,filtered,Current national + frozen bilateral,42,92318,,29808,39.43423927,29.10483181,43.97517145,59.87781286,runs/exposure/bilateral_fixed_seed42/results.json
+decoder,ICEWS05-15,multi,filtered,Current national + frozen bilateral,43,92318,,29808,39.32963014,28.90118957,44.18964982,59.83664989,runs/exposure/bilateral_fixed_seed43/results.json
+decoder,ICEWS05-15,multi,filtered,Current national + frozen bilateral,44,92318,,29808,39.24852610,28.91418934,43.74336600,59.83557105,runs/exposure/bilateral_fixed_seed44/results.json
+decoder,ICEWS05-15,multi,raw,Frozen RE-GCN,42,92318,,0,38.37552369,27.51034498,43.43789816,59.58426595,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Frozen RE-GCN,43,92318,,0,37.66502142,26.89507902,42.67640114,58.66569877,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Frozen RE-GCN,44,92318,,0,37.67155409,26.64052546,42.72622764,58.86176229,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Current indicators + actor gate,42,92318,,22688,38.29308152,27.37385929,43.36749017,59.50085521,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Current indicators + actor gate,43,92318,,22688,38.13219368,27.29153633,43.38048995,59.09573436,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Current indicators + actor gate,44,92318,,22688,37.68942654,26.64160728,42.84213185,59.00474191,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,12-month GRU,42,92318,,22496,38.23470473,27.26337314,43.37182343,59.52793360,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,12-month GRU,43,92318,,22496,37.60283887,26.70551836,42.62982309,58.76318812,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,12-month GRU,44,92318,,22496,37.71404326,26.67627037,42.72189736,59.17589068,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,12-month GRU + actor gate,42,92318,,29280,38.28279972,27.36086249,43.26891899,59.62542295,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,12-month GRU + actor gate,43,92318,,29280,38.19306195,27.22004354,43.52022409,59.79115367,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,12-month GRU + actor gate,44,92318,,29280,38.27057481,27.49409676,43.14218163,59.35462117,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Trade dependence,42,92318,,13096,38.34886551,27.33919621,43.39348674,59.67308879,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Trade dependence,43,92318,,13096,37.68856227,26.70985162,42.72297919,59.01991129,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Trade dependence,44,92318,,13096,37.88908422,26.73259676,43.10102165,59.12714601,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Aid dependence,42,92318,,12964,38.35905790,27.45726705,43.36532354,59.57667828,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Aid dependence,43,92318,,12964,37.66207695,26.90049708,42.72947907,58.54437947,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Aid dependence,44,92318,,12964,37.67908514,26.64485872,42.73814559,58.87584090,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Relative GDP and shared price exposure,42,92318,,12964,38.44254613,27.49951184,43.46714616,59.69258547,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Relative GDP and shared price exposure,43,92318,,12964,37.80194819,26.99690163,42.81722009,58.94841552,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Relative GDP and shared price exposure,44,92318,,12964,37.90812492,26.74668133,43.12485158,59.23871994,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,All bilateral features,42,92318,,13360,38.39731514,27.45835185,43.49422753,59.62001085,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,All bilateral features,43,92318,,13360,37.86154389,27.06622779,42.80855358,59.03832316,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,All bilateral features,44,92318,,13360,37.94284761,26.82250440,43.05769205,59.36220288,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,GRU + actor gate + bilateral,42,92318,,29808,38.48935068,27.56017148,43.54946911,59.74891186,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,GRU + actor gate + bilateral,43,92318,,29808,38.33548725,27.46701539,43.60796511,59.45535898,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,GRU + actor gate + bilateral,44,92318,,29808,38.15898299,27.31319964,43.08368862,59.46619511,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + actor gate,42,92318,,29024,38.44071925,27.48868167,43.74336600,59.45860744,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + actor gate,43,92318,,29024,37.71355450,26.74668133,42.75872409,58.86067748,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + actor gate,44,92318,,29024,37.88714707,26.83983743,43.16384792,59.11847949,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + full economics,42,92318,,37136,38.50925863,27.67066061,43.61229539,59.66333747,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + full economics,43,92318,,37136,37.84816861,26.93732679,42.94178784,58.93758535,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + full economics,44,92318,,37136,38.04414570,27.15396881,42.86379814,59.26146507,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + frozen economics,42,92318,,37136,38.48686516,27.56667137,43.65237653,59.62542295,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + frozen economics,43,92318,,37136,37.76248991,26.85066760,42.62007475,58.85092616,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + frozen economics,44,92318,,37136,38.25869262,27.32403278,43.32091212,59.57018137,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + shuffled economics,42,92318,,37136,38.37413490,27.53417492,43.39890480,59.35570598,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + shuffled economics,43,92318,,37136,37.90486753,27.08030939,42.86163151,59.05132294,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Country ID + shuffled economics,44,92318,,37136,37.94073164,26.95899010,43.06635857,59.00799632,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Frozen bilateral features,42,92318,,13360,38.29214871,27.31861472,43.25158596,59.53984857,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Frozen bilateral features,43,92318,,13360,37.78019547,27.00231671,42.63090491,58.85201097,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Frozen bilateral features,44,92318,,13360,37.93419898,26.85608566,42.97536910,59.48569179,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Shuffled bilateral features,42,92318,,13360,38.39135766,27.48109698,43.43031645,59.66225266,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Shuffled bilateral features,43,92318,,13360,37.68573701,26.88749731,42.73922741,58.88342261,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Shuffled bilateral features,44,92318,,13360,37.75320947,26.71418488,42.86921322,58.99716020,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,"Full economics, frozen",42,92318,,29808,38.60440552,27.73348689,43.76502931,59.69908237,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,"Full economics, frozen",43,92318,,29808,38.45272660,27.57208645,43.64479184,59.49218869,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,"Full economics, frozen",44,92318,,29808,38.48180473,27.65982747,43.65129173,59.69367027,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,"Full economics, shuffled",42,92318,,29808,38.33768666,27.29045153,43.61012876,59.75432992,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,"Full economics, shuffled",43,92318,,29808,37.78840601,26.96873844,42.79772043,58.97008181,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,"Full economics, shuffled",44,92318,,29808,38.05453777,27.34136283,42.77822375,58.99066329,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Frozen national + current bilateral,42,92318,,29808,38.49549890,27.53092647,43.68162155,59.62542295,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Frozen national + current bilateral,43,92318,,29808,38.31651509,27.32403278,43.58955026,59.51493979,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Frozen national + current bilateral,44,92318,,29808,38.40551078,27.50709355,43.39565337,59.71316695,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Current national + frozen bilateral,42,92318,,29808,38.51068318,27.66849399,43.45956445,59.74133015,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Current national + frozen bilateral,43,92318,,29808,38.41916919,27.49084830,43.71736944,59.57776308,reports/exposure_raw.csv
+decoder,ICEWS05-15,multi,raw,Current national + frozen bilateral,44,92318,,29808,38.35299611,27.52117813,43.26458573,59.69583392,reports/exposure_raw.csv
+early,ICEWS05-15,multi,filtered,Shuffled,42,92318,,,38.86286318,28.66288126,43.00353229,59.16830897,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+early,ICEWS05-15,multi,filtered,Shuffled,43,92318,,,38.69959712,28.19710076,43.30683053,59.10006762,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+early,ICEWS05-15,multi,filtered,Shuffled,44,92318,,,38.60671222,27.81580985,43.92317832,59.55826640,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+early,ICEWS05-15,multi,filtered,Slow,42,92318,,,38.60937357,28.28267515,42.81288683,58.99932981,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed42/results.json
+early,ICEWS05-15,multi,filtered,Slow,43,92318,,,38.76107037,28.35850120,43.31116378,58.92675519,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed43/results.json
+early,ICEWS05-15,multi,filtered,Slow,44,92318,,,39.27801549,28.91960442,43.76394749,59.41528082,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed44/results.json
+early,ICEWS05-15,multi,filtered,Fast,42,92318,,,38.49554062,27.95771062,43.31874549,59.19647217,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed42/results.json
+early,ICEWS05-15,multi,filtered,Fast,43,92318,,,38.56712878,28.02270353,43.34257543,59.24738646,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed43/results.json
+early,ICEWS05-15,multi,filtered,Fast,44,92318,,,38.55202794,28.02595496,43.43031645,59.12281275,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed44/results.json
+early,ICEWS05-15,multi,filtered,Slow + fast,42,92318,,,39.23087716,28.81344855,43.67945492,59.89514589,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+early,ICEWS05-15,multi,filtered,Slow + fast,43,92318,,,38.75816762,28.49281728,42.95262098,59.12931561,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+early,ICEWS05-15,multi,filtered,Slow + fast,44,92318,,,38.74295354,28.06386650,43.43898296,59.41528082,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+early,ICEWS05-15,multi,filtered,RE-GCN,42,92318,,,38.54792714,28.11261117,43.24075580,58.73177648,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42/results.json
+early,ICEWS05-15,multi,filtered,RE-GCN,43,92318,,,38.57866824,28.26750875,42.96020269,59.01015997,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43/results.json
+early,ICEWS05-15,multi,filtered,RE-GCN,44,92318,,,38.73741031,28.12669277,43.54405403,59.32429433,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44/results.json
+early,ICEWS05-15,multi,raw,Shuffled,42,92318,,,37.97541261,27.28828490,42.59191155,59.02099013,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+early,ICEWS05-15,multi,raw,Shuffled,43,92318,,,37.81867623,26.84525251,42.74030924,58.91050696,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+early,ICEWS05-15,multi,raw,Shuffled,44,92318,,,37.74912655,26.51162148,43.32957864,59.35353637,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+early,ICEWS05-15,multi,raw,Slow,42,92318,,,37.76615560,26.98065341,42.43267775,58.85742903,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed42/results.json
+early,ICEWS05-15,multi,raw,Slow,43,92318,,,37.86209822,26.93624198,42.91579127,58.73827338,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed43/results.json
+early,ICEWS05-15,multi,raw,Slow,44,92318,,,38.39251697,27.49951184,43.39240491,59.21596885,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed44/results.json
+early,ICEWS05-15,multi,raw,Fast,42,92318,,,37.62104511,26.61561072,42.86704659,59.01124477,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed42/results.json
+early,ICEWS05-15,multi,raw,Fast,43,92318,,,37.68334091,26.66544020,42.82588363,59.11740065,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed43/results.json
+early,ICEWS05-15,multi,raw,Fast,44,92318,,,37.71668375,26.78242624,42.89954305,58.97766352,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed44/results.json
+early,ICEWS05-15,multi,raw,Slow + fast,42,92318,,,38.31488788,27.37819254,43.20392609,59.77923870,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+early,ICEWS05-15,multi,raw,Slow + fast,43,92318,,,37.90958226,27.17888057,42.55508184,58.98741484,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+early,ICEWS05-15,multi,raw,Slow + fast,44,92318,,,37.88108826,26.72176659,42.96886921,59.25604701,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+early,ICEWS05-15,multi,raw,RE-GCN,42,92318,,,37.67394722,26.76292956,42.72622764,58.61586928,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42/results.json
+early,ICEWS05-15,multi,raw,RE-GCN,43,92318,,,37.67686784,26.84091926,42.49117076,58.82493258,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43/results.json
+early,ICEWS05-15,multi,raw,RE-GCN,44,92318,,,37.78396249,26.57661438,43.04361045,59.20405388,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44/results.json
+early,ICEWS05-15,single,filtered,Shuffled,42,92318,,,48.03352952,37.36324310,53.70350480,68.57384443,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+early,ICEWS05-15,single,filtered,Shuffled,43,92318,,,48.15540910,37.34807968,53.99597287,68.62150431,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+early,ICEWS05-15,single,filtered,Shuffled,44,92318,,,48.12911153,37.36216128,54.02846932,68.53376627,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+early,ICEWS05-15,single,filtered,Slow,42,92318,,,48.10855389,37.38274276,53.88223529,68.77640486,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed42/results.json
+early,ICEWS05-15,single,filtered,Slow,43,92318,,,48.22585583,37.52681017,53.94939184,68.81973147,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed43/results.json
+early,ICEWS05-15,single,filtered,Slow,44,92318,,,48.18108380,37.46831715,53.85190248,68.86414289,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed44/results.json
+early,ICEWS05-15,single,filtered,Fast,42,92318,,,48.21339846,37.53655851,54.01005149,68.58792305,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed42/results.json
+early,ICEWS05-15,single,filtered,Fast,43,92318,,,47.95246720,37.11843789,53.86815071,68.53051186,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed43/results.json
+early,ICEWS05-15,single,filtered,Fast,44,92318,,,48.09924960,37.41090596,53.93531322,68.60200763,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed44/results.json
+early,ICEWS05-15,single,filtered,Slow + fast,42,92318,,,48.21497202,37.42498755,54.11729217,68.89663935,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+early,ICEWS05-15,single,filtered,Slow + fast,43,92318,,,47.99273014,37.13685274,53.87681723,68.79914999,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+early,ICEWS05-15,single,filtered,Slow + fast,44,92318,,,48.26727509,37.49431372,54.08804417,68.93780231,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+early,ICEWS05-15,single,filtered,RE-GCN,42,92318,,,47.91502655,37.13468611,53.81615758,68.47093701,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42/results.json
+early,ICEWS05-15,single,filtered,RE-GCN,43,92318,,,47.71885574,37.08702624,53.39478850,68.08422804,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43/results.json
+early,ICEWS05-15,single,filtered,RE-GCN,44,92318,,,48.10111225,37.31124997,54.15086746,68.54134798,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44/results.json
+early,ICEWS05-15,single,raw,Shuffled,42,92318,,,46.79121971,35.40154696,53.10123563,68.37886572,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+early,ICEWS05-15,single,raw,Shuffled,43,92318,,,46.89176977,35.37013233,53.33846211,68.45902205,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+early,ICEWS05-15,single,raw,Shuffled,44,92318,,,46.86791599,35.36688387,53.40237021,68.37561727,kaggle_out/shuffled/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+early,ICEWS05-15,single,raw,Slow,42,92318,,,46.84241414,35.37771702,53.21605802,68.55759621,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed42/results.json
+early,ICEWS05-15,single,raw,Slow,43,92318,,,46.98205888,35.56836247,53.33954096,68.62258911,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed43/results.json
+early,ICEWS05-15,single,raw,Slow,44,92318,,,46.95465863,35.54886281,53.17706466,68.72007847,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed44/results.json
+early,ICEWS05-15,single,raw,Fast,42,92318,,,46.90715075,35.47953665,53.39803696,68.42219234,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed42/results.json
+early,ICEWS05-15,single,raw,Fast,43,92318,,,46.68183327,35.11774540,53.23988795,68.35503578,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed43/results.json
+early,ICEWS05-15,single,raw,Fast,44,92318,,,46.83056176,35.40479541,53.27996612,68.41677427,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed44/results.json
+early,ICEWS05-15,single,raw,Slow + fast,42,92318,,,46.96008861,35.45029163,53.42186689,68.70057583,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+early,ICEWS05-15,single,raw,Slow + fast,43,92318,,,46.77128792,35.26397943,53.19980979,68.61500740,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+early,ICEWS05-15,single,raw,Slow + fast,44,92318,,,47.01500833,35.52719951,53.46736312,68.76340508,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+early,ICEWS05-15,single,raw,RE-GCN,42,92318,,,46.68551087,35.22390127,53.21497321,68.28570962,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed42/results.json
+early,ICEWS05-15,single,raw,RE-GCN,43,92318,,,46.48457766,35.15240848,52.79577374,67.92933345,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43/results.json
+early,ICEWS05-15,single,raw,RE-GCN,44,92318,,,46.80339694,35.25314629,53.50419283,68.38427782,runs/regcn_ICEWS05-15_his10_lr0.001_econ-off_seed44/results.json
+early,ICEWS18,multi,filtered,Fast,42,99090,,,28.96968722,19.47825253,32.48662949,47.45786786,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42/results.json
+early,ICEWS18,multi,filtered,Fast,43,99090,,,28.85623276,19.37733442,32.32919574,47.44172096,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43/results.json
+early,ICEWS18,multi,filtered,Fast,44,99090,,,29.08742428,19.61651146,32.57846534,47.58704305,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44/results.json
+early,ICEWS18,multi,filtered,Slow + fast,42,99090,,,29.17935252,19.67403442,32.77222812,47.72731960,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42/results.json
+early,ICEWS18,multi,filtered,Slow + fast,43,99090,,,29.21729088,19.68715340,32.78433979,47.85144925,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43/results.json
+early,ICEWS18,multi,filtered,Slow + fast,44,99090,,,29.19701934,19.58825290,32.84287155,47.80805409,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44/results.json
+early,ICEWS18,multi,filtered,Slow,42,99090,,,28.90386879,19.28852648,32.56231844,47.58603275,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42/results.json
+early,ICEWS18,multi,filtered,Slow,43,99090,,,29.07837927,19.42880303,32.73085058,47.96044230,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43/results.json
+early,ICEWS18,multi,filtered,Slow,44,99090,,,29.14500237,19.56100613,32.78332949,47.77475297,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44/results.json
+early,ICEWS18,multi,filtered,Shuffled,42,99090,,,29.05495465,19.46715117,32.58754611,47.82319367,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+early,ICEWS18,multi,filtered,Shuffled,43,99090,,,29.25911546,19.70330030,32.82167912,47.96144962,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+early,ICEWS18,multi,filtered,Shuffled,44,99090,,,29.16567624,19.63265836,32.87112713,47.66071439,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+early,ICEWS18,multi,filtered,RE-GCN,42,99090,,,29.11966443,19.58522648,32.69149363,47.61429131,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed42/results.json
+early,ICEWS18,multi,filtered,RE-GCN,43,99090,,,28.85226309,19.38742548,32.35543668,47.42254615,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed43/results.json
+early,ICEWS18,multi,filtered,RE-GCN,44,99090,,,29.20762002,19.59531754,32.95186162,47.86356091,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed44/results.json
+early,ICEWS18,multi,raw,Fast,42,99090,,,27.72316337,17.92310029,31.36441708,46.94217443,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42/results.json
+early,ICEWS18,multi,raw,Fast,43,99090,,,27.62768567,17.85144806,31.20294809,46.84832096,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43/results.json
+early,ICEWS18,multi,raw,Fast,44,99090,,,27.84521580,18.05934012,31.47845566,47.04712927,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44/results.json
+early,ICEWS18,multi,raw,Slow + fast,42,99090,,,27.91948915,18.08961630,31.57836497,47.13795781,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42/results.json
+early,ICEWS18,multi,raw,Slow + fast,43,99090,,,27.96760499,18.12796444,31.65203333,47.33172059,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43/results.json
+early,ICEWS18,multi,raw,Slow + fast,44,99090,,,27.91160345,17.97456890,31.70350194,47.30447233,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44/results.json
+early,ICEWS18,multi,raw,Slow,42,99090,,,27.67006755,17.76667684,31.38258159,47.05015719,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42/results.json
+early,ICEWS18,multi,raw,Slow,43,99090,,,27.83851027,17.89383441,31.60359263,47.45786786,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43/results.json
+early,ICEWS18,multi,raw,Slow,44,99090,,,27.89741158,17.98970699,31.73276782,47.27419615,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44/results.json
+early,ICEWS18,multi,raw,Shuffled,42,99090,,,27.81800926,17.93521047,31.43203259,47.34584987,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+early,ICEWS18,multi,raw,Shuffled,43,99090,,,27.96148956,18.05126667,31.70955777,47.40639925,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+early,ICEWS18,multi,raw,Shuffled,44,99090,,,27.93746591,18.10979992,31.76304400,47.16621339,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+early,ICEWS18,multi,raw,RE-GCN,42,99090,,,27.86958218,18.01594496,31.50368333,47.02190161,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed42/results.json
+early,ICEWS18,multi,raw,RE-GCN,43,99090,,,27.63618231,17.85649508,31.24432564,46.96942270,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed43/results.json
+early,ICEWS18,multi,raw,RE-GCN,44,99090,,,27.92287767,18.00282598,31.79433048,47.38823473,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed44/results.json
+early,ICEWS18,single,filtered,Fast,42,99090,,,32.47092664,22.29185700,36.50217056,52.37057209,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42/results.json
+early,ICEWS18,single,filtered,Fast,43,99090,,,32.50117302,22.31506705,36.60006225,52.45938301,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43/results.json
+early,ICEWS18,single,filtered,Fast,44,99090,,,32.71119893,22.53406048,36.77061498,52.67332792,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44/results.json
+early,ICEWS18,single,filtered,Slow + fast,42,99090,,,32.61381090,22.47250080,36.57079637,52.64608264,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42/results.json
+early,ICEWS18,single,filtered,Slow + fast,43,99090,,,32.59969354,22.41194993,36.63437366,52.72479653,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43/results.json
+early,ICEWS18,single,filtered,Slow + fast,44,99090,,,32.55652189,22.34837115,36.56171262,52.62387991,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44/results.json
+early,ICEWS18,single,filtered,Slow,42,99090,,,32.56371617,22.27369100,36.61116362,52.74901986,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42/results.json
+early,ICEWS18,single,filtered,Slow,43,99090,,,32.55092502,22.30194807,36.69997156,52.78332829,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43/results.json
+early,ICEWS18,single,filtered,Slow,44,99090,,,32.64157772,22.35543579,36.78474128,52.73993611,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44/results.json
+early,ICEWS18,single,filtered,Shuffled,42,99090,,,32.63619244,22.40488529,36.78272367,52.71167755,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+early,ICEWS18,single,filtered,Shuffled,43,99090,,,32.67604113,22.47855514,36.66565716,52.79543996,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+early,ICEWS18,single,filtered,Shuffled,44,99090,,,32.58459568,22.35644460,36.77465022,52.69653797,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+early,ICEWS18,single,filtered,RE-GCN,42,99090,,,32.70456195,22.60470390,36.77263260,52.50076056,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed42/results.json
+early,ICEWS18,single,filtered,RE-GCN,43,99090,,,32.46738911,22.26460874,36.52437329,52.59360075,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed43/results.json
+early,ICEWS18,single,filtered,RE-GCN,44,99090,,,32.49481320,22.25047946,36.72116399,52.34130621,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed44/results.json
+early,ICEWS18,single,raw,Fast,42,99090,,,30.90147972,20.28358132,35.18114984,51.73478723,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42/results.json
+early,ICEWS18,single,raw,Fast,43,99090,,,30.94504774,20.32192945,35.25179327,51.86496973,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43/results.json
+early,ICEWS18,single,raw,Fast,44,99090,,,31.13779128,20.52073926,35.42032540,52.07084417,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44/results.json
+early,ICEWS18,single,raw,Slow + fast,42,99090,,,31.04147315,20.46119720,35.25784612,52.03754306,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42/results.json
+early,ICEWS18,single,raw,Slow + fast,43,99090,,,31.03328347,20.39862871,35.28408706,52.12635398,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43/results.json
+early,ICEWS18,single,raw,Slow + fast,44,99090,,,30.96864820,20.28660923,35.19124091,52.00827718,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44/results.json
+early,ICEWS18,single,raw,Slow,42,99090,,,31.01836443,20.31688392,35.25683880,52.11020708,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42/results.json
+early,ICEWS18,single,raw,Slow,43,99090,,,30.98739982,20.30174583,35.35372019,52.15157866,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43/results.json
+early,ICEWS18,single,raw,Slow,44,99090,,,31.08836710,20.38954496,35.45261919,52.08901167,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44/results.json
+early,ICEWS18,single,raw,Shuffled,42,99090,,,31.08491004,20.42082995,35.45161188,52.11928487,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+early,ICEWS18,single,raw,Shuffled,43,99090,,,31.07704520,20.41578442,35.29216051,52.21415162,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+early,ICEWS18,single,raw,Shuffled,44,99090,,,31.02576733,20.34917772,35.41124463,52.08699107,runs/deepworld_ICEWS18_his3_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+early,ICEWS18,single,raw,RE-GCN,42,99090,,,31.14811778,20.59945613,35.40619612,51.89625621,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed42/results.json
+early,ICEWS18,single,raw,RE-GCN,43,99090,,,30.90893924,20.24725080,35.22151709,51.97093487,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed43/results.json
+early,ICEWS18,single,raw,RE-GCN,44,99090,,,30.93719184,20.27853578,35.32949984,51.77919269,runs/regcn_ICEWS18_his3_lr0.001_econ-off_seed44/results.json
+fixed,ICEWS05-15,multi,filtered,RE-GCN / Recurrence,42,92318,0.3,,40.88896811,30.19021153,45.94120383,61.88717484,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/scores.json
+fixed,ICEWS05-15,multi,filtered,RE-GCN / Recurrence,43,92318,0.3,,40.45715332,29.95948792,45.19161880,61.31523848,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/scores.json
+fixed,ICEWS05-15,multi,filtered,RE-GCN / Recurrence,44,92318,0.3,,40.43802321,29.72876430,45.45375705,61.48638129,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/scores.json
+fixed,ICEWS05-15,multi,filtered,RE-GCN / Hybrid,42,92318,0.3,,41.24332070,30.68848848,46.14267945,62.03232408,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/scores.json
+fixed,ICEWS05-15,multi,filtered,RE-GCN / Hybrid,43,92318,0.3,,41.03627801,30.45559824,46.04085982,61.41164303,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/scores.json
+fixed,ICEWS05-15,multi,filtered,RE-GCN / Hybrid,44,92318,0.3,,41.23928249,30.89105189,45.90545595,61.61203384,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/scores.json
+fixed,ICEWS05-15,multi,filtered,Country ID / Recurrence,42,92318,0.3,,41.62889719,30.93221188,46.59329653,62.60426044,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/scores.json
+fixed,ICEWS05-15,multi,filtered,Country ID / Recurrence,43,92318,0.3,,40.91739953,30.11330366,45.79605162,62.12764382,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/scores.json
+fixed,ICEWS05-15,multi,filtered,Country ID / Recurrence,44,92318,0.3,,40.83886147,30.08405864,45.75055838,62.06806898,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/scores.json
+fixed,ICEWS05-15,multi,filtered,Country ID / Hybrid,42,92318,0.3,,41.95017219,31.14668727,46.93667591,63.10036778,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/scores.json
+fixed,ICEWS05-15,multi,filtered,Country ID / Hybrid,43,92318,0.3,,41.47833884,30.89863360,46.37882113,62.23813295,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/scores.json
+fixed,ICEWS05-15,multi,filtered,Country ID / Hybrid,44,92318,0.3,,41.50249958,30.85205555,46.25641704,62.60209084,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/scores.json
+fixed,ICEWS05-15,multi,filtered,Shuffled / Recurrence,42,92318,0.3,,40.78578055,30.11871874,45.64982057,61.62828207,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/scores.json
+fixed,ICEWS05-15,multi,filtered,Shuffled / Recurrence,43,92318,0.3,,40.60433507,30.11547029,45.24469674,61.31090522,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/scores.json
+fixed,ICEWS05-15,multi,filtered,Shuffled / Recurrence,44,92318,0.3,,40.68567157,30.04181087,45.47000527,61.81784868,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/scores.json
+fixed,ICEWS05-15,multi,filtered,Shuffled / Hybrid,42,92318,0.3,,41.45491123,30.87047040,46.31491005,62.16339469,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/scores.json
+fixed,ICEWS05-15,multi,filtered,Shuffled / Hybrid,43,92318,0.3,,41.19156599,30.63108027,45.96178532,61.80267930,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/scores.json
+fixed,ICEWS05-15,multi,filtered,Shuffled / Hybrid,44,92318,0.3,,41.20793045,30.69498837,46.01052999,61.81784868,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/scores.json
+fixed,ICEWS05-15,multi,filtered,Economics / Recurrence,42,92318,0.3,,41.09047353,30.44693470,46.14593089,61.86226010,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/scores.json
+fixed,ICEWS05-15,multi,filtered,Economics / Recurrence,43,92318,0.3,,40.51178694,30.12413681,45.03780305,61.37697697,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/scores.json
+fixed,ICEWS05-15,multi,filtered,Economics / Recurrence,44,92318,0.3,,40.81057906,30.29853404,45.42776048,61.54921055,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/scores.json
+fixed,ICEWS05-15,multi,filtered,Economics / Hybrid,42,92318,0.3,,41.76931679,31.21168017,46.60087824,62.43419647,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/scores.json
+fixed,ICEWS05-15,multi,filtered,Economics / Hybrid,43,92318,0.3,,41.32945240,30.85855544,46.13834918,61.82109714,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/scores.json
+fixed,ICEWS05-15,multi,filtered,Economics / Hybrid,44,92318,0.3,,41.51270092,30.95171154,46.44164741,61.92725301,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/scores.json
+fixed,ICEWS05-15,multi,raw,RE-GCN / Recurrence,42,92318,0.3,,39.95024860,28.75495553,45.43317556,61.72902584,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,RE-GCN / Recurrence,43,92318,0.3,,39.54393268,28.51881683,44.63484883,61.18091941,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,RE-GCN / Recurrence,44,92318,0.3,,39.50697184,28.27726007,44.88073885,61.34881377,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,RE-GCN / Hybrid,42,92318,0.3,,40.30567706,29.22398746,45.61515749,61.81243062,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,RE-GCN / Hybrid,43,92318,0.3,,40.08704424,28.94993424,45.58699131,61.23724580,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,RE-GCN / Hybrid,44,92318,0.3,,40.26750326,29.32689190,45.47000527,61.46688461,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Country ID / Recurrence,42,92318,0.3,,40.66076279,29.42329645,46.04194164,62.42228150,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Country ID / Recurrence,43,92318,0.3,,39.97837007,28.64988446,45.30535638,61.99332476,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Country ID / Recurrence,44,92318,0.3,,39.91377652,28.65746617,45.19378543,61.93808317,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Country ID / Hybrid,42,92318,0.3,,40.98921716,29.64318991,46.41781747,62.88589239,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Country ID / Hybrid,43,92318,0.3,,40.53395092,29.41463292,45.90328932,62.09840178,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Country ID / Hybrid,44,92318,0.3,,40.55475295,29.35180664,45.76355517,62.47860789,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Shuffled / Recurrence,42,92318,0.3,,39.83858228,28.62280309,45.12987733,61.50262952,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Shuffled / Recurrence,43,92318,0.3,,39.68444169,28.67696583,44.68684196,61.14733815,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Shuffled / Recurrence,44,92318,0.3,,39.76766169,28.61738801,44.90456879,61.69111133,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Shuffled / Hybrid,42,92318,0.3,,40.47727585,29.30414379,45.86646259,62.02257276,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Shuffled / Hybrid,43,92318,0.3,,40.23337364,29.10591662,45.51116824,61.60987020,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Shuffled / Hybrid,44,92318,0.3,,40.25705457,29.18823957,45.56641281,61.68894768,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Economics / Recurrence,42,92318,0.3,,40.17572403,29.03875709,45.51225007,61.70302629,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Economics / Recurrence,43,92318,0.3,,39.63617980,28.75820398,44.54494119,61.22749448,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Economics / Recurrence,44,92318,0.3,,39.88962471,28.84594500,44.98797655,61.38889194,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Economics / Hybrid,42,92318,0.3,,40.80921412,29.69193459,46.17734253,62.26413250,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Economics / Hybrid,43,92318,0.3,,40.38247168,29.36480343,45.72456181,61.62720323,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/fixed_raw.json
+fixed,ICEWS05-15,multi,raw,Economics / Hybrid,44,92318,0.3,,40.53188562,29.36913669,45.98344862,61.78426743,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/fixed_raw.json
+legacy,ICEWS18,multi,filtered,RE-GCN,43,99090,,,28.88225019,19.45706010,32.31204152,47.49621749,runs/baseline_regcn_ICEWS18_his3_lr0.001_econ-off_seed43/results.json
+legacy,ICEWS18,multi,raw,RE-GCN,43,99090,,,27.66452134,17.94025749,31.18680120,46.95933163,runs/baseline_regcn_ICEWS18_his3_lr0.001_econ-off_seed43/results.json
+legacy,ICEWS18,single,filtered,RE-GCN,43,99090,,,32.45330751,22.28075564,36.50822639,52.36653686,runs/baseline_regcn_ICEWS18_his3_lr0.001_econ-off_seed43/results.json
+legacy,ICEWS18,single,raw,RE-GCN,43,99090,,,30.90874255,20.30073702,35.16298532,51.74891949,runs/baseline_regcn_ICEWS18_his3_lr0.001_econ-off_seed43/results.json
+matched,ICEWS05-15,multi,filtered,RE-GCN / Backbone,42,92318,,,39.28312957,28.91202271,43.87876689,59.74891186,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/results.json
+matched,ICEWS05-15,multi,filtered,RE-GCN / Backbone,43,92318,,,38.54249120,28.26534510,43.05552542,58.86067748,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/results.json
+matched,ICEWS05-15,multi,filtered,RE-GCN / Backbone,44,92318,,,38.56625259,28.04111838,43.25483739,59.07840133,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/results.json
+matched,ICEWS05-15,multi,filtered,RE-GCN / Graph memory,42,92318,,,40.23691416,29.52403724,45.33460438,61.15600467,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/results.json
+matched,ICEWS05-15,multi,filtered,RE-GCN / Graph memory,43,92318,,,40.10313749,29.65077162,45.04322112,60.56673527,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/results.json
+matched,ICEWS05-15,multi,filtered,RE-GCN / Graph memory,44,92318,,,40.31974971,29.98223603,44.93598342,60.54074168,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/results.json
+matched,ICEWS05-15,multi,filtered,Country ID / Backbone,42,92318,,,39.99306858,29.42979634,44.83957589,60.31001806,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/results.json
+matched,ICEWS05-15,multi,filtered,Country ID / Backbone,43,92318,,,39.06032145,28.54698002,43.68595481,59.69041586,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/results.json
+matched,ICEWS05-15,multi,filtered,Country ID / Backbone,44,92318,,,39.12179172,28.64230275,43.65454316,59.70016718,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/results.json
+matched,ICEWS05-15,multi,filtered,Country ID / Graph memory,42,92318,,,41.54912829,30.81197739,46.55321836,62.33237386,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/results.json
+matched,ICEWS05-15,multi,filtered,Country ID / Graph memory,43,92318,,,40.72117805,30.14038503,45.60323954,61.79076433,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/results.json
+matched,ICEWS05-15,multi,filtered,Country ID / Graph memory,44,92318,,,40.73909223,30.19887805,45.51874995,61.70735955,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/results.json
+matched,ICEWS05-15,multi,filtered,Shuffled / Backbone,42,92318,,,39.06692266,28.59463990,43.80944073,59.39469934,runs/memory_shuffled_shuffled42/results.json
+matched,ICEWS05-15,multi,filtered,Shuffled / Backbone,43,92318,,,38.64239454,28.33791971,43.14326644,58.83576274,runs/memory_shuffled_shuffled43/results.json
+matched,ICEWS05-15,multi,filtered,Shuffled / Backbone,44,92318,,,38.82233500,28.33250165,43.57438385,59.48677659,runs/memory_shuffled_shuffled44/results.json
+matched,ICEWS05-15,multi,filtered,Shuffled / Graph memory,42,92318,,,40.49106538,29.95515466,45.32052279,61.24916077,runs/memory_shuffled_shuffled42/results.json
+matched,ICEWS05-15,multi,filtered,Shuffled / Graph memory,43,92318,,,40.12154043,29.54245210,44.93923187,60.88520288,runs/memory_shuffled_shuffled43/results.json
+matched,ICEWS05-15,multi,filtered,Shuffled / Graph memory,44,92318,,,40.27680755,29.87499833,44.87207234,60.63823104,runs/memory_shuffled_shuffled44/results.json
+matched,ICEWS05-15,multi,filtered,Economics / Backbone,42,92318,,,39.42623138,29.10699844,44.10407543,59.84206796,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+matched,ICEWS05-15,multi,filtered,Economics / Backbone,43,92318,,,38.55783641,28.36933136,42.75980890,58.75669122,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+matched,ICEWS05-15,multi,filtered,Economics / Backbone,44,92318,,,38.95851076,28.73329222,43.25917065,59.11306739,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+matched,ICEWS05-15,multi,filtered,Economics / Graph memory,42,92318,,,41.09251499,30.51300943,45.92603743,61.71927452,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+matched,ICEWS05-15,multi,filtered,Economics / Graph memory,43,92318,,,40.38455188,29.89666164,45.09846270,61.35423183,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+matched,ICEWS05-15,multi,filtered,Economics / Graph memory,44,92318,,,40.80010951,30.36460876,45.53933144,61.15383506,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+matched,ICEWS05-15,multi,filtered,Country ID + economics / Backbone,42,92318,,,39.46366608,29.05825377,44.16148663,59.53335166,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed42/results.json
+matched,ICEWS05-15,multi,filtered,Country ID + economics / Backbone,43,92318,,,38.90521526,28.53939533,43.18767786,59.45644379,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed43/results.json
+matched,ICEWS05-15,multi,filtered,Country ID + economics / Backbone,44,92318,,,38.88891637,28.39966118,43.30249727,59.45861340,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed44/results.json
+matched,ICEWS05-15,multi,filtered,Country ID + economics / Graph memory,42,92318,,,41.31057262,30.90838194,45.93145549,61.95757985,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed42/results.json
+matched,ICEWS05-15,multi,filtered,Country ID + economics / Graph memory,43,92318,,,40.64733386,29.96706963,45.68339884,61.69002652,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed43/results.json
+matched,ICEWS05-15,multi,filtered,Country ID + economics / Graph memory,44,92318,,,41.22173190,30.76323271,45.95203400,61.55787706,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed44/results.json
+matched,ICEWS05-15,multi,raw,RE-GCN / Backbone,42,92318,,,38.37551773,27.51034498,43.43789816,59.58426595,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/results.json
+matched,ICEWS05-15,multi,raw,RE-GCN / Backbone,43,92318,,,37.66506016,26.89507902,42.67640114,58.66569877,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/results.json
+matched,ICEWS05-15,multi,raw,RE-GCN / Backbone,44,92318,,,37.67154515,26.64052546,42.72622764,58.86067748,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/results.json
+matched,ICEWS05-15,multi,raw,RE-GCN / Graph memory,42,92318,,,39.29799795,28.05628479,44.86449063,60.93719602,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/results.json
+matched,ICEWS05-15,multi,raw,RE-GCN / Graph memory,43,92318,,,39.17745650,28.19710076,44.55360770,60.39233804,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/results.json
+matched,ICEWS05-15,multi,raw,RE-GCN / Graph memory,44,92318,,,39.37654793,28.48848403,44.53302622,60.38259268,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/results.json
+matched,ICEWS05-15,multi,raw,Country ID / Backbone,42,92318,,,39.06557262,27.99345851,44.38895881,60.12586951,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/results.json
+matched,ICEWS05-15,multi,raw,Country ID / Backbone,43,92318,,,38.15670907,27.12363899,43.16492975,59.50194001,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/results.json
+matched,ICEWS05-15,multi,raw,Country ID / Backbone,44,92318,,,38.23514581,27.24820673,43.08910370,59.56909657,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/results.json
+matched,ICEWS05-15,multi,raw,Country ID / Graph memory,42,92318,,,40.57865143,29.28572893,46.12318277,62.14281321,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/results.json
+matched,ICEWS05-15,multi,raw,Country ID / Graph memory,43,92318,,,39.78518546,28.67263258,45.17970383,61.63370013,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/results.json
+matched,ICEWS05-15,multi,raw,Country ID / Graph memory,44,92318,,,39.81468976,28.73870730,45.04213631,61.47879958,runs/memory_country_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/results.json
+matched,ICEWS05-15,multi,raw,Shuffled / Backbone,42,92318,,,38.15439641,27.15288401,43.41623485,59.25171971,runs/memory_shuffled_shuffled42/results.json
+matched,ICEWS05-15,multi,raw,Shuffled / Backbone,43,92318,,,37.75663674,26.94599032,42.74247587,58.65269899,runs/memory_shuffled_shuffled43/results.json
+matched,ICEWS05-15,multi,raw,Shuffled / Backbone,44,92318,,,37.94347048,26.96332335,43.08585525,59.34812427,runs/memory_shuffled_shuffled44/results.json
+matched,ICEWS05-15,multi,raw,Shuffled / Graph memory,42,92318,,,39.51309919,28.36824954,44.90348697,61.09534502,runs/memory_shuffled_shuffled42/results.json
+matched,ICEWS05-15,multi,raw,Shuffled / Graph memory,43,92318,,,39.21644390,28.14944088,44.39545870,60.72055101,runs/memory_shuffled_shuffled43/results.json
+matched,ICEWS05-15,multi,raw,Shuffled / Graph memory,44,92318,,,39.35549259,28.42565775,44.39004362,60.34576297,runs/memory_shuffled_shuffled44/results.json
+matched,ICEWS05-15,multi,raw,Economics / Backbone,42,92318,,,38.51369917,27.65874565,43.60038042,59.67091918,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+matched,ICEWS05-15,multi,raw,Economics / Backbone,43,92318,,,37.71805465,27.04997957,42.34385490,58.59528780,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+matched,ICEWS05-15,multi,raw,Economics / Backbone,44,92318,,,38.05589080,27.29153633,42.75547564,58.97657871,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+matched,ICEWS05-15,multi,raw,Economics / Graph memory,42,92318,,,40.14625251,29.02034223,45.54149806,61.49613261,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+matched,ICEWS05-15,multi,raw,Economics / Graph memory,43,92318,,,39.43583667,28.38774621,44.67167854,61.10725999,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+matched,ICEWS05-15,multi,raw,Economics / Graph memory,44,92318,,,39.83937800,28.81886661,45.11471093,60.99460721,runs/graph_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+matched,ICEWS05-15,multi,raw,Country ID + economics / Backbone,42,92318,,,38.61976564,27.76273191,43.63829494,59.35245752,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed42/results.json
+matched,ICEWS05-15,multi,raw,Country ID + economics / Backbone,43,92318,,,38.02395463,27.14638412,42.71214604,59.26579833,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed43/results.json
+matched,ICEWS05-15,multi,raw,Country ID + economics / Backbone,44,92318,,,38.02437186,27.03373134,42.82046854,59.28962827,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed44/results.json
+matched,ICEWS05-15,multi,raw,Country ID + economics / Graph memory,42,92318,,,40.37217200,29.41138148,45.49383521,61.79509759,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed42/results.json
+matched,ICEWS05-15,multi,raw,Country ID + economics / Graph memory,43,92318,,,39.71236050,28.46790552,45.15912533,61.50262952,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed43/results.json
+matched,ICEWS05-15,multi,raw,Country ID + economics / Graph memory,44,92318,,,40.24321735,29.18065786,45.52091658,61.39755845,runs/memory_country_econ_control_ICEWS05-15_his10_lr0.001_econ-country_econ-slow+fast_seed44/results.json
+memory,ICEWS05-15,multi,filtered,Economics / 64 slots,42,92318,,,41.18475914,30.72640300,45.86646259,61.85250878,runs/memory_slots64_on42/results.json
+memory,ICEWS05-15,multi,filtered,Economics / 64 slots,43,92318,,,40.20036459,29.75800931,45.15804052,60.46924591,runs/memory_slots64_on43/results.json
+memory,ICEWS05-15,multi,filtered,Economics / 64 slots,44,92318,,,40.92245996,30.32994568,45.88379264,61.45821810,runs/memory_slots64_on44/results.json
+memory,ICEWS05-15,multi,filtered,Economics / Local only,42,92318,,,41.32472873,30.70582151,46.27591670,61.99657917,runs/memory_local_on42/results.json
+memory,ICEWS05-15,multi,filtered,Economics / Local only,43,92318,,,40.30851126,29.75909412,45.00530660,60.87653637,runs/memory_local_on43/results.json
+memory,ICEWS05-15,multi,filtered,Economics / Local only,44,92318,,,40.92546403,30.54550588,45.64223588,61.24374270,runs/memory_local_on44/results.json
+memory,ICEWS05-15,multi,filtered,Economics / Global only,42,92318,,,39.97243941,29.59227860,44.62510049,60.12586951,runs/memory_global_on42/results.json
+memory,ICEWS05-15,multi,filtered,Economics / Global only,43,92318,,,39.24293518,28.92718613,43.66212487,59.81281996,runs/memory_global_on43/results.json
+memory,ICEWS05-15,multi,filtered,Economics / Global only,44,92318,,,39.78142738,29.45146263,44.33479905,60.00021696,runs/memory_global_on44/results.json
+memory,ICEWS05-15,multi,filtered,Economics / Economic memory,42,92318,,,41.04996324,30.51084280,45.75380683,61.62936687,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+memory,ICEWS05-15,multi,filtered,Economics / Economic memory,43,92318,,,40.12069702,29.64318991,44.76700127,60.86353660,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+memory,ICEWS05-15,multi,filtered,Economics / Economic memory,44,92318,,,40.87896347,30.46643138,45.62707245,61.16358638,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+memory,ICEWS05-15,multi,filtered,Shuffled / Economic memory,42,92318,,,40.76545835,30.38302362,45.53174973,61.13542318,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+memory,ICEWS05-15,multi,filtered,Shuffled / Economic memory,43,92318,,,39.90922570,29.21748757,44.74966824,60.79204679,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+memory,ICEWS05-15,multi,filtered,Shuffled / Economic memory,44,92318,,,40.64741731,30.29311597,45.35843432,60.92528105,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+memory,ICEWS05-15,multi,raw,Economics / 64 slots,42,92318,,,40.24257660,29.27164733,45.44076025,61.67377830,runs/memory_slots64_on42/results.json
+memory,ICEWS05-15,multi,raw,Economics / 64 slots,43,92318,,,39.28738534,28.32600474,44.70417500,60.28835177,runs/memory_slots64_on43/results.json
+memory,ICEWS05-15,multi,raw,Economics / 64 slots,44,92318,,,39.96376693,28.80261838,45.45267522,61.30115390,runs/memory_slots64_on44/results.json
+memory,ICEWS05-15,multi,raw,Economics / Local only,42,92318,,,40.36529958,29.20773923,45.78522146,61.83734536,runs/memory_local_on42/results.json
+memory,ICEWS05-15,multi,raw,Economics / Local only,43,92318,,,39.36176598,28.22959721,44.60343719,60.70972085,runs/memory_local_on43/results.json
+memory,ICEWS05-15,multi,raw,Economics / Local only,44,92318,,,39.95793462,29.00084555,45.21653354,61.08559370,runs/memory_local_on44/results.json
+memory,ICEWS05-15,multi,raw,Economics / Global only,42,92318,,,39.06394839,28.15377414,44.03583407,59.92872715,runs/memory_global_on42/results.json
+memory,ICEWS05-15,multi,raw,Economics / Global only,43,92318,,,38.35419416,27.52767503,43.23208928,59.65358615,runs/memory_global_on43/results.json
+memory,ICEWS05-15,multi,raw,Economics / Global only,44,92318,,,38.86946738,28.00428867,43.96217465,59.87889767,runs/memory_global_on44/results.json
+memory,ICEWS05-15,multi,raw,Economics / Economic memory,42,92318,,,40.11248052,29.02250886,45.32918930,61.37589812,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+memory,ICEWS05-15,multi,raw,Economics / Economic memory,43,92318,,,39.19534087,28.15268934,44.40412521,60.65447927,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+memory,ICEWS05-15,multi,raw,Economics / Economic memory,44,92318,,,39.90272582,28.88602316,45.21978498,61.01518869,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+memory,ICEWS05-15,multi,raw,Shuffled / Economic memory,42,92318,,,39.78926837,28.80153358,45.12229562,60.99135876,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/results.json
+memory,ICEWS05-15,multi,raw,Shuffled / Economic memory,43,92318,,,39.00890648,27.82772481,44.29038763,60.63823104,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/results.json
+memory,ICEWS05-15,multi,raw,Shuffled / Economic memory,44,92318,,,39.68020678,28.74195576,44.91540194,60.68155766,runs/global_memory_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/results.json
+permuted,ICEWS05-15,multi,filtered,Slow,42,92318,,,35.60577035,26.01984441,39.54375088,54.33610082,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed42/results.json
+permuted,ICEWS05-15,multi,filtered,Slow,43,92318,,,35.48209071,26.15199685,39.03572559,54.14978862,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed43/results.json
+permuted,ICEWS05-15,multi,filtered,Slow,44,92318,,,35.58975458,26.20724142,39.40834999,53.65259051,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed44/results.json
+permuted,ICEWS05-15,multi,filtered,Fast,42,92318,,,38.40554059,27.96096206,42.95478761,58.88884068,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed42/results.json
+permuted,ICEWS05-15,multi,filtered,Fast,43,92318,,,38.39464784,27.92521417,43.20392609,59.13039446,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed43/results.json
+permuted,ICEWS05-15,multi,filtered,Fast,44,92318,,,38.74656558,28.20143402,43.63396168,59.12389755,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed44/results.json
+permuted,ICEWS05-15,multi,filtered,Slow + fast,42,92318,,,36.39564514,26.87341571,40.48397839,55.08026481,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+permuted,ICEWS05-15,multi,filtered,Slow + fast,43,92318,,,35.79555154,26.41738355,39.38993514,54.25269008,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+permuted,ICEWS05-15,multi,filtered,Slow + fast,44,92318,,,36.20406687,26.41629875,40.39840400,54.91778255,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+permuted,ICEWS05-15,multi,raw,Slow,42,92318,,,34.82570350,24.76765066,39.14187849,54.21044827,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed42/results.json
+permuted,ICEWS05-15,multi,raw,Slow,43,92318,,,34.70981717,24.91388470,38.72700930,53.99163961,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed43/results.json
+permuted,ICEWS05-15,multi,raw,Slow,44,92318,,,34.83227491,24.98212755,39.08663392,53.51935625,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed44/results.json
+permuted,ICEWS05-15,multi,raw,Fast,42,92318,,,37.52280772,26.59502923,42.45542586,58.70361328,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed42/results.json
+permuted,ICEWS05-15,multi,raw,Fast,43,92318,,,37.48990893,26.50729120,42.71323085,58.99716020,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed43/results.json
+permuted,ICEWS05-15,multi,raw,Fast,44,92318,,,37.83596158,26.77484453,43.14326644,58.96250010,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed44/results.json
+permuted,ICEWS05-15,multi,raw,Slow + fast,42,92318,,,35.59567034,25.61472356,40.04636109,54.89937067,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+permuted,ICEWS05-15,multi,raw,Slow + fast,43,92318,,,35.00393629,25.16843975,39.00755942,54.07937765,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+permuted,ICEWS05-15,multi,raw,Slow + fast,44,92318,,,35.37618518,25.10236502,39.94995654,54.74555492,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+permuted,ICEWS05-15,single,filtered,Slow,42,92318,,,44.67900693,34.67362821,49.76927638,63.81204128,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed42/results.json
+permuted,ICEWS05-15,single,filtered,Slow,43,92318,,,44.97933686,34.95526314,50.23180842,64.08717632,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed43/results.json
+permuted,ICEWS05-15,single,filtered,Slow,44,92318,,,45.03833354,35.14157534,50.16573071,63.63764405,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed44/results.json
+permuted,ICEWS05-15,single,filtered,Fast,42,92318,,,47.86722362,37.20942736,53.66450548,68.14488769,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed42/results.json
+permuted,ICEWS05-15,single,filtered,Fast,43,92318,,,47.70819843,36.95162237,53.55076790,68.15572381,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed43/results.json
+permuted,ICEWS05-15,single,filtered,Fast,44,92318,,,47.97853529,37.30583489,53.85623574,68.23154688,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed44/results.json
+permuted,ICEWS05-15,single,filtered,Slow + fast,42,92318,,,45.49197555,35.42862833,50.87740421,64.54537511,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+permuted,ICEWS05-15,single,filtered,Slow + fast,43,92318,,,45.13541460,35.07116735,50.38345456,64.21716213,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+permuted,ICEWS05-15,single,filtered,Slow + fast,44,92318,,,45.17150521,35.07983387,50.44519901,64.30273652,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+permuted,ICEWS05-15,single,raw,Slow,42,92318,,,43.53128970,32.83433318,49.27858114,63.68855238,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed42/results.json
+permuted,ICEWS05-15,single,raw,Slow,43,92318,,,43.82857978,33.11271966,49.74652827,63.89003396,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed43/results.json
+permuted,ICEWS05-15,single,raw,Slow,44,92318,,,43.90459955,33.32611322,49.65445399,63.46107721,kaggle_out/slow/runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow_seed44/results.json
+permuted,ICEWS05-15,single,raw,Fast,42,92318,,,46.56799734,35.15349030,53.04599404,67.97374487,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed42/results.json
+permuted,ICEWS05-15,single,raw,Fast,43,92318,,,46.43844068,34.95742977,52.94200182,67.98349023,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed43/results.json
+permuted,ICEWS05-15,single,raw,Fast,44,92318,,,46.69286311,35.27156115,53.24746966,68.04848313,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-fast_seed44/results.json
+permuted,ICEWS05-15,single,raw,Slow + fast,42,92318,,,44.32131052,33.56983364,50.26538968,64.39155936,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+permuted,ICEWS05-15,single,raw,Slow + fast,43,92318,,,43.96418929,33.21562409,49.79093969,64.06659484,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/results.json
+permuted,ICEWS05-15,single,raw,Slow + fast,44,92318,,,43.99907887,33.22212398,49.89817739,64.14241791,runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/results.json
+permuted,ICEWS18,multi,filtered,Fast,42,99090,,,28.73769104,19.34201270,32.25249946,47.05823064,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42/results.json
+permuted,ICEWS18,multi,filtered,Fast,43,99090,,,28.72346342,19.34705824,32.16268122,47.07639515,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43/results.json
+permuted,ICEWS18,multi,filtered,Fast,44,99090,,,28.85102630,19.44494992,32.32011497,47.19447196,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44/results.json
+permuted,ICEWS18,multi,filtered,Slow + fast,42,99090,,,28.17674577,18.97366047,31.70451224,46.13381922,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42/results.json
+permuted,ICEWS18,multi,filtered,Slow + fast,43,99090,,,28.19469869,18.90099943,31.70350194,46.39923573,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43/results.json
+permuted,ICEWS18,multi,filtered,Slow + fast,44,99090,,,28.15003097,18.77586097,31.77515566,46.57584131,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44/results.json
+permuted,ICEWS18,multi,filtered,Slow,42,99090,,,27.80555785,18.52558404,31.31597638,45.88959515,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42/results.json
+permuted,ICEWS18,multi,filtered,Slow,43,99090,,,28.10854912,18.64567548,31.71763122,46.66061401,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43/results.json
+permuted,ICEWS18,multi,filtered,Slow,44,99090,,,28.18297446,18.89393479,31.69744909,46.18629515,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44/results.json
+permuted,ICEWS18,multi,raw,Fast,42,99090,,,27.51689553,17.82117337,31.14643395,46.50419056,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42/results.json
+permuted,ICEWS18,multi,raw,Fast,43,99090,,,27.50932276,17.83429235,31.02230430,46.51528895,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43/results.json
+permuted,ICEWS18,multi,raw,Fast,44,99090,,,27.61533260,17.86557734,31.30588531,46.70198858,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44/results.json
+permuted,ICEWS18,multi,raw,Slow + fast,42,99090,,,26.97485983,17.43566543,30.63074052,45.64032853,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42/results.json
+permuted,ICEWS18,multi,raw,Slow + fast,43,99090,,,27.02554166,17.44474769,30.61459363,45.90574205,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43/results.json
+permuted,ICEWS18,multi,raw,Slow + fast,44,99090,,,26.96325481,17.27823168,30.63881397,46.09042406,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44/results.json
+permuted,ICEWS18,multi,raw,Slow,42,99090,,,26.66152418,17.11373478,30.23614883,45.37390471,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42/results.json
+permuted,ICEWS18,multi,raw,Slow,43,99090,,,26.92572474,17.18034148,30.58835566,46.16106749,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43/results.json
+permuted,ICEWS18,multi,raw,Slow,44,99090,,,27.02355087,17.43667424,30.66202402,45.70289850,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44/results.json
+permuted,ICEWS18,single,filtered,Fast,42,99090,,,32.32936859,22.22121358,36.32152677,52.08901167,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42/results.json
+permuted,ICEWS18,single,filtered,Fast,43,99090,,,32.42489994,22.28479236,36.46785915,52.21213102,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43/results.json
+permuted,ICEWS18,single,filtered,Fast,44,99090,,,32.41076171,22.22726941,36.51125431,52.30699778,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44/results.json
+permuted,ICEWS18,single,filtered,Slow + fast,42,99090,,,31.51639402,21.63185030,35.46674848,50.90120435,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42/results.json
+permuted,ICEWS18,single,filtered,Slow + fast,43,99090,,,31.57134652,21.60964906,35.51922739,51.20799541,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43/results.json
+permuted,ICEWS18,single,filtered,Slow + fast,44,99090,,,31.56961501,21.53294981,35.58179438,51.32909417,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44/results.json
+permuted,ICEWS18,single,filtered,Slow,42,99090,,,31.42678738,21.46937251,35.40014327,51.01120472,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42/results.json
+permuted,ICEWS18,single,filtered,Slow,43,99090,,,31.61381185,21.50065601,35.70996225,51.54808760,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43/results.json
+permuted,ICEWS18,single,filtered,Slow,44,99090,,,31.64931834,21.64698839,35.65748334,51.29882097,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44/results.json
+permuted,ICEWS18,single,raw,Fast,42,99090,,,30.76876700,20.22303045,35.04289091,51.49863958,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed42/results.json
+permuted,ICEWS18,single,raw,Fast,43,99090,,,30.86344302,20.27449906,35.14078259,51.63084269,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed43/results.json
+permuted,ICEWS18,single,raw,Fast,44,99090,,,30.85997403,20.24119496,35.19729674,51.71561241,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-fast_seed44/results.json
+permuted,ICEWS18,single,raw,Slow + fast,42,99090,,,30.03657162,19.73155737,34.18710232,50.29972792,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed42/results.json
+permuted,ICEWS18,single,raw,Slow + fast,43,99090,,,30.10656536,19.74972337,34.23251808,50.62468648,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed43/results.json
+permuted,ICEWS18,single,raw,Slow + fast,44,99090,,,30.08031547,19.62256581,34.30013359,50.75891018,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow+fast_seed44/results.json
+permuted,ICEWS18,single,raw,Slow,42,99090,,,29.97770905,19.63467598,34.12857056,50.39862990,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed42/results.json
+permuted,ICEWS18,single,raw,Slow,43,99090,,,30.12829423,19.61752027,34.41921473,50.94964504,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed43/results.json
+permuted,ICEWS18,single,raw,Slow,44,99090,,,30.18998206,19.79412735,34.35866535,50.70642829,runs/deepworld_ICEWS18_his3_lr0.001_econ-on-slow_seed44/results.json
+pilot,ICEWS05-15,multi,filtered,Economics,42,92318,,,35.80934703,25.85194707,39.39210176,55.64245582,runs/global_memory_fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+pilot,ICEWS05-15,multi,filtered,Economics + recurrence,42,92318,,,39.47473764,29.17090952,43.76178086,60.04029512,runs/global_memory_fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+pilot,ICEWS05-15,multi,filtered,Economics + learned memory,42,92318,,,41.15584195,30.52817583,46.29649818,62.12656498,runs/global_memory_fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/results.json
+pilot,ICEWS05-15,multi,raw,Economics,42,92318,,,34.99831557,24.57267344,39.00647759,55.50921559,runs/global_memory_fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/raw_comparison.json
+pilot,ICEWS05-15,multi,raw,Economics + recurrence,42,92318,,,38.57275248,27.73240209,43.25050414,59.86156464,runs/global_memory_fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/raw_comparison.json
+pilot,ICEWS05-15,multi,raw,Economics + learned memory,42,92318,,,40.16402662,28.93260121,45.80146968,61.97924614,runs/global_memory_fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/raw_comparison.json
+pilot,ICEWS05-15,train,raw,Economics,42,92318,,,35.01408994,24.81314540,39.29352760,54.97086048,runs/global_memory_fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/raw_comparison.json
+pilot,ICEWS05-15,train,raw,Economics + recurrence,42,92318,,,37.26975918,26.96007192,41.68959558,57.46983290,runs/global_memory_fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/raw_comparison.json
+pilot,ICEWS05-15,train,raw,Economics + learned memory,42,92318,,,38.50504458,27.88622081,43.59821379,59.12498236,runs/global_memory_fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/raw_comparison.json
+selected,ICEWS05-15,multi,filtered,RE-GCN / Recurrence,42,92318,0.3,,40.88896811,30.19021153,45.94120383,61.88717484,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/scores.json
+selected,ICEWS05-15,multi,filtered,RE-GCN / Recurrence,43,92318,0.5,,40.68528712,30.25628924,45.50250173,61.31523848,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/scores.json
+selected,ICEWS05-15,multi,filtered,RE-GCN / Recurrence,44,92318,0.4,,40.71379006,30.21837473,45.57074606,61.41380668,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/scores.json
+selected,ICEWS05-15,multi,filtered,RE-GCN / Hybrid,42,92318,0.1,,40.94682336,30.15230000,46.04410827,62.06806898,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/scores.json
+selected,ICEWS05-15,multi,filtered,RE-GCN / Hybrid,43,92318,0.2,,40.96271694,30.33211231,46.05710804,61.54812574,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/scores.json
+selected,ICEWS05-15,multi,filtered,RE-GCN / Hybrid,44,92318,0.2,,41.14141166,30.69498837,45.87837756,61.72035933,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/scores.json
+selected,ICEWS05-15,multi,filtered,Country ID / Recurrence,42,92318,0.4,,41.73607826,31.05353117,46.77852690,62.58801222,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/scores.json
+selected,ICEWS05-15,multi,filtered,Country ID / Recurrence,43,92318,0.5,,41.22970700,30.60291708,45.97694874,62.27062941,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/scores.json
+selected,ICEWS05-15,multi,filtered,Country ID / Recurrence,44,92318,0.4,,41.09610319,30.52059114,45.72781026,62.03232408,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/scores.json
+selected,ICEWS05-15,multi,filtered,Country ID / Hybrid,42,92318,0.1,,41.87294245,30.98420799,46.90526128,63.05812597,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/scores.json
+selected,ICEWS05-15,multi,filtered,Country ID / Hybrid,43,92318,0.1,,41.29894078,30.70257008,46.07768655,62.39736676,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/scores.json
+selected,ICEWS05-15,multi,filtered,Country ID / Hybrid,44,92318,0.1,,41.27975106,30.61699867,46.09393477,62.50026822,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/scores.json
+selected,ICEWS05-15,multi,filtered,Shuffled / Recurrence,42,92318,0.5,,41.19259417,30.69282174,46.05385661,61.66619658,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/scores.json
+selected,ICEWS05-15,multi,filtered,Shuffled / Recurrence,43,92318,0.4,,40.81130028,30.33753037,45.53608298,61.37481332,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/scores.json
+selected,ICEWS05-15,multi,filtered,Shuffled / Recurrence,44,92318,0.5,,40.99552631,30.45451641,45.76030672,61.74418926,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/scores.json
+selected,ICEWS05-15,multi,filtered,Shuffled / Hybrid,42,92318,0.1,,41.20301306,30.58991730,45.96503377,62.12223172,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/scores.json
+selected,ICEWS05-15,multi,filtered,Shuffled / Hybrid,43,92318,0.1,,40.83850682,30.17288148,45.67798376,61.68244481,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/scores.json
+selected,ICEWS05-15,multi,filtered,Shuffled / Hybrid,44,92318,0.1,,40.87739587,30.31261563,45.67473233,61.64453030,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/scores.json
+selected,ICEWS05-15,multi,filtered,Economics / Recurrence,42,92318,0.5,,41.44350290,30.96254170,46.37015462,61.94241643,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/scores.json
+selected,ICEWS05-15,multi,filtered,Economics / Recurrence,43,92318,0.3,,40.51178694,30.12413681,45.03780305,61.37697697,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/scores.json
+selected,ICEWS05-15,multi,filtered,Economics / Recurrence,44,92318,0.4,,40.96194804,30.46967983,45.58049440,61.61203384,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/scores.json
+selected,ICEWS05-15,multi,filtered,Economics / Hybrid,42,92318,0.1,,41.57998264,30.91054857,46.44381404,62.47535944,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/scores.json
+selected,ICEWS05-15,multi,filtered,Economics / Hybrid,43,92318,0.1,,41.02367163,30.46426475,45.84154785,62.08865047,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/scores.json
+selected,ICEWS05-15,multi,filtered,Economics / Hybrid,44,92318,0.1,,41.37660563,30.86505234,46.26400173,61.94566488,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/scores.json
+selected,ICEWS05-15,multi,raw,RE-GCN / Recurrence,42,92318,0.3,,39.95024860,28.75495553,45.43317556,61.72902584,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/scores.json
+selected,ICEWS05-15,multi,raw,RE-GCN / Recurrence,43,92318,0.5,,39.76890743,28.80694866,45.02155483,61.14192009,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/scores.json
+selected,ICEWS05-15,multi,raw,RE-GCN / Recurrence,44,92318,0.4,,39.77895975,28.75278890,45.06921768,61.25240922,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/scores.json
+selected,ICEWS05-15,multi,raw,RE-GCN / Hybrid,42,92318,0.1,,40.00516832,28.69212925,45.57507634,61.87092662,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/scores.json
+selected,ICEWS05-15,multi,raw,RE-GCN / Hybrid,43,92318,0.2,,40.02496898,28.86869311,45.59457600,61.38564348,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/scores.json
+selected,ICEWS05-15,multi,raw,RE-GCN / Hybrid,44,92318,0.2,,40.16925395,29.13624644,45.47109008,61.56437397,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/scores.json
+selected,ICEWS05-15,multi,raw,Country ID / Recurrence,42,92318,0.4,,40.79194069,29.62152660,46.21742368,62.36053705,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/scores.json
+selected,ICEWS05-15,multi,raw,Country ID / Recurrence,43,92318,0.5,,40.30166864,29.16007638,45.46025693,62.12006211,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/scores.json
+selected,ICEWS05-15,multi,raw,Country ID / Recurrence,44,92318,0.4,,40.15722573,29.03659046,45.25552988,61.89475656,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/scores.json
+selected,ICEWS05-15,multi,raw,Country ID / Hybrid,42,92318,0.1,,40.90339541,29.46445942,46.43948078,62.86206245,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/scores.json
+selected,ICEWS05-15,multi,raw,Country ID / Hybrid,43,92318,0.1,,40.36054015,29.23590243,45.62598765,62.22188473,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/scores.json
+selected,ICEWS05-15,multi,raw,Country ID / Hybrid,44,92318,0.1,,40.34685493,29.14924622,45.59457600,62.31828928,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/scores.json
+selected,ICEWS05-15,multi,raw,Shuffled / Recurrence,42,92318,0.5,,40.22642076,29.16549444,45.50900161,61.55462861,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/scores.json
+selected,ICEWS05-15,multi,raw,Shuffled / Recurrence,43,92318,0.4,,39.88831937,28.90010476,44.93056536,61.21666431,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/scores.json
+selected,ICEWS05-15,multi,raw,Shuffled / Recurrence,44,92318,0.5,,40.07048905,29.01600897,45.30968964,61.60120368,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/scores.json
+selected,ICEWS05-15,multi,raw,Shuffled / Hybrid,42,92318,0.1,,40.21865129,28.99434566,45.54041326,61.96299791,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/scores.json
+selected,ICEWS05-15,multi,raw,Shuffled / Hybrid,43,92318,0.1,,39.91084993,28.71921062,45.19595206,61.50479913,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/scores.json
+selected,ICEWS05-15,multi,raw,Shuffled / Hybrid,44,92318,0.1,,39.94123042,28.83511484,45.18728852,61.36939526,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/scores.json
+selected,ICEWS05-15,multi,raw,Economics / Recurrence,42,92318,0.5,,40.51411450,29.52187061,45.69748044,61.80376410,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/scores.json
+selected,ICEWS05-15,multi,raw,Economics / Recurrence,43,92318,0.3,,39.63617980,28.75820398,44.54494119,61.22749448,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/scores.json
+selected,ICEWS05-15,multi,raw,Economics / Recurrence,44,92318,0.4,,40.02259374,28.98026407,45.17428875,61.45388484,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/scores.json
+selected,ICEWS05-15,multi,raw,Economics / Hybrid,42,92318,0.1,,40.62498212,29.40055132,46.05710804,62.28687763,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/scores.json
+selected,ICEWS05-15,multi,raw,Economics / Hybrid,43,92318,0.1,,40.06674886,28.94018590,45.42559385,61.86659336,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/scores.json
+selected,ICEWS05-15,multi,raw,Economics / Hybrid,44,92318,0.1,,40.41087925,29.31714356,45.82313299,61.79293394,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/scores.json
+selected,ICEWS05-15,train,raw,RE-GCN / Recurrence,42,92318,0.3,,37.96909451,27.51251161,42.92445779,58.19558501,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/train_only.json
+selected,ICEWS05-15,train,raw,RE-GCN / Recurrence,43,92318,0.5,,37.39480674,26.88099742,42.35360324,57.90203214,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/train_only.json
+selected,ICEWS05-15,train,raw,RE-GCN / Recurrence,44,92318,0.4,,37.50526309,26.98065341,42.38393307,57.68322349,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/train_only.json
+selected,ICEWS05-15,train,raw,RE-GCN / Hybrid,42,92318,0.1,,38.15738857,27.58291960,43.19742620,58.50863457,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed42/train_only.json
+selected,ICEWS05-15,train,raw,RE-GCN / Hybrid,43,92318,0.2,,38.11304271,27.46484876,43.11076999,58.36781263,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed43/train_only.json
+selected,ICEWS05-15,train,raw,RE-GCN / Hybrid,44,92318,0.2,,38.25729787,27.81364322,43.23100448,58.19233656,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-off_seed44/train_only.json
+selected,ICEWS05-15,train,raw,Country ID / Recurrence,42,92318,0.4,,38.65840137,28.00645530,43.61012876,59.31887627,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/train_only.json
+selected,ICEWS05-15,train,raw,Country ID / Recurrence,43,92318,0.5,,38.45294714,27.71398723,43.36965680,59.18239355,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/train_only.json
+selected,ICEWS05-15,train,raw,Country ID / Recurrence,44,92318,0.4,,38.13025951,27.46701539,42.91579127,58.89750719,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/train_only.json
+selected,ICEWS05-15,train,raw,Country ID / Hybrid,42,92318,0.1,,39.32326138,28.58705819,44.34779882,59.94605422,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed42/train_only.json
+selected,ICEWS05-15,train,raw,Country ID / Hybrid,43,92318,0.1,,38.87309134,27.96529531,44.09974217,59.87672806,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed43/train_only.json
+selected,ICEWS05-15,train,raw,Country ID / Hybrid,44,92318,0.1,,39.05370831,28.30650508,44.15823519,59.85181928,runs/hybrid_control_ICEWS05-15_his10_lr0.001_econ-country_seed44/train_only.json
+selected,ICEWS05-15,train,raw,Shuffled / Recurrence,42,92318,0.5,,38.28371167,27.61758268,43.28841567,59.10548568,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/train_only.json
+selected,ICEWS05-15,train,raw,Shuffled / Recurrence,43,92318,0.4,,38.19682002,27.63924599,43.12376678,58.63428712,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/train_only.json
+selected,ICEWS05-15,train,raw,Shuffled / Recurrence,44,92318,0.5,,38.15730810,27.51684487,42.95262098,58.85959268,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/train_only.json
+selected,ICEWS05-15,train,raw,Shuffled / Hybrid,42,92318,0.1,,39.04832900,28.24476361,44.29038763,59.73808169,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42/train_only.json
+selected,ICEWS05-15,train,raw,Shuffled / Hybrid,43,92318,0.1,,38.77412975,27.98912525,43.87226701,59.16830897,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed43/train_only.json
+selected,ICEWS05-15,train,raw,Shuffled / Hybrid,44,92318,0.1,,39.12667334,28.67263258,44.03258264,59.38169956,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed44/train_only.json
+selected,ICEWS05-15,train,raw,Economics / Recurrence,42,92318,0.5,,38.66954446,28.12019289,43.53863895,59.01449323,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/train_only.json
+selected,ICEWS05-15,train,raw,Economics / Recurrence,43,92318,0.3,,38.22820783,27.63274908,43.24183762,58.72202516,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/train_only.json
+selected,ICEWS05-15,train,raw,Economics / Recurrence,44,92318,0.4,,38.00167143,27.29261816,43.12376678,58.54220986,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/train_only.json
+selected,ICEWS05-15,train,raw,Economics / Hybrid,42,92318,0.1,,39.31227028,28.46032083,44.58502233,60.12911797,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42/train_only.json
+selected,ICEWS05-15,train,raw,Economics / Hybrid,43,92318,0.1,,38.79020810,28.07686329,43.87768507,59.40120220,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed43/train_only.json
+selected,ICEWS05-15,train,raw,Economics / Hybrid,44,92318,0.1,,38.87530863,28.07794809,44.00875270,59.28421617,runs/hybrid_ablation_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed44/train_only.json

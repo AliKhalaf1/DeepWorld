@@ -13,3 +13,9 @@ runs/**/checkpoint.pt
 *.pt
 *.pth
 *.ckpt
+
+# Local archives and console output. Metrics and training histories stay in Git.
+/.local-archive/
+/runs/**/log.txt
+/kaggle_out/**/*.log
+/kaggle_out/**/log.txt

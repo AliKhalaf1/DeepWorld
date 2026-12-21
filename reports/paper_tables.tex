@@ -1,0 +1,674 @@
+% Requires graphicx. Entity scores x 100, mean and sample SD over seeds 42, 43, 44.
+% Pilot (42), separate baseline (43) and Li et al. (SIGIR 2021) are single values.
+% Cite Li et al., Temporal Knowledge Graph Reasoning Based on Evolutional Representation Learning.
+% See https://arxiv.org/pdf/2104.10353#page=7 for their Table 3.
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Validation-selected hybrids on ICEWS05-15 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$) except the published reference.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN (Li et al., Table 3) & 38.27 & 27.43 & 43.06 & 59.93 \\
+RE-GCN, our ten-epoch baseline & 37.90 $\pm$ 0.41 & 27.02 $\pm$ 0.45 & 42.95 $\pm$ 0.43 & 59.04 $\pm$ 0.48 \\
+RE-GCN + hybrid & 40.07 $\pm$ 0.09 & 28.90 $\pm$ 0.22 & 45.55 $\pm$ 0.07 & 61.61 $\pm$ 0.25 \\
+Economics + hybrid & 40.37 $\pm$ 0.28 & 29.22 $\pm$ 0.25 & 45.77 $\pm$ 0.32 & 61.98 $\pm$ 0.27 \\
+Country ID + hybrid & 40.54 $\pm$ 0.32 & 29.28 $\pm$ 0.16 & 45.89 $\pm$ 0.48 & 62.47 $\pm$ 0.35 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Paired differences in multi-step raw MRR points on ICEWS05-15.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Paired comparison & Seed 42 & Seed 43 & Seed 44 & Mean change $\pm$ SD \\
+\hline
+Graph memory vs plain RE-GCN & +0.92 & +1.51 & +1.71 & +1.38 $\pm$ 0.41 \\
+Recurrence vs plain RE-GCN & +1.57 & +2.10 & +2.11 & +1.93 $\pm$ 0.31 \\
+Country ID hybrid vs country ID recurrence & +0.11 & +0.06 & +0.19 & +0.12 $\pm$ 0.07 \\
+Economic hybrid vs country ID hybrid & -0.28 & -0.29 & +0.06 & -0.17 $\pm$ 0.20 \\
+Country ID + economics vs country ID, both with memory & -0.21 & -0.07 & +0.43 & +0.05 $\pm$ 0.33 \\
+Full economic decoder vs frozen RE-GCN & +0.11 & +0.67 & +0.49 & +0.42 $\pm$ 0.28 \\
+Full economic decoder vs the same decoder with frozen inputs & -0.12 & -0.12 & -0.32 & -0.19 $\pm$ 0.12 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Early stopping on ICEWS05-15 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$) except the published reference.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN (Li et al., Table 3) & 38.27 & 27.43 & 43.06 & 59.93 \\
+RE-GCN & 37.71 $\pm$ 0.06 & 26.73 $\pm$ 0.14 & 42.75 $\pm$ 0.28 & 58.88 $\pm$ 0.30 \\
+Slow & 38.01 $\pm$ 0.34 & 27.14 $\pm$ 0.31 & 42.91 $\pm$ 0.48 & 58.94 $\pm$ 0.25 \\
+Fast & 37.67 $\pm$ 0.05 & 26.69 $\pm$ 0.09 & 42.86 $\pm$ 0.04 & 59.04 $\pm$ 0.07 \\
+Slow + fast & 38.04 $\pm$ 0.24 & 27.09 $\pm$ 0.34 & 42.91 $\pm$ 0.33 & 59.34 $\pm$ 0.40 \\
+Shuffled & 37.85 $\pm$ 0.12 & 26.88 $\pm$ 0.39 & 42.89 $\pm$ 0.39 & 59.10 $\pm$ 0.23 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Early stopping on ICEWS18 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$) except the published reference.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN (Li et al., Table 3) & 27.51 & 17.82 & 31.17 & 46.55 \\
+RE-GCN & 27.81 $\pm$ 0.15 & 17.96 $\pm$ 0.09 & 31.51 $\pm$ 0.28 & 47.13 $\pm$ 0.23 \\
+Slow & 27.80 $\pm$ 0.12 & 17.88 $\pm$ 0.11 & 31.57 $\pm$ 0.18 & 47.26 $\pm$ 0.20 \\
+Fast & 27.73 $\pm$ 0.11 & 17.94 $\pm$ 0.11 & 31.35 $\pm$ 0.14 & 46.95 $\pm$ 0.10 \\
+Slow + fast & 27.93 $\pm$ 0.03 & 18.06 $\pm$ 0.08 & 31.64 $\pm$ 0.06 & 47.26 $\pm$ 0.10 \\
+Shuffled & 27.91 $\pm$ 0.08 & 18.03 $\pm$ 0.09 & 31.63 $\pm$ 0.18 & 47.31 $\pm$ 0.12 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Early stopping on ICEWS05-15 (multi-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN & 38.62 $\pm$ 0.10 & 28.17 $\pm$ 0.09 & 43.25 $\pm$ 0.29 & 59.02 $\pm$ 0.30 \\
+Slow & 38.88 $\pm$ 0.35 & 28.52 $\pm$ 0.35 & 43.30 $\pm$ 0.48 & 59.11 $\pm$ 0.26 \\
+Fast & 38.54 $\pm$ 0.04 & 28.00 $\pm$ 0.04 & 43.36 $\pm$ 0.06 & 59.19 $\pm$ 0.06 \\
+Slow + fast & 38.91 $\pm$ 0.28 & 28.46 $\pm$ 0.38 & 43.36 $\pm$ 0.37 & 59.48 $\pm$ 0.39 \\
+Shuffled & 38.72 $\pm$ 0.13 & 28.23 $\pm$ 0.42 & 43.41 $\pm$ 0.47 & 59.28 $\pm$ 0.25 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Early stopping on ICEWS18 (multi-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN & 29.06 $\pm$ 0.19 & 19.52 $\pm$ 0.12 & 32.67 $\pm$ 0.30 & 47.63 $\pm$ 0.22 \\
+Slow & 29.04 $\pm$ 0.12 & 19.43 $\pm$ 0.14 & 32.69 $\pm$ 0.12 & 47.77 $\pm$ 0.19 \\
+Fast & 28.97 $\pm$ 0.12 & 19.49 $\pm$ 0.12 & 32.46 $\pm$ 0.13 & 47.50 $\pm$ 0.08 \\
+Slow + fast & 29.20 $\pm$ 0.02 & 19.65 $\pm$ 0.05 & 32.80 $\pm$ 0.04 & 47.80 $\pm$ 0.06 \\
+Shuffled & 29.16 $\pm$ 0.10 & 19.60 $\pm$ 0.12 & 32.76 $\pm$ 0.15 & 47.82 $\pm$ 0.15 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Early stopping on ICEWS05-15 (single-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$) except the published reference.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN (Li et al., Table 3) & 46.41 & 35.17 & 52.76 & 67.64 \\
+RE-GCN & 46.66 $\pm$ 0.16 & 35.21 $\pm$ 0.05 & 53.17 $\pm$ 0.36 & 68.20 $\pm$ 0.24 \\
+Slow & 46.93 $\pm$ 0.07 & 35.50 $\pm$ 0.10 & 53.24 $\pm$ 0.08 & 68.63 $\pm$ 0.08 \\
+Fast & 46.81 $\pm$ 0.11 & 35.33 $\pm$ 0.19 & 53.31 $\pm$ 0.08 & 68.40 $\pm$ 0.04 \\
+Slow + fast & 46.92 $\pm$ 0.13 & 35.41 $\pm$ 0.14 & 53.36 $\pm$ 0.14 & 68.69 $\pm$ 0.07 \\
+Shuffled & 46.85 $\pm$ 0.05 & 35.38 $\pm$ 0.02 & 53.28 $\pm$ 0.16 & 68.40 $\pm$ 0.05 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Early stopping on ICEWS18 (single-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$) except the published reference.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN (Li et al., Table 3) & 30.55 & 20.00 & 34.73 & 51.46 \\
+RE-GCN & 31.00 $\pm$ 0.13 & 20.38 $\pm$ 0.19 & 35.32 $\pm$ 0.09 & 51.88 $\pm$ 0.10 \\
+Slow & 31.03 $\pm$ 0.05 & 20.34 $\pm$ 0.05 & 35.35 $\pm$ 0.10 & 52.12 $\pm$ 0.03 \\
+Fast & 30.99 $\pm$ 0.13 & 20.38 $\pm$ 0.13 & 35.28 $\pm$ 0.12 & 51.89 $\pm$ 0.17 \\
+Slow + fast & 31.01 $\pm$ 0.04 & 20.38 $\pm$ 0.09 & 35.24 $\pm$ 0.05 & 52.06 $\pm$ 0.06 \\
+Shuffled & 31.06 $\pm$ 0.03 & 20.40 $\pm$ 0.04 & 35.39 $\pm$ 0.08 & 52.14 $\pm$ 0.07 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Early stopping on ICEWS05-15 (single-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN & 47.91 $\pm$ 0.19 & 37.18 $\pm$ 0.12 & 53.79 $\pm$ 0.38 & 68.37 $\pm$ 0.25 \\
+Slow & 48.17 $\pm$ 0.06 & 37.46 $\pm$ 0.07 & 53.89 $\pm$ 0.05 & 68.82 $\pm$ 0.04 \\
+Fast & 48.09 $\pm$ 0.13 & 37.36 $\pm$ 0.21 & 53.94 $\pm$ 0.07 & 68.57 $\pm$ 0.04 \\
+Slow + fast & 48.16 $\pm$ 0.15 & 37.35 $\pm$ 0.19 & 54.03 $\pm$ 0.13 & 68.88 $\pm$ 0.07 \\
+Shuffled & 48.11 $\pm$ 0.06 & 37.36 $\pm$ 0.01 & 53.91 $\pm$ 0.18 & 68.58 $\pm$ 0.04 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Early stopping on ICEWS18 (single-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN & 32.56 $\pm$ 0.13 & 22.37 $\pm$ 0.20 & 36.67 $\pm$ 0.13 & 52.48 $\pm$ 0.13 \\
+Slow & 32.59 $\pm$ 0.05 & 22.31 $\pm$ 0.04 & 36.70 $\pm$ 0.09 & 52.76 $\pm$ 0.02 \\
+Fast & 32.56 $\pm$ 0.13 & 22.38 $\pm$ 0.13 & 36.62 $\pm$ 0.14 & 52.50 $\pm$ 0.16 \\
+Slow + fast & 32.59 $\pm$ 0.03 & 22.41 $\pm$ 0.06 & 36.59 $\pm$ 0.04 & 52.66 $\pm$ 0.05 \\
+Shuffled & 32.63 $\pm$ 0.05 & 22.41 $\pm$ 0.06 & 36.74 $\pm$ 0.07 & 52.73 $\pm$ 0.05 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Country assignments shuffled only at test on ICEWS05-15 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Slow & 34.79 $\pm$ 0.07 & 24.89 $\pm$ 0.11 & 38.99 $\pm$ 0.23 & 53.91 $\pm$ 0.35 \\
+Fast & 37.62 $\pm$ 0.19 & 26.63 $\pm$ 0.14 & 42.77 $\pm$ 0.35 & 58.89 $\pm$ 0.16 \\
+Slow + fast & 35.33 $\pm$ 0.30 & 25.30 $\pm$ 0.28 & 39.67 $\pm$ 0.57 & 54.57 $\pm$ 0.44 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Country assignments shuffled only at test on ICEWS18 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Slow & 26.87 $\pm$ 0.19 & 17.24 $\pm$ 0.17 & 30.50 $\pm$ 0.23 & 45.75 $\pm$ 0.40 \\
+Fast & 27.55 $\pm$ 0.06 & 17.84 $\pm$ 0.02 & 31.16 $\pm$ 0.14 & 46.57 $\pm$ 0.11 \\
+Slow + fast & 26.99 $\pm$ 0.03 & 17.39 $\pm$ 0.09 & 30.63 $\pm$ 0.01 & 45.88 $\pm$ 0.23 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Country assignments shuffled only at test on ICEWS05-15 (multi-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Slow & 35.56 $\pm$ 0.07 & 26.13 $\pm$ 0.10 & 39.33 $\pm$ 0.26 & 54.05 $\pm$ 0.35 \\
+Fast & 38.52 $\pm$ 0.20 & 28.03 $\pm$ 0.15 & 43.26 $\pm$ 0.34 & 59.05 $\pm$ 0.14 \\
+Slow + fast & 36.13 $\pm$ 0.31 & 26.57 $\pm$ 0.26 & 40.09 $\pm$ 0.61 & 54.75 $\pm$ 0.44 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Country assignments shuffled only at test on ICEWS18 (multi-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Slow & 28.03 $\pm$ 0.20 & 18.69 $\pm$ 0.19 & 31.58 $\pm$ 0.23 & 46.25 $\pm$ 0.39 \\
+Fast & 28.77 $\pm$ 0.07 & 19.38 $\pm$ 0.06 & 32.25 $\pm$ 0.08 & 47.11 $\pm$ 0.07 \\
+Slow + fast & 28.17 $\pm$ 0.02 & 18.88 $\pm$ 0.10 & 31.73 $\pm$ 0.04 & 46.37 $\pm$ 0.22 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Country assignments shuffled only at test on ICEWS05-15 (single-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Slow & 43.75 $\pm$ 0.20 & 33.09 $\pm$ 0.25 & 49.56 $\pm$ 0.25 & 63.68 $\pm$ 0.21 \\
+Fast & 46.57 $\pm$ 0.13 & 35.13 $\pm$ 0.16 & 53.08 $\pm$ 0.16 & 68.00 $\pm$ 0.04 \\
+Slow + fast & 44.09 $\pm$ 0.20 & 33.34 $\pm$ 0.20 & 49.98 $\pm$ 0.25 & 64.20 $\pm$ 0.17 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Country assignments shuffled only at test on ICEWS18 (single-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Slow & 30.10 $\pm$ 0.11 & 19.68 $\pm$ 0.10 & 34.30 $\pm$ 0.15 & 50.68 $\pm$ 0.28 \\
+Fast & 30.83 $\pm$ 0.05 & 20.25 $\pm$ 0.03 & 35.13 $\pm$ 0.08 & 51.62 $\pm$ 0.11 \\
+Slow + fast & 30.07 $\pm$ 0.04 & 19.70 $\pm$ 0.07 & 34.24 $\pm$ 0.06 & 50.56 $\pm$ 0.24 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Country assignments shuffled only at test on ICEWS05-15 (single-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Slow & 44.90 $\pm$ 0.19 & 34.92 $\pm$ 0.24 & 50.06 $\pm$ 0.25 & 63.85 $\pm$ 0.23 \\
+Fast & 47.85 $\pm$ 0.14 & 37.16 $\pm$ 0.18 & 53.69 $\pm$ 0.15 & 68.18 $\pm$ 0.05 \\
+Slow + fast & 45.27 $\pm$ 0.20 & 35.19 $\pm$ 0.20 & 50.57 $\pm$ 0.27 & 64.36 $\pm$ 0.17 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Country assignments shuffled only at test on ICEWS18 (single-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Slow & 31.56 $\pm$ 0.12 & 21.54 $\pm$ 0.09 & 35.59 $\pm$ 0.17 & 51.29 $\pm$ 0.27 \\
+Fast & 32.39 $\pm$ 0.05 & 22.24 $\pm$ 0.04 & 36.43 $\pm$ 0.10 & 52.20 $\pm$ 0.11 \\
+Slow + fast & 31.55 $\pm$ 0.03 & 21.59 $\pm$ 0.05 & 35.52 $\pm$ 0.06 & 51.15 $\pm$ 0.22 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Ten-epoch backbones and graph memory on ICEWS05-15 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN / Backbone & 37.90 $\pm$ 0.41 & 27.02 $\pm$ 0.45 & 42.95 $\pm$ 0.43 & 59.04 $\pm$ 0.48 \\
+RE-GCN / Graph memory & 39.28 $\pm$ 0.10 & 28.25 $\pm$ 0.22 & 44.65 $\pm$ 0.19 & 60.57 $\pm$ 0.32 \\
+Country ID / Backbone & 38.49 $\pm$ 0.50 & 27.46 $\pm$ 0.47 & 43.55 $\pm$ 0.73 & 59.73 $\pm$ 0.34 \\
+Country ID / Graph memory & 40.06 $\pm$ 0.45 & 28.90 $\pm$ 0.34 & 45.45 $\pm$ 0.59 & 61.75 $\pm$ 0.35 \\
+Shuffled / Backbone & 37.95 $\pm$ 0.20 & 27.02 $\pm$ 0.11 & 43.08 $\pm$ 0.34 & 59.08 $\pm$ 0.38 \\
+Shuffled / Graph memory & 39.36 $\pm$ 0.15 & 28.31 $\pm$ 0.15 & 44.56 $\pm$ 0.29 & 60.72 $\pm$ 0.37 \\
+Economics / Backbone & 38.10 $\pm$ 0.40 & 27.33 $\pm$ 0.31 & 42.90 $\pm$ 0.64 & 59.08 $\pm$ 0.55 \\
+Economics / Graph memory & 39.81 $\pm$ 0.36 & 28.74 $\pm$ 0.32 & 45.11 $\pm$ 0.43 & 61.20 $\pm$ 0.26 \\
+Country ID + economics / Backbone & 38.22 $\pm$ 0.34 & 27.31 $\pm$ 0.39 & 43.06 $\pm$ 0.51 & 59.30 $\pm$ 0.04 \\
+Country ID + economics / Graph memory & 40.11 $\pm$ 0.35 & 29.02 $\pm$ 0.49 & 45.39 $\pm$ 0.20 & 61.57 $\pm$ 0.21 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Memory ablations on ICEWS05-15 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Economics / 64 slots & 39.83 $\pm$ 0.49 & 28.80 $\pm$ 0.47 & 45.20 $\pm$ 0.43 & 61.09 $\pm$ 0.72 \\
+Economics / Local only & 39.90 $\pm$ 0.50 & 28.81 $\pm$ 0.52 & 45.20 $\pm$ 0.59 & 61.21 $\pm$ 0.57 \\
+Economics / Global only & 38.76 $\pm$ 0.37 & 27.90 $\pm$ 0.33 & 43.74 $\pm$ 0.44 & 59.82 $\pm$ 0.15 \\
+Economics / Economic memory & 39.74 $\pm$ 0.48 & 28.69 $\pm$ 0.47 & 44.98 $\pm$ 0.51 & 61.02 $\pm$ 0.36 \\
+Shuffled / Economic memory & 39.49 $\pm$ 0.42 & 28.46 $\pm$ 0.55 & 44.78 $\pm$ 0.43 & 60.77 $\pm$ 0.19 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Ten-epoch backbones and graph memory on ICEWS05-15 (multi-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN / Backbone & 38.80 $\pm$ 0.42 & 28.41 $\pm$ 0.45 & 43.40 $\pm$ 0.43 & 59.23 $\pm$ 0.46 \\
+RE-GCN / Graph memory & 40.22 $\pm$ 0.11 & 29.72 $\pm$ 0.24 & 45.10 $\pm$ 0.21 & 60.75 $\pm$ 0.35 \\
+Country ID / Backbone & 39.39 $\pm$ 0.52 & 28.87 $\pm$ 0.48 & 44.06 $\pm$ 0.68 & 59.90 $\pm$ 0.35 \\
+Country ID / Graph memory & 41.00 $\pm$ 0.47 & 30.38 $\pm$ 0.37 & 45.89 $\pm$ 0.57 & 61.94 $\pm$ 0.34 \\
+Shuffled / Backbone & 38.84 $\pm$ 0.21 & 28.42 $\pm$ 0.15 & 43.51 $\pm$ 0.34 & 59.24 $\pm$ 0.35 \\
+Shuffled / Graph memory & 40.30 $\pm$ 0.19 & 29.79 $\pm$ 0.22 & 45.04 $\pm$ 0.24 & 60.92 $\pm$ 0.31 \\
+Economics / Backbone & 38.98 $\pm$ 0.43 & 28.74 $\pm$ 0.37 & 43.37 $\pm$ 0.68 & 59.24 $\pm$ 0.55 \\
+Economics / Graph memory & 40.76 $\pm$ 0.36 & 30.26 $\pm$ 0.32 & 45.52 $\pm$ 0.41 & 61.41 $\pm$ 0.29 \\
+Country ID + economics / Backbone & 39.09 $\pm$ 0.33 & 28.67 $\pm$ 0.35 & 43.55 $\pm$ 0.53 & 59.48 $\pm$ 0.04 \\
+Country ID + economics / Graph memory & 41.06 $\pm$ 0.36 & 30.55 $\pm$ 0.51 & 45.86 $\pm$ 0.15 & 61.74 $\pm$ 0.20 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Memory ablations on ICEWS05-15 (multi-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Economics / 64 slots & 40.77 $\pm$ 0.51 & 30.27 $\pm$ 0.49 & 45.64 $\pm$ 0.41 & 61.26 $\pm$ 0.71 \\
+Economics / Local only & 40.85 $\pm$ 0.51 & 30.34 $\pm$ 0.51 & 45.64 $\pm$ 0.64 & 61.37 $\pm$ 0.57 \\
+Economics / Global only & 39.67 $\pm$ 0.38 & 29.32 $\pm$ 0.35 & 44.21 $\pm$ 0.49 & 59.98 $\pm$ 0.16 \\
+Economics / Economic memory & 40.68 $\pm$ 0.49 & 30.21 $\pm$ 0.49 & 45.38 $\pm$ 0.54 & 61.22 $\pm$ 0.39 \\
+Shuffled / Economic memory & 40.44 $\pm$ 0.46 & 29.96 $\pm$ 0.65 & 45.21 $\pm$ 0.41 & 60.95 $\pm$ 0.17 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Validation-selected recurrence weights on ICEWS05-15 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\hline
+Configuration & $\alpha$ (42 / 43 / 44) & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN / Recurrence & 0.30 / 0.50 / 0.40 & 39.83 $\pm$ 0.10 & 28.77 $\pm$ 0.03 & 45.17 $\pm$ 0.23 & 61.37 $\pm$ 0.31 \\
+RE-GCN / Hybrid & 0.10 / 0.20 / 0.20 & 40.07 $\pm$ 0.09 & 28.90 $\pm$ 0.22 & 45.55 $\pm$ 0.07 & 61.61 $\pm$ 0.25 \\
+Country ID / Recurrence & 0.40 / 0.50 / 0.40 & 40.42 $\pm$ 0.33 & 29.27 $\pm$ 0.31 & 45.64 $\pm$ 0.51 & 62.13 $\pm$ 0.23 \\
+Country ID / Hybrid & 0.10 / 0.10 / 0.10 & 40.54 $\pm$ 0.32 & 29.28 $\pm$ 0.16 & 45.89 $\pm$ 0.48 & 62.47 $\pm$ 0.35 \\
+Shuffled / Recurrence & 0.50 / 0.40 / 0.50 & 40.06 $\pm$ 0.17 & 29.03 $\pm$ 0.13 & 45.25 $\pm$ 0.29 & 61.46 $\pm$ 0.21 \\
+Shuffled / Hybrid & 0.10 / 0.10 / 0.10 & 40.02 $\pm$ 0.17 & 28.85 $\pm$ 0.14 & 45.31 $\pm$ 0.20 & 61.61 $\pm$ 0.31 \\
+Economics / Recurrence & 0.50 / 0.30 / 0.40 & 40.06 $\pm$ 0.44 & 29.09 $\pm$ 0.39 & 45.14 $\pm$ 0.58 & 61.50 $\pm$ 0.29 \\
+Economics / Hybrid & 0.10 / 0.10 / 0.10 & 40.37 $\pm$ 0.28 & 29.22 $\pm$ 0.25 & 45.77 $\pm$ 0.32 & 61.98 $\pm$ 0.27 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Fixed recurrence weight of 0.30 on ICEWS05-15 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN / Recurrence & 39.67 $\pm$ 0.25 & 28.52 $\pm$ 0.24 & 44.98 $\pm$ 0.41 & 61.42 $\pm$ 0.28 \\
+RE-GCN / Hybrid & 40.22 $\pm$ 0.12 & 29.17 $\pm$ 0.19 & 45.56 $\pm$ 0.08 & 61.51 $\pm$ 0.29 \\
+Country ID / Recurrence & 40.18 $\pm$ 0.41 & 28.91 $\pm$ 0.44 & 45.51 $\pm$ 0.46 & 62.12 $\pm$ 0.27 \\
+Country ID / Hybrid & 40.69 $\pm$ 0.26 & 29.47 $\pm$ 0.15 & 46.03 $\pm$ 0.34 & 62.49 $\pm$ 0.39 \\
+Shuffled / Recurrence & 39.76 $\pm$ 0.08 & 28.64 $\pm$ 0.03 & 44.91 $\pm$ 0.22 & 61.45 $\pm$ 0.28 \\
+Shuffled / Hybrid & 40.32 $\pm$ 0.13 & 29.20 $\pm$ 0.10 & 45.65 $\pm$ 0.19 & 61.77 $\pm$ 0.22 \\
+Economics / Recurrence & 39.90 $\pm$ 0.27 & 28.88 $\pm$ 0.14 & 45.02 $\pm$ 0.48 & 61.44 $\pm$ 0.24 \\
+Economics / Hybrid & 40.57 $\pm$ 0.22 & 29.48 $\pm$ 0.19 & 45.96 $\pm$ 0.23 & 61.89 $\pm$ 0.33 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Validation-selected recurrence weights on ICEWS05-15 (multi-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\hline
+Configuration & $\alpha$ (42 / 43 / 44) & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN / Recurrence & 0.30 / 0.50 / 0.40 & 40.76 $\pm$ 0.11 & 30.22 $\pm$ 0.03 & 45.67 $\pm$ 0.24 & 61.54 $\pm$ 0.31 \\
+RE-GCN / Hybrid & 0.10 / 0.20 / 0.20 & 41.02 $\pm$ 0.11 & 30.39 $\pm$ 0.28 & 45.99 $\pm$ 0.10 & 61.78 $\pm$ 0.26 \\
+Country ID / Recurrence & 0.40 / 0.50 / 0.40 & 41.35 $\pm$ 0.34 & 30.73 $\pm$ 0.29 & 46.16 $\pm$ 0.55 & 62.30 $\pm$ 0.28 \\
+Country ID / Hybrid & 0.10 / 0.10 / 0.10 & 41.48 $\pm$ 0.34 & 30.77 $\pm$ 0.19 & 46.36 $\pm$ 0.47 & 62.65 $\pm$ 0.36 \\
+Shuffled / Recurrence & 0.50 / 0.40 / 0.50 & 41.00 $\pm$ 0.19 & 30.49 $\pm$ 0.18 & 45.78 $\pm$ 0.26 & 61.60 $\pm$ 0.19 \\
+Shuffled / Hybrid & 0.10 / 0.10 / 0.10 & 40.97 $\pm$ 0.20 & 30.36 $\pm$ 0.21 & 45.77 $\pm$ 0.17 & 61.82 $\pm$ 0.27 \\
+Economics / Recurrence & 0.50 / 0.30 / 0.40 & 40.97 $\pm$ 0.47 & 30.52 $\pm$ 0.42 & 45.66 $\pm$ 0.67 & 61.64 $\pm$ 0.28 \\
+Economics / Hybrid & 0.10 / 0.10 / 0.10 & 41.33 $\pm$ 0.28 & 30.75 $\pm$ 0.25 & 46.18 $\pm$ 0.31 & 62.17 $\pm$ 0.27 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Fixed recurrence weight of 0.30 on ICEWS05-15 (multi-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN / Recurrence & 40.59 $\pm$ 0.26 & 29.96 $\pm$ 0.23 & 45.53 $\pm$ 0.38 & 61.56 $\pm$ 0.29 \\
+RE-GCN / Hybrid & 41.17 $\pm$ 0.12 & 30.68 $\pm$ 0.22 & 46.03 $\pm$ 0.12 & 61.69 $\pm$ 0.32 \\
+Country ID / Recurrence & 41.13 $\pm$ 0.44 & 30.38 $\pm$ 0.48 & 46.05 $\pm$ 0.47 & 62.27 $\pm$ 0.29 \\
+Country ID / Hybrid & 41.64 $\pm$ 0.27 & 30.97 $\pm$ 0.16 & 46.52 $\pm$ 0.36 & 62.65 $\pm$ 0.43 \\
+Shuffled / Recurrence & 40.69 $\pm$ 0.09 & 30.09 $\pm$ 0.04 & 45.45 $\pm$ 0.20 & 61.59 $\pm$ 0.26 \\
+Shuffled / Hybrid & 41.28 $\pm$ 0.15 & 30.73 $\pm$ 0.12 & 46.10 $\pm$ 0.19 & 61.93 $\pm$ 0.20 \\
+Economics / Recurrence & 40.80 $\pm$ 0.29 & 30.29 $\pm$ 0.16 & 45.54 $\pm$ 0.56 & 61.60 $\pm$ 0.25 \\
+Economics / Hybrid & 41.54 $\pm$ 0.22 & 31.01 $\pm$ 0.18 & 46.39 $\pm$ 0.23 & 62.06 $\pm$ 0.33 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Economic decoders on frozen RE-GCN on ICEWS05-15 (multi-step, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\hline
+Configuration & Added parameters & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Frozen RE-GCN & 0 & 37.90 $\pm$ 0.41 & 27.02 $\pm$ 0.45 & 42.95 $\pm$ 0.43 & 59.04 $\pm$ 0.48 \\
+Current indicators + actor gate & 22,688 & 38.04 $\pm$ 0.31 & 27.10 $\pm$ 0.40 & 43.20 $\pm$ 0.31 & 59.20 $\pm$ 0.26 \\
+12-month GRU & 22,496 & 37.85 $\pm$ 0.34 & 26.88 $\pm$ 0.33 & 42.91 $\pm$ 0.40 & 59.16 $\pm$ 0.38 \\
+12-month GRU + actor gate & 29,280 & 38.25 $\pm$ 0.05 & 27.36 $\pm$ 0.14 & 43.31 $\pm$ 0.19 & 59.59 $\pm$ 0.22 \\
+Trade dependence & 13,096 & 37.98 $\pm$ 0.34 & 26.93 $\pm$ 0.36 & 43.07 $\pm$ 0.34 & 59.27 $\pm$ 0.35 \\
+Aid dependence & 12,964 & 37.90 $\pm$ 0.40 & 27.00 $\pm$ 0.42 & 42.94 $\pm$ 0.36 & 59.00 $\pm$ 0.53 \\
+Relative GDP and shared price exposure & 12,964 & 38.05 $\pm$ 0.34 & 27.08 $\pm$ 0.38 & 43.14 $\pm$ 0.33 & 59.29 $\pm$ 0.38 \\
+All bilateral features & 13,360 & 38.07 $\pm$ 0.29 & 27.12 $\pm$ 0.32 & 43.12 $\pm$ 0.35 & 59.34 $\pm$ 0.29 \\
+GRU + actor gate + bilateral & 29,808 & 38.33 $\pm$ 0.17 & 27.45 $\pm$ 0.12 & 43.41 $\pm$ 0.29 & 59.56 $\pm$ 0.17 \\
+Country ID + actor gate & 29,024 & 38.01 $\pm$ 0.38 & 27.03 $\pm$ 0.40 & 43.22 $\pm$ 0.49 & 59.15 $\pm$ 0.30 \\
+Country ID + full economics & 37,136 & 38.13 $\pm$ 0.34 & 27.25 $\pm$ 0.38 & 43.14 $\pm$ 0.41 & 59.29 $\pm$ 0.36 \\
+Country ID + frozen economics & 37,136 & 38.17 $\pm$ 0.37 & 27.25 $\pm$ 0.36 & 43.20 $\pm$ 0.53 & 59.35 $\pm$ 0.43 \\
+Country ID + shuffled economics & 37,136 & 38.07 $\pm$ 0.26 & 27.19 $\pm$ 0.30 & 43.11 $\pm$ 0.27 & 59.14 $\pm$ 0.19 \\
+Frozen bilateral features & 13,360 & 38.00 $\pm$ 0.26 & 27.06 $\pm$ 0.24 & 42.95 $\pm$ 0.31 & 59.29 $\pm$ 0.38 \\
+Shuffled bilateral features & 13,360 & 37.94 $\pm$ 0.39 & 27.03 $\pm$ 0.40 & 43.01 $\pm$ 0.37 & 59.18 $\pm$ 0.42 \\
+Full economics, frozen & 29,808 & 38.51 $\pm$ 0.08 & 27.66 $\pm$ 0.08 & 43.69 $\pm$ 0.07 & 59.63 $\pm$ 0.12 \\
+Full economics, shuffled & 29,808 & 38.06 $\pm$ 0.27 & 27.20 $\pm$ 0.20 & 43.06 $\pm$ 0.47 & 59.24 $\pm$ 0.45 \\
+Frozen national + current bilateral & 29,808 & 38.41 $\pm$ 0.09 & 27.45 $\pm$ 0.11 & 43.56 $\pm$ 0.15 & 59.62 $\pm$ 0.10 \\
+Current national + frozen bilateral & 29,808 & 38.43 $\pm$ 0.08 & 27.56 $\pm$ 0.10 & 43.48 $\pm$ 0.23 & 59.67 $\pm$ 0.08 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Economic decoders on frozen RE-GCN on ICEWS05-15 (multi-step, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\hline
+Configuration & Added parameters & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Frozen RE-GCN & 0 & 38.80 $\pm$ 0.42 & 28.41 $\pm$ 0.45 & 43.40 $\pm$ 0.43 & 59.23 $\pm$ 0.46 \\
+Current indicators + actor gate & 22,688 & 38.94 $\pm$ 0.32 & 28.51 $\pm$ 0.41 & 43.68 $\pm$ 0.28 & 59.41 $\pm$ 0.28 \\
+12-month GRU & 22,496 & 38.75 $\pm$ 0.37 & 28.28 $\pm$ 0.38 & 43.37 $\pm$ 0.39 & 59.33 $\pm$ 0.36 \\
+12-month GRU + actor gate & 29,280 & 39.16 $\pm$ 0.04 & 28.78 $\pm$ 0.10 & 43.80 $\pm$ 0.24 & 59.77 $\pm$ 0.17 \\
+Trade dependence & 13,096 & 38.88 $\pm$ 0.35 & 28.37 $\pm$ 0.36 & 43.55 $\pm$ 0.38 & 59.46 $\pm$ 0.34 \\
+Aid dependence & 12,964 & 38.80 $\pm$ 0.41 & 28.40 $\pm$ 0.43 & 43.40 $\pm$ 0.38 & 59.18 $\pm$ 0.49 \\
+Relative GDP and shared price exposure & 12,964 & 38.95 $\pm$ 0.36 & 28.49 $\pm$ 0.40 & 43.62 $\pm$ 0.37 & 59.48 $\pm$ 0.35 \\
+All bilateral features & 13,360 & 38.98 $\pm$ 0.32 & 28.57 $\pm$ 0.38 & 43.58 $\pm$ 0.38 & 59.50 $\pm$ 0.27 \\
+GRU + actor gate + bilateral & 29,808 & 39.23 $\pm$ 0.19 & 28.85 $\pm$ 0.15 & 43.90 $\pm$ 0.27 & 59.74 $\pm$ 0.17 \\
+Country ID + actor gate & 29,024 & 38.90 $\pm$ 0.40 & 28.41 $\pm$ 0.44 & 43.73 $\pm$ 0.54 & 59.35 $\pm$ 0.29 \\
+Country ID + full economics & 37,136 & 39.02 $\pm$ 0.38 & 28.63 $\pm$ 0.45 & 43.65 $\pm$ 0.38 & 59.48 $\pm$ 0.33 \\
+Country ID + frozen economics & 37,136 & 39.06 $\pm$ 0.40 & 28.64 $\pm$ 0.42 & 43.68 $\pm$ 0.57 & 59.53 $\pm$ 0.42 \\
+Country ID + shuffled economics & 37,136 & 38.96 $\pm$ 0.27 & 28.58 $\pm$ 0.31 & 43.63 $\pm$ 0.28 & 59.34 $\pm$ 0.20 \\
+Frozen bilateral features & 13,360 & 38.90 $\pm$ 0.29 & 28.47 $\pm$ 0.29 & 43.41 $\pm$ 0.35 & 59.46 $\pm$ 0.35 \\
+Shuffled bilateral features & 13,360 & 38.84 $\pm$ 0.42 & 28.43 $\pm$ 0.44 & 43.47 $\pm$ 0.38 & 59.37 $\pm$ 0.41 \\
+Full economics, frozen & 29,808 & 39.43 $\pm$ 0.09 & 29.08 $\pm$ 0.09 & 44.17 $\pm$ 0.09 & 59.79 $\pm$ 0.08 \\
+Full economics, shuffled & 29,808 & 38.94 $\pm$ 0.30 & 28.55 $\pm$ 0.22 & 43.52 $\pm$ 0.49 & 59.42 $\pm$ 0.42 \\
+Frozen national + current bilateral & 29,808 & 39.32 $\pm$ 0.11 & 28.86 $\pm$ 0.13 & 44.06 $\pm$ 0.18 & 59.80 $\pm$ 0.04 \\
+Current national + frozen bilateral & 29,808 & 39.34 $\pm$ 0.09 & 28.97 $\pm$ 0.11 & 43.97 $\pm$ 0.22 & 59.85 $\pm$ 0.02 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Earlier history cutoff on ICEWS05-15 (multi-step, training history only, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN / Backbone & 36.82 $\pm$ 0.37 & 26.30 $\pm$ 0.37 & 41.72 $\pm$ 0.47 & 57.24 $\pm$ 0.31 \\
+RE-GCN / Graph memory & 38.02 $\pm$ 0.12 & 27.41 $\pm$ 0.26 & 43.11 $\pm$ 0.12 & 58.31 $\pm$ 0.22 \\
+RE-GCN / Recurrence (0.30) & 37.64 $\pm$ 0.31 & 27.12 $\pm$ 0.39 & 42.56 $\pm$ 0.31 & 58.01 $\pm$ 0.28 \\
+Economics / Backbone & 37.44 $\pm$ 0.39 & 26.69 $\pm$ 0.51 & 42.51 $\pm$ 0.25 & 58.03 $\pm$ 0.41 \\
+Economics / Graph memory & 38.87 $\pm$ 0.31 & 28.02 $\pm$ 0.25 & 44.18 $\pm$ 0.41 & 59.53 $\pm$ 0.49 \\
+Economics / Economic memory & 38.83 $\pm$ 0.34 & 27.98 $\pm$ 0.35 & 44.24 $\pm$ 0.33 & 59.44 $\pm$ 0.49 \\
+Economics / Recurrence (0.30) & 38.31 $\pm$ 0.36 & 27.70 $\pm$ 0.40 & 43.27 $\pm$ 0.24 & 58.87 $\pm$ 0.35 \\
+Shuffled / Backbone & 37.44 $\pm$ 0.27 & 26.78 $\pm$ 0.18 & 42.47 $\pm$ 0.38 & 58.03 $\pm$ 0.37 \\
+Shuffled / Economic memory & 38.70 $\pm$ 0.28 & 27.95 $\pm$ 0.39 & 43.84 $\pm$ 0.22 & 59.34 $\pm$ 0.23 \\
+Shuffled / Recurrence (0.30) & 38.29 $\pm$ 0.15 & 27.68 $\pm$ 0.12 & 43.24 $\pm$ 0.19 & 58.87 $\pm$ 0.28 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Validation-selected recurrence weights on ICEWS05-15 (multi-step, training history only, raw ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\hline
+Configuration & $\alpha$ (42 / 43 / 44) & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN / Recurrence & 0.30 / 0.50 / 0.40 & 37.62 $\pm$ 0.30 & 27.12 $\pm$ 0.34 & 42.55 $\pm$ 0.32 & 57.93 $\pm$ 0.26 \\
+RE-GCN / Hybrid & 0.10 / 0.20 / 0.20 & 38.18 $\pm$ 0.07 & 27.62 $\pm$ 0.18 & 43.18 $\pm$ 0.06 & 58.36 $\pm$ 0.16 \\
+Country ID / Recurrence & 0.40 / 0.50 / 0.40 & 38.41 $\pm$ 0.27 & 27.73 $\pm$ 0.27 & 43.30 $\pm$ 0.35 & 59.13 $\pm$ 0.21 \\
+Country ID / Hybrid & 0.10 / 0.10 / 0.10 & 39.08 $\pm$ 0.23 & 28.29 $\pm$ 0.31 & 44.20 $\pm$ 0.13 & 59.89 $\pm$ 0.05 \\
+Shuffled / Recurrence & 0.50 / 0.40 / 0.50 & 38.21 $\pm$ 0.06 & 27.59 $\pm$ 0.07 & 43.12 $\pm$ 0.17 & 58.87 $\pm$ 0.24 \\
+Shuffled / Hybrid & 0.10 / 0.10 / 0.10 & 38.98 $\pm$ 0.19 & 28.30 $\pm$ 0.35 & 44.07 $\pm$ 0.21 & 59.43 $\pm$ 0.29 \\
+Economics / Recurrence & 0.50 / 0.30 / 0.40 & 38.30 $\pm$ 0.34 & 27.68 $\pm$ 0.42 & 43.30 $\pm$ 0.21 & 58.76 $\pm$ 0.24 \\
+Economics / Hybrid & 0.10 / 0.10 / 0.10 & 38.99 $\pm$ 0.28 & 28.21 $\pm$ 0.22 & 44.16 $\pm$ 0.38 & 59.60 $\pm$ 0.46 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Earlier history cutoff on ICEWS05-15 (multi-step, training history only, filtered ranks). Mean $\pm$ sample SD across three seeds (scores $\times 100$).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN / Recurrence (0.30) & 38.53 $\pm$ 0.30 & 28.51 $\pm$ 0.36 & 43.02 $\pm$ 0.35 & 58.15 $\pm$ 0.28 \\
+Economics / Recurrence (0.30) & 39.21 $\pm$ 0.34 & 29.09 $\pm$ 0.35 & 43.77 $\pm$ 0.27 & 59.03 $\pm$ 0.36 \\
+Shuffled / Recurrence (0.30) & 39.17 $\pm$ 0.16 & 29.06 $\pm$ 0.12 & 43.75 $\pm$ 0.17 & 59.01 $\pm$ 0.29 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Separate 40-epoch baseline on ICEWS18 (multi-step, raw ranks). Seed 43 only.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN & 27.66 & 17.94 & 31.19 & 46.96 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Separate 40-epoch baseline on ICEWS18 (multi-step, filtered ranks). Seed 43 only.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN & 28.88 & 19.46 & 32.31 & 47.50 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Separate 40-epoch baseline on ICEWS18 (single-step, raw ranks). Seed 43 only.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN & 30.91 & 20.30 & 35.16 & 51.75 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Separate 40-epoch baseline on ICEWS18 (single-step, filtered ranks). Seed 43 only.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+RE-GCN & 32.45 & 22.28 & 36.51 & 52.37 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{One-epoch pilot on ICEWS05-15 (multi-step, raw ranks). Seed 42 only.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Economics & 35.00 & 24.57 & 39.01 & 55.51 \\
+Economics + recurrence & 38.57 & 27.73 & 43.25 & 59.86 \\
+Economics + learned memory & 40.16 & 28.93 & 45.80 & 61.98 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{One-epoch pilot on ICEWS05-15 (multi-step, filtered ranks). Seed 42 only.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Economics & 35.81 & 25.85 & 39.39 & 55.64 \\
+Economics + recurrence & 39.47 & 29.17 & 43.76 & 60.04 \\
+Economics + learned memory & 41.16 & 30.53 & 46.30 & 62.13 \\
+\hline
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{One-epoch pilot on ICEWS05-15 (multi-step, training history only, raw ranks). Seed 42 only.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+Configuration & MRR & Hits@1 & Hits@3 & Hits@10 \\
+\hline
+Economics & 35.01 & 24.81 & 39.29 & 54.97 \\
+Economics + recurrence & 37.27 & 26.96 & 41.69 & 57.47 \\
+Economics + learned memory & 38.51 & 27.89 & 43.60 & 59.12 \\
+\hline
+\end{tabular}}
+\end{table*}

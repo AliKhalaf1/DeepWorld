@@ -16,7 +16,7 @@ from deepworld.utils import make_run_dir, save_json
 from scripts.train_memory import Cache, find_run, load_frozen, measure, read_json
 
 
-def evaluate(path, train_only=False):
+def evaluate(path, train_only=False, fixed_raw=False):
     mode = read_json(path / "config.json")["econ"]["mode"]
     path, cfg, saved = find_run(path, mode)
     if mode == "country":
@@ -42,6 +42,8 @@ def evaluate(path, train_only=False):
     output = path.parent / f"hybrid_{path.name}"
     splits = [("valid", data.train, data.valid),
               ("test", np.concatenate((data.train, data.valid)), data.test)]
+    if fixed_raw:
+        splits = splits[1:]
     if train_only:
         selected = read_json(output / "scores.json")
         if any(selected[k] != v for k, v in result.items()):
@@ -57,7 +59,9 @@ def evaluate(path, train_only=False):
                 return measure(cache, opt.batch_size, predictor, (model, counts),
                                alpha=alpha, filtered=filtered)
 
-            if train_only:
+            if fixed_raw:
+                result[name] = {"alpha": .3, "raw": score(.3, filtered=False)}
+            elif train_only:
                 alpha = selected[name]["alpha"]
                 result[name] = {"alpha": alpha, "raw": score(alpha, filtered=False)}
             elif split == "valid":
@@ -69,7 +73,10 @@ def evaluate(path, train_only=False):
                 row["raw"] = score(row["alpha"], filtered=False)
                 row["fixed_0.3"] = score(.3) if row["alpha"] != .3 else row["filtered"]
             print(cfg.seed, name, split, result[name]["alpha"], flush=True)
-    if train_only:
+    if fixed_raw:
+        output.mkdir(exist_ok=True)
+        save_json(result, output / "fixed_raw.json")
+    elif train_only:
         save_json(result, output / "train_only.json")
     else:
         save_json(result, make_run_dir(path.parent, output.name) / "scores.json")
@@ -78,7 +85,9 @@ def evaluate(path, train_only=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("backbones", nargs="+", type=Path)
-    parser.add_argument("--train-only", action="store_true", help="Audit the saved weights at the earlier cutoff")
+    replay = parser.add_mutually_exclusive_group()
+    replay.add_argument("--train-only", action="store_true", help="Audit the saved weights at the earlier cutoff")
+    replay.add_argument("--fixed-raw", action="store_true", help="Evaluate alpha 0.30 with unfiltered ranks")
     args = parser.parse_args()
     for backbone in args.backbones:
-        evaluate(backbone, args.train_only)
+        evaluate(backbone, args.train_only, args.fixed_raw)

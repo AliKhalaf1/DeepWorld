@@ -65,7 +65,7 @@ class Window:
 
 
 @torch.no_grad()
-def evaluate(window, inputs, first, net=None, groups=None):
+def evaluate(window, inputs, first, net=None, groups=None, *, filtered=True):
     features = None
     if net is not None:
         net.eval()
@@ -74,7 +74,8 @@ def evaluate(window, inputs, first, net=None, groups=None):
     for i, (rows, cols) in enumerate(window.filters):
         idx = slice(i * BATCH, (i + 1) * BATCH)
         y = window.scores(idx, net, inputs, features)
-        y[rows, cols] = FILTERED_OUT
+        if filtered:
+            y[rows, cols] = FILTERED_OUT
         labels = window.labels[idx]
         # Count strictly higher scores during validation. Test uses the
         # repository evaluator's sort, including its treatment of ties.

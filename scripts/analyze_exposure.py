@@ -48,7 +48,7 @@ def replay(seed, args):
     model = load_frozen(path, cfg, saved, data, device)
     window = Window(model, data, build_static_graph(data).to(device),
                     np.concatenate((data.train, data.valid)), data.test, True)
-    groups = subsets(window, data)
+    groups = {"all": slice(None)} if args.raw else subsets(window, data)
     for name in args.variants:
         report = load(args.runs, name, seed)
         if report["checkpoint_sha256"] != base["checkpoint_sha256"]:
@@ -58,6 +58,10 @@ def replay(seed, args):
             weights = args.runs / f"{name}_seed{seed}" / "decoder.pt"
             net = EconomicDecoder(name, inputs).to(device)
             net.load_state_dict(torch.load(weights, weights_only=True, map_location=device))
+        if args.raw:
+            scores = evaluate(window, inputs, report["origins"][0], net, groups, filtered=False)["all"]
+            yield name, seed, scores["queries"], *[scores[k] for k in ("mrr", "hits@1", "hits@3", "hits@10")]
+            continue
         scores = evaluate(window, inputs, report["origins"][0], net, groups)
         for metric in ("mrr", "hits@1", "hits@3", "hits@10"):
             if abs(scores["all"][metric] - report["test"]["all"][metric]) > 1e-6:
@@ -72,11 +76,15 @@ if __name__ == "__main__":
     parser.add_argument("--runs", type=Path, default=resolve_path("runs/exposure"))
     parser.add_argument("--variants", nargs="+", choices=list(NAMES), default=list(NAMES))
     parser.add_argument("--backbones", type=Path, default=resolve_path("runs"))
-    parser.add_argument("--out", type=Path, default=resolve_path("reports/exposure_groups.csv"))
+    parser.add_argument("--raw", action="store_true", help="Score every candidate without filtering")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    if args.out is None:
+        args.out = resolve_path("reports/exposure_raw.csv" if args.raw else "reports/exposure_groups.csv")
     records = [row for seed in SEEDS for row in replay(seed, args)]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["variant", "seed", "subset", "queries", "mrr"])
+        writer.writerow(["variant", "seed", "queries", "mrr", "hits@1", "hits@3", "hits@10"]
+                        if args.raw else ["variant", "seed", "subset", "queries", "mrr"])
         writer.writerows(records)
