@@ -1,0 +1,120 @@
+{
+  "sources": {
+    "gravity.zip": {
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/gravity/data/Gravity_csv_V202211.zip",
+      "sha256": "7ffea0510a536587f2f9295bbafef4a312a36b366acc256eb6d9770fe35e44b1"
+    },
+    "aid.csv": {
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.1/..206.USD.V?startPeriod=2002&endPeriod=2013&format=csvfile",
+      "sha256": "7dc8d21c883d3a386c602c5abb361213dc9ec4ea7692809e80eaab821c343610"
+    },
+    "prices.xlsx": {
+      "url": "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Annual.xlsx",
+      "sha256": "53558e24cc363f57f3536ca8dd6c8e5cf1ac937ecaec8f485d5266b0b52b080c"
+    },
+    "FUEL.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/TX.VAL.FUEL.ZS.UN?format=json&date=2002:2013&per_page=20000",
+      "sha256": "e676b386cfd0c3f0fcd671b3c390317ab9a9831d3988480297e291958933ccb9"
+    },
+    "FOOD.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/TX.VAL.FOOD.ZS.UN?format=json&date=2002:2013&per_page=20000",
+      "sha256": "4f8a6397e469063442525a8943c5ebfe496fe9b270487fe749fdc01655791601"
+    },
+    "MMTL.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/TX.VAL.MMTL.ZS.UN?format=json&date=2002:2013&per_page=20000",
+      "sha256": "5db24529f6869204cf837329f6497fccd4caecbd97069ed02d00ab75e9e84e58"
+    }
+  },
+  "features": [
+    "exports",
+    "exports_reverse",
+    "imports",
+    "imports_reverse",
+    "aid_budget",
+    "aid_budget_reverse",
+    "aid_received",
+    "aid_received_reverse",
+    "export_hhi",
+    "export_hhi_reverse",
+    "import_hhi",
+    "import_hhi_reverse",
+    "relative_gdp",
+    "shared_FUEL",
+    "shared_FOOD",
+    "shared_MMTL"
+  ],
+  "coverage": {
+    "2002": {
+      "trade_pairs": 25482,
+      "aid_pairs": 2707,
+      "gdp_countries": 195,
+      "commodity_countries": 0
+    },
+    "2003": {
+      "trade_pairs": 26120,
+      "aid_pairs": 2714,
+      "gdp_countries": 195,
+      "commodity_countries": 166
+    },
+    "2004": {
+      "trade_pairs": 26548,
+      "aid_pairs": 2815,
+      "gdp_countries": 196,
+      "commodity_countries": 166
+    },
+    "2005": {
+      "trade_pairs": 26919,
+      "aid_pairs": 2917,
+      "gdp_countries": 196,
+      "commodity_countries": 167
+    },
+    "2006": {
+      "trade_pairs": 27972,
+      "aid_pairs": 3053,
+      "gdp_countries": 199,
+      "commodity_countries": 166
+    },
+    "2007": {
+      "trade_pairs": 28594,
+      "aid_pairs": 3128,
+      "gdp_countries": 198,
+      "commodity_countries": 163
+    },
+    "2008": {
+      "trade_pairs": 28986,
+      "aid_pairs": 3208,
+      "gdp_countries": 197,
+      "commodity_countries": 169
+    },
+    "2009": {
+      "trade_pairs": 29045,
+      "aid_pairs": 3114,
+      "gdp_countries": 196,
+      "commodity_countries": 165
+    },
+    "2010": {
+      "trade_pairs": 29593,
+      "aid_pairs": 3242,
+      "gdp_countries": 196,
+      "commodity_countries": 168
+    },
+    "2011": {
+      "trade_pairs": 30017,
+      "aid_pairs": 3277,
+      "gdp_countries": 198,
+      "commodity_countries": 170
+    },
+    "2012": {
+      "trade_pairs": 30162,
+      "aid_pairs": 3179,
+      "gdp_countries": 197,
+      "commodity_countries": 168
+    },
+    "2013": {
+      "trade_pairs": 30354,
+      "aid_pairs": 3190,
+      "gdp_countries": 197,
+      "commodity_countries": 168
+    }
+  }
+}

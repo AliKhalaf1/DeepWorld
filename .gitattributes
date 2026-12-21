@@ -3,3 +3,4 @@ datasets/features/*/entity_country.csv -text whitespace=cr-at-eol
 datasets/features/*/econ_table.json -text whitespace=cr-at-eol
 datasets/features/*/report.json -text whitespace=cr-at-eol
 datasets/features/*/econ_table.npz binary
+datasets/features/*/bilateral.npz binary

@@ -2,6 +2,12 @@
 
 DeepWorld ranks missing participants in future political events. It combines a temporal RE-GCN backbone, optional country features, retrieval from earlier events and a probability mixture based on past answer counts.
 
+## Economic decoder experiments
+
+This branch tests actor-specific exposure, 12 months of economic history, bilateral trade, aid and shared commodity shocks on frozen ICEWS05-15 backbones. These comparisons disable historical memory and frequency fusion. See the [experiment and reproduction instructions](reports/exposure.md), [comparison tables](reports/exposure_tables.md), [per-seed results](reports/exposure.csv) and [earlier country ID plus economics control](reports/country_econ.md).
+
+## Earlier memory study
+
 - [Presentation with speaker notes](reports/DeepWorld.pptx)
 - [Architecture, experiments and interpretation](reports/study.md)
 - [Matched controls and hybrid results by seed](reports/controls.csv)
