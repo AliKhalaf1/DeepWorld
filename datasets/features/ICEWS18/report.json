@@ -1,0 +1,151 @@
+{
+ "dataset": "ICEWS18",
+ "date_range": [
+  "2018-01-01",
+  "2018-10-31"
+ ],
+ "country_mapping": {
+  "entities": 23033,
+  "mapped": 22059,
+  "mapped_share": 0.9577128467850475,
+  "countries": 228,
+  "by_source": {
+   "dictionary": 7244,
+   "name": 218,
+   "bracket": 14117,
+   "not_a_country": 592,
+   "not_found": 209,
+   "ambiguous": 121,
+   "bracket_dictionary": 480,
+   "generic": 52
+  }
+ },
+ "test_event_coverage": {
+  "subject": 0.9567262084973257,
+  "object": 0.9409022101120194,
+  "either": 0.9957210616611162,
+  "both": 0.9019073569482289
+ },
+ "indicators": {
+  "wdi_gdp_growth": {
+   "mean_train": 2.9829526471425716,
+   "std_train": 4.103735563732406,
+   "coverage_train": 0.8991228070175439,
+   "coverage_test": 0.8991228070175439,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 518.0
+  },
+  "wdi_gdp_pc_log": {
+   "mean_train": 8.783923293016551,
+   "std_train": 1.441296625392136,
+   "coverage_train": 0.9078947368421053,
+   "coverage_test": 0.9078947368421053,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 520.0
+  },
+  "wdi_population_log": {
+   "mean_train": 15.334404009169333,
+   "std_train": 2.3472169283796007,
+   "coverage_train": 0.9210526315789473,
+   "coverage_test": 0.9210526315789473,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 517.5
+  },
+  "wdi_inflation": {
+   "mean_train": 1.0247583012653982,
+   "std_train": 1.1942600822716476,
+   "coverage_train": 0.8289473684210527,
+   "coverage_test": 0.8289473684210527,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 518.0
+  },
+  "wdi_unemployment": {
+   "mean_train": 7.942,
+   "std_train": 5.9048313834238035,
+   "coverage_train": 0.8157894736842105,
+   "coverage_test": 0.8157894736842105,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 517.5
+  },
+  "wdi_trade_gdp": {
+   "mean_train": 4.315040092739614,
+   "std_train": 0.5459202739533522,
+   "coverage_train": 0.8070175438596491,
+   "coverage_test": 0.8070175438596491,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 518.0
+  },
+  "wdi_fdi_gdp": {
+   "mean_train": 1.3067858234534062,
+   "std_train": 1.1347899198199027,
+   "coverage_train": 0.8552631578947368,
+   "coverage_test": 0.8552631578947368,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 519.0
+  },
+  "wdi_military_gdp": {
+   "mean_train": 1.8706450681880502,
+   "std_train": 1.5945546391239123,
+   "coverage_train": 0.6973684210526315,
+   "coverage_test": 0.6973684210526315,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 521.0
+  },
+  "wdi_aid_gni": {
+   "mean_train": 1.2782092502377516,
+   "std_train": 0.9918575716450412,
+   "coverage_train": 0.6052631578947368,
+   "coverage_test": 0.6052631578947368,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 519.0
+  },
+  "weo_gdp_growth": {
+   "mean_train": 3.3648121390935626,
+   "std_train": 3.018868878250467,
+   "coverage_train": 0.8377192982456141,
+   "coverage_test": 0.8377878289473685,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 106.0
+  },
+  "weo_inflation": {
+   "mean_train": 1.522020567904786,
+   "std_train": 0.851598561231755,
+   "coverage_train": 0.8333333333333334,
+   "coverage_test": 0.8334018640350878,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 106.0
+  },
+  "weo_current_account": {
+   "mean_train": -3.4575623261587856,
+   "std_train": 8.4186259682873,
+   "coverage_train": 0.8289473684210527,
+   "coverage_test": 0.829015899122807,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 106.0
+  },
+  "imf_cpi_inflation": {
+   "mean_train": 1.3098942712232933,
+   "std_train": 0.9566220673965548,
+   "coverage_train": 0.792781432748538,
+   "coverage_test": 0.793859649122807,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 77.0
+  },
+  "imf_fx_depreciation": {
+   "mean_train": -0.4340340686955378,
+   "std_train": 1.859925710332291,
+   "coverage_train": 0.7872807017543859,
+   "coverage_test": 0.7850877192982456,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 77.0
+  },
+  "imf_reserves_growth": {
+   "mean_train": 1.279433089589627,
+   "std_train": 2.3941890784167215,
+   "coverage_train": 0.7708516081871345,
+   "coverage_test": 0.7698053728070176,
+   "min_days_after_availability": 0,
+   "median_days_since_period_end": 77.0
+  }
+ }
+}

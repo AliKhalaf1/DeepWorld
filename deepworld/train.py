@@ -17,12 +17,14 @@ from .models.regcn import REGCN
 from .utils import get_device, get_logger, make_run_dir, save_json, set_seed
 
 
-ECON_MODES = ("off", "on", "shuffled")
+ECON_MODES = ("off", "on", "shuffled", "country")
 SHUFFLE_SEED = 12345  # fixed, so every seed / run uses the same country swap
 
 
 def selected_indicators(cfg):
     """Indicator names chosen by econ.indicators (explicit list) or econ.groups (e.g. [slow, fast])."""
+    if cfg.econ.mode == "country":
+        return []
     catalogue = yaml.safe_load(resolve_path(cfg.econ.catalogue).read_text(encoding="utf-8"))
     if cfg.econ.get("indicators"):
         unknown = [n for n in cfg.econ.indicators if n not in catalogue]
@@ -37,8 +39,8 @@ def selected_indicators(cfg):
 
 
 def econ_tag(cfg):
-    if cfg.econ.mode == "off":
-        return "econ-off"
+    if cfg.econ.mode in ("off", "country"):
+        return f"econ-{cfg.econ.mode}"
     if cfg.econ.get("indicators"):
         return f"econ-{cfg.econ.mode}-{len(cfg.econ.indicators)}ind"
     return f"econ-{cfg.econ.mode}-" + "+".join(cfg.econ.get("groups") or ["slow", "fast"])
@@ -65,7 +67,8 @@ def build_fusion(cfg, data):
     index = {iso: i for i, iso in enumerate(table["countries"])}
     entity_country = np.array([index[r["iso3"]] if r["iso3"] else 0 for r in rows])
     fusion = EconFusion(table["values"][:, :, cols], table["missing"][:, :, cols], entity_country,
-                        table["times"], cfg.model.dim, hidden=cfg.econ.hidden)
+                        table["times"], cfg.model.dim, hidden=cfg.econ.hidden,
+                        country_only=cfg.econ.mode == "country")
     if cfg.econ.mode == "shuffled":
         fusion.set_country_permutation(derangement(len(table["countries"]) - 1, SHUFFLE_SEED))
     return fusion
@@ -119,7 +122,10 @@ def test_both_modes(model, cfg, data, history_graphs, test_days, static_graph):
     return results
 
 
-def train(cfg):
+def train(cfg, *, backbone_seconds=None, defer_test=True):
+    """With a backbone time limit, defer testing until memory selection is complete."""
+    started = time.perf_counter()
+    deadline = started + backbone_seconds if backbone_seconds is not None else None
     set_seed(cfg.seed)
     device = get_device(cfg.device)
     run_dir = resolve_path(cfg.runs_dir) / run_name(cfg)
@@ -144,22 +150,26 @@ def train(cfg):
     best, best_epoch, history, start_epoch = -1.0, -1, [], 0
     ckpt_path, last_path = run_dir / "checkpoint.pt", run_dir / "last.pt"
     if resume:
-        # ponytail: RNG states are not restored, so a resumed run is not bit-identical to an uninterrupted one
+        # Legacy checkpoints store optimizer state but no RNG state.
         state = torch.load(last_path, map_location=device, weights_only=True)
         model.load_state_dict(state["model"])
         optimizer.load_state_dict(state["optimizer"])
         best, best_epoch, history, start_epoch = state["best"], state["best_epoch"], state["history"], state["epoch"] + 1
+        # Replay day shuffles. Give dropout a fresh deterministic stream on resume.
+        for _ in range(start_epoch):
+            random.shuffle(list(range(1, len(train_graphs))))
+        torch.manual_seed(cfg.seed + 1000 * start_epoch)
         log.info(f"resumed after epoch {state['epoch']} (best {best:.4f} @ {best_epoch})")
-    run_start = time.time()
+    run_start = time.perf_counter()
     for epoch in range(start_epoch, t.epochs):
         model.train()
-        start = time.time()
+        start = time.perf_counter()
         if model.fusion is not None:
             model.fusion.reset_gate_stats()
         sums = {"total": 0.0, "ent": 0.0, "rel": 0.0, "static": 0.0}
         order = list(range(1, len(train_graphs)))  # day 0 has no history
         random.shuffle(order)
-        for i in order:
+        for step, i in enumerate(order, 1):
             hist = train_graphs[max(0, i - t.history_len):i]
             parts = model.loss(hist, train_targets[i], static_graph)
             loss = t.task_weight * parts["ent"] + (1 - t.task_weight) * parts["rel"] + parts["static"]
@@ -170,9 +180,17 @@ def train(cfg):
             sums["total"] += loss.item()
             for k in ("ent", "rel", "static"):
                 sums[k] += parts[k].item()
-        avg = {k: v / len(order) for k, v in sums.items()}
+            if deadline is not None and (step == 100 or step % 250 == 0):
+                now = time.perf_counter()
+                log.info(f"epoch {epoch}, step {step}/{len(order)}, {now - started:.1f}s elapsed, "
+                         f"peak {torch.cuda.max_memory_allocated() / 2**20:.1f} MiB")
+                if now >= deadline - 60:  # leave a minute for validation and saving
+                    break
+        avg = {k: v / step for k, v in sums.items()}
 
-        row = {"epoch": epoch, "seconds": round(time.time() - start, 1), **{f"loss_{k}": v for k, v in avg.items()}}
+        row = {"epoch": epoch, "seconds": round(time.perf_counter() - start, 1), **{f"loss_{k}": v for k, v in avg.items()}}
+        if backbone_seconds is not None:
+            row["steps"] = step
         gate_txt = ""
         if model.fusion is not None:
             row["gate_mean"] = model.fusion.gate_mean()
@@ -195,20 +213,32 @@ def train(cfg):
         if patience and epoch - best_epoch >= patience:
             log.info(f"early stop: no validation improvement for {patience} epochs")
             break
+        now = time.perf_counter()
+        if deadline is not None and now + 1.04 * (now - start) > deadline:
+            log.info("Stopping before the next epoch to leave time for memory training")
+            break
         max_hours = t.get("max_hours")
-        hours = (time.time() - run_start) / 3600
+        hours = (now - run_start) / 3600
         if max_hours and epoch + 1 < t.epochs and hours * (1 + 1 / (epoch + 1 - start_epoch)) > max_hours:
             log.info(f"time budget: stopping after epoch {epoch} ({hours:.1f} h); rerun with train.resume=true")
             return {"run": run_dir.name, "stopped_after_epoch": epoch}
+
+    results = {"run": run_dir.name, "best_epoch": best_epoch, f"best_valid_{t.select_metric}": best,
+               "config": to_dict(cfg)}
+    if model.fusion is not None:
+        results["indicators"] = selected_indicators(cfg)
+    if backbone_seconds is not None:
+        results.update(history=history, elapsed_seconds=time.perf_counter() - started,
+                       peak_mib=torch.cuda.max_memory_allocated() / 2**20)
+        save_json(results, run_dir / "backbone.json")
+        if defer_test:
+            return results
 
     model.load_state_dict(torch.load(ckpt_path, map_location=device)["model"])
     test = test_both_modes(model, cfg, data, train_graphs + [d.graph for d in valid_days], test_days, static_graph)
     for mode, metrics in test.items():
         log.info(f"TEST ({mode}, best epoch {best_epoch}):\n{format_metrics(metrics)}")
 
-    results = {"run": run_dir.name, "best_epoch": best_epoch, f"best_valid_{t.select_metric}": best,
-               "test": test, "config": to_dict(cfg)}
-    if model.fusion is not None:
-        results["indicators"] = selected_indicators(cfg)
+    results["test"] = test
     save_json(results, run_dir / "results.json")
     return results

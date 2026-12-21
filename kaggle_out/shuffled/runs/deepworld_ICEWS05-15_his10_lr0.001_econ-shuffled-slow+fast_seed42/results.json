@@ -1,0 +1,112 @@
+{
+  "run": "deepworld_ICEWS05-15_his10_lr0.001_econ-shuffled-slow+fast_seed42",
+  "best_epoch": 12,
+  "best_valid_ent_raw_mrr": 0.486091673374176,
+  "test": {
+    "single_step": {
+      "ent_raw_mrr": 0.4679121971130371,
+      "ent_raw_hits@1": 0.3540154695510864,
+      "ent_raw_hits@3": 0.5310123562812805,
+      "ent_raw_hits@10": 0.6837886571884155,
+      "ent_filter_mrr": 0.4803352952003479,
+      "ent_filter_hits@1": 0.37363243103027344,
+      "ent_filter_hits@3": 0.5370350480079651,
+      "ent_filter_hits@10": 0.6857384443283081,
+      "rel_raw_mrr": 0.410327285528183,
+      "rel_raw_hits@1": 0.25535649061203003,
+      "rel_raw_hits@3": 0.48197534680366516,
+      "rel_raw_hits@10": 0.7326090335845947,
+      "rel_filter_mrr": 0.4694625437259674,
+      "rel_filter_hits@1": 0.3444073796272278,
+      "rel_filter_hits@3": 0.521111786365509,
+      "rel_filter_hits@10": 0.7476115226745605
+    },
+    "multi_step": {
+      "ent_raw_mrr": 0.37975412607192993,
+      "ent_raw_hits@1": 0.2728828489780426,
+      "ent_raw_hits@3": 0.4259191155433655,
+      "ent_raw_hits@10": 0.5902099013328552,
+      "ent_filter_mrr": 0.38862863183021545,
+      "ent_filter_hits@1": 0.2866288125514984,
+      "ent_filter_hits@3": 0.4300353229045868,
+      "ent_filter_hits@10": 0.5916830897331238,
+      "rel_raw_mrr": 0.39071282744407654,
+      "rel_raw_hits@1": 0.237721785902977,
+      "rel_raw_hits@3": 0.45831799507141113,
+      "rel_raw_hits@10": 0.7104031443595886,
+      "rel_filter_mrr": 0.4437440037727356,
+      "rel_filter_hits@1": 0.3160272240638733,
+      "rel_filter_hits@3": 0.4936198890209198,
+      "rel_filter_hits@10": 0.7256439924240112
+    }
+  },
+  "config": {
+    "name": "deepworld",
+    "dataset": "ICEWS05-15",
+    "data_dir": "datasets",
+    "runs_dir": "/kaggle/working/runs",
+    "device": "cuda:0",
+    "seed": 42,
+    "model": {
+      "dim": 200,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "input_dropout": 0.2,
+      "hidden_dropout": 0.2,
+      "feat_dropout": 0.2,
+      "self_loop": true,
+      "layer_norm": true,
+      "use_static": true,
+      "num_bases": 100,
+      "static_weight": 0.5,
+      "angle": 10,
+      "discount": 1
+    },
+    "train": {
+      "history_len": 10,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "grad_norm": 1.0,
+      "epochs": 40,
+      "patience": 5,
+      "task_weight": 0.7,
+      "evaluate_every": 1,
+      "select_metric": "ent_raw_mrr",
+      "resume": true,
+      "max_hours": 10.7
+    },
+    "eval": {
+      "history_len": 10,
+      "topk": 0,
+      "recurrence_fusion": false
+    },
+    "econ": {
+      "mode": "shuffled",
+      "groups": [
+        "slow",
+        "fast"
+      ],
+      "indicators": [],
+      "hidden": 64,
+      "catalogue": "configs/indicators.yaml",
+      "features_dir": "datasets/features"
+    }
+  },
+  "indicators": [
+    "wdi_gdp_growth",
+    "wdi_gdp_pc_log",
+    "wdi_population_log",
+    "wdi_inflation",
+    "wdi_unemployment",
+    "wdi_trade_gdp",
+    "wdi_fdi_gdp",
+    "wdi_military_gdp",
+    "wdi_aid_gni",
+    "weo_gdp_growth",
+    "weo_inflation",
+    "weo_current_account",
+    "imf_cpi_inflation",
+    "imf_fx_depreciation",
+    "imf_reserves_growth"
+  ]
+}

@@ -23,7 +23,12 @@ parser.add_argument("--out")
 args = parser.parse_args()
 
 groups = defaultdict(list)
-for res_path in sorted(Path(args.runs).glob("*/results.json")):
+paths = list(Path(args.runs).glob("*/results.json"))
+if Path(args.runs).resolve() == ROOT / "runs":
+    paths.extend((ROOT / "kaggle_out").glob("*/runs/*/results.json"))
+for res_path in sorted(paths):
+    if res_path.parent.name.endswith("_limited"):
+        continue  # the optimizer was resumed and the complete run is reported separately
     res = json.loads(res_path.read_text(encoding="utf-8"))
     if res["config"]["dataset"] != args.dataset or res["config"]["name"] not in ("regcn", "deepworld"):
         continue

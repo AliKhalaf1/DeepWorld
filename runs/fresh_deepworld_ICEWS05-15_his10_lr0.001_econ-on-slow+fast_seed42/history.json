@@ -1,0 +1,28 @@
+[
+  {
+    "epoch": 0,
+    "seconds": 682.9,
+    "loss_total": 58.16424831543934,
+    "loss_ent": 3.9668123441151377,
+    "loss_rel": 3.301829717396072,
+    "loss_static": 54.396930488248174,
+    "steps": 3242,
+    "gate_mean": 0.08468269636824324,
+    "valid_ent_raw_mrr": 0.44901201128959656,
+    "valid_ent_raw_hits@1": 0.33749082684516907,
+    "valid_ent_raw_hits@3": 0.5070083737373352,
+    "valid_ent_raw_hits@10": 0.6635998487472534,
+    "valid_ent_filter_mrr": 0.45834434032440186,
+    "valid_ent_filter_hits@1": 0.3514211177825928,
+    "valid_ent_filter_hits@3": 0.5122025012969971,
+    "valid_ent_filter_hits@10": 0.6653168201446533,
+    "valid_rel_raw_mrr": 0.4042159616947174,
+    "valid_rel_raw_hits@1": 0.25560450553894043,
+    "valid_rel_raw_hits@3": 0.4704548418521881,
+    "valid_rel_raw_hits@10": 0.71080082654953,
+    "valid_rel_filter_mrr": 0.45431652665138245,
+    "valid_rel_filter_hits@1": 0.33016932010650635,
+    "valid_rel_filter_hits@3": 0.503023624420166,
+    "valid_rel_filter_hits@10": 0.7227118015289307
+  }
+]

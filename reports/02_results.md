@@ -1,5 +1,7 @@
 # Report 2: Results
 
+For the later ten-epoch study, country-ID control, memory variants and hybrid predictor, see the [presentation report](study.md). This file describes the earlier economic-feature study with validation-based stopping.
+
 DeepWorld: forecasting world events with temporal graph neural networks and economic indicators.
 Ali Khalaf, Hazem Montasser. What the code does and why is in `01_modifications.md`.
 
@@ -120,17 +122,9 @@ To separate the two, we trained models from the start with the table permanently
 | ICEWS18 | +econ, shuffled table (control) | 29.16 ± 0.10 | 32.63 ± 0.05 |
 | ICEWS05-15 | RE-GCN | 38.62 ± 0.10 | 47.91 ± 0.19 |
 | ICEWS05-15 | +econ, real table | 38.91 ± 0.28 | 48.16 ± 0.15 |
-| ICEWS05-15 | +econ, shuffled table (control) | not run* | not run* |
+| ICEWS05-15 | +econ, shuffled table (control) | 38.72 ± 0.13 | 48.11 ± 0.06 |
 
-\* Started but stopped after 4 epochs, by choice, to save time. For seed 42, its validation MRR over epochs 0–3 was:
-
-| Model | Epoch 0 | Epoch 1 | Epoch 2 | Epoch 3 |
-|---|---|---|---|---|
-| shuffled control | 44.96 | 46.63 | 47.35 | 47.81 |
-| real table | 44.96 | 46.54 | 47.35 | 47.90 |
-| RE-GCN | 44.03 | 46.36 | 47.05 | 47.72 |
-
-So early in training, the control keeps pace with the real table. Without the finished runs, we cannot say whether the ICEWS05-15 gain comes from the economic content or from the country fingerprint.
+The completed [Kaggle runs](../kaggle_out/shuffled/runs/) replace the earlier partial comparison. On ICEWS05-15 the real table led the shuffled control by 0.19 multi-step MRR points. The later static country-ID control in the [follow-up](study.md) tests how much can be gained without time-varying values.
 
 On ICEWS18 the control is as good as the real table: the difference is 0.04, p = 0.59. So on ICEWS18 the economic meaning adds nothing measurable.
 - The large drop in 3a happens because the model has learned to rely on the "fingerprint".
@@ -151,7 +145,9 @@ The gate is small but not zero. Combined with the 3a drops, the economic vector 
 
 ---
 
-## 4. Ablation: slow vs fast indicators (ICEWS18)
+## 4. Slow and fast indicators
+
+### ICEWS18
 
 | Indicators | Multi-step MRR | Single-step MRR | diff vs RE-GCN (multi, p) |
 |---|---|---|---|
@@ -161,6 +157,17 @@ The gate is small but not zero. Combined with the 3a drops, the economic vector 
 | slow + fast (15) | 29.20 ± 0.02 | 32.59 ± 0.03 | +0.14 (p = 0.33) |
 
 None of the groups changes ICEWS18 results measurably. Only the full set comes out above the baseline, and only slightly.
+
+### ICEWS05-15
+
+| Indicators | Multi-step MRR | Single-step MRR | Multi-step change from RE-GCN |
+|---|---:|---:|---:|
+| None (RE-GCN) | 38.62 ± 0.10 | 47.91 ± 0.19 | — |
+| Slow | 38.88 ± 0.35 | 48.17 ± 0.06 | +0.26 |
+| Fast | 38.54 ± 0.04 | 48.09 ± 0.13 | −0.08 |
+| Slow and fast | 38.91 ± 0.28 | 48.16 ± 0.15 | +0.29 |
+
+The combined model averages 0.03 points more than slow indicators alone. See the [full table](tables_ICEWS05-15.md) and [training details](study.md) for the resumed fast-only run.
 
 ---
 
@@ -225,7 +232,7 @@ Country groups are World Bank income groups of the subject's country.
    - ICEWS05-15: +0.29 MRR multi-step, +0.25 single-step, with H@10 about +0.5. It is consistent on validation for all 3 seeds, but p ≈ 0.2 with 3 seeds.
    - ICEWS18 (10 months): no gain.
    - On ICEWS18, a control trained on the wrong countries' data does as well as the real data. There, the module helps only as a country fingerprint, not through economic meaning.
-   - On ICEWS05-15 the same control was not completed. Its first epochs follow the real-data model closely, so the gain there cannot yet be credited to the economic content.
+   - On ICEWS05-15 the real features scored 38.91 and shuffled features scored 38.72. Three seeds and a single permutation provide limited evidence about economic content.
 4. **Honest summary for the project.** Adding country-level economics to RE-GCN in a leakage-safe way is feasible.
    - It changes what the model relies on.
    - It slightly improves forecasting over an 11-year period.

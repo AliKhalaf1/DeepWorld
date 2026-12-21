@@ -1,0 +1,101 @@
+{
+  "run": "fresh_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42",
+  "best_epoch": 0,
+  "best_valid_ent_raw_mrr": 0.44901201128959656,
+  "config": {
+    "name": "fresh_deepworld",
+    "dataset": "ICEWS05-15",
+    "data_dir": "datasets",
+    "runs_dir": "runs",
+    "device": "cuda",
+    "seed": 42,
+    "model": {
+      "dim": 200,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "input_dropout": 0.2,
+      "hidden_dropout": 0.2,
+      "feat_dropout": 0.2,
+      "self_loop": true,
+      "layer_norm": true,
+      "use_static": true,
+      "num_bases": 100,
+      "static_weight": 0.5,
+      "angle": 10,
+      "discount": 1
+    },
+    "train": {
+      "history_len": 10,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "grad_norm": 1.0,
+      "epochs": 40,
+      "patience": 5,
+      "task_weight": 0.7,
+      "evaluate_every": 1,
+      "select_metric": "ent_raw_mrr"
+    },
+    "eval": {
+      "history_len": 10,
+      "topk": 0
+    },
+    "econ": {
+      "mode": "on",
+      "groups": [
+        "slow",
+        "fast"
+      ],
+      "indicators": [],
+      "hidden": 64,
+      "catalogue": "configs/indicators.yaml",
+      "features_dir": "datasets/features"
+    }
+  },
+  "indicators": [
+    "wdi_gdp_growth",
+    "wdi_gdp_pc_log",
+    "wdi_population_log",
+    "wdi_inflation",
+    "wdi_unemployment",
+    "wdi_trade_gdp",
+    "wdi_fdi_gdp",
+    "wdi_military_gdp",
+    "wdi_aid_gni",
+    "weo_gdp_growth",
+    "weo_inflation",
+    "weo_current_account",
+    "imf_cpi_inflation",
+    "imf_fx_depreciation",
+    "imf_reserves_growth"
+  ],
+  "history": [
+    {
+      "epoch": 0,
+      "seconds": 682.9,
+      "loss_total": 58.16424831543934,
+      "loss_ent": 3.9668123441151377,
+      "loss_rel": 3.301829717396072,
+      "loss_static": 54.396930488248174,
+      "steps": 3242,
+      "gate_mean": 0.08468269636824324,
+      "valid_ent_raw_mrr": 0.44901201128959656,
+      "valid_ent_raw_hits@1": 0.33749082684516907,
+      "valid_ent_raw_hits@3": 0.5070083737373352,
+      "valid_ent_raw_hits@10": 0.6635998487472534,
+      "valid_ent_filter_mrr": 0.45834434032440186,
+      "valid_ent_filter_hits@1": 0.3514211177825928,
+      "valid_ent_filter_hits@3": 0.5122025012969971,
+      "valid_ent_filter_hits@10": 0.6653168201446533,
+      "valid_rel_raw_mrr": 0.4042159616947174,
+      "valid_rel_raw_hits@1": 0.25560450553894043,
+      "valid_rel_raw_hits@3": 0.4704548418521881,
+      "valid_rel_raw_hits@10": 0.71080082654953,
+      "valid_rel_filter_mrr": 0.45431652665138245,
+      "valid_rel_filter_hits@1": 0.33016932010650635,
+      "valid_rel_filter_hits@3": 0.503023624420166,
+      "valid_rel_filter_hits@10": 0.7227118015289307
+    }
+  ],
+  "elapsed_seconds": 733.060730899917,
+  "peak_mib": 2229.24365234375
+}

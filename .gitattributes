@@ -1,0 +1,5 @@
+# Preserve the exact bytes recorded in reports/input_manifest.csv.
+datasets/features/*/entity_country.csv -text whitespace=cr-at-eol
+datasets/features/*/econ_table.json -text whitespace=cr-at-eol
+datasets/features/*/report.json -text whitespace=cr-at-eol
+datasets/features/*/econ_table.npz binary
