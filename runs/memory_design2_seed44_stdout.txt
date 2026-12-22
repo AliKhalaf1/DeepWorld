@@ -1,0 +1,20 @@
+﻿NVIDIA GeForce RTX 4060 Ti, 7075 of 8188 MiB free
+01:21:42  Frozen run D:\Projects\nn_project\deepworld\runs\deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed44 epoch 12, output D:\Projects\nn_project\deepworld\runs\graph_memory_deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast-decoder_seed44
+01:21:45  valid_baseline MRR 40.5263 in 1.06s, 5.4s elapsed, peak 317.4 MiB
+01:21:48  Cached 12 training origins, 8.7s elapsed, peak 694.6 MiB
+01:21:49  First five batches 0.173s, peak 694.6 MiB
+01:21:52  Epoch 1, filtered validation MRR 41.7338, 3.4s, peak 694.6 MiB
+01:21:55  Epoch 2, filtered validation MRR 42.0582, 3.0s, peak 694.6 MiB
+01:21:58  Epoch 3, filtered validation MRR 42.1247, 3.1s, peak 694.6 MiB
+01:22:01  Epoch 4, filtered validation MRR 42.4906, 3.0s, peak 694.6 MiB
+01:22:04  Epoch 5, filtered validation MRR 41.9186, 3.0s, peak 694.6 MiB
+01:22:07  Epoch 6, filtered validation MRR 42.3817, 3.0s, peak 694.6 MiB
+01:22:10  Epoch 7, filtered validation MRR 42.1064, 3.0s, peak 694.6 MiB
+01:22:10  Preliminary validation only, 30.8s elapsed, peak 694.6 MiB
+01:22:12  test_baseline MRR 39.4505 in 1.02s, 33.0s elapsed, peak 694.6 MiB
+01:22:14  test_memory MRR 41.0699 in 1.37s, 34.4s elapsed, peak 694.6 MiB
+01:22:15  test_baseline_raw MRR 38.5552 in 0.95s, 35.4s elapsed, peak 694.6 MiB
+01:22:16  test_memory_raw MRR 40.0749 in 1.35s, 36.7s elapsed, peak 694.6 MiB
+01:22:16  Complete baseline and memory, 36.7s elapsed, peak 694.6 MiB
+01:22:20  test_frequency MRR 41.0043 in 2.95s, 41.0s elapsed, peak 694.6 MiB
+01:22:20  Complete, 41.0s elapsed, peak 694.6 MiB

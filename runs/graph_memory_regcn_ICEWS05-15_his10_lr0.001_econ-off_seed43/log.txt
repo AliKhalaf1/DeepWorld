@@ -1,0 +1,21 @@
+01:16:21  Frozen run D:\Projects\nn_project\deepworld\runs\regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43 epoch 9, output D:\Projects\nn_project\deepworld\runs\graph_memory_regcn_ICEWS05-15_his10_lr0.001_econ-off_seed43
+01:16:23  valid_baseline MRR 39.1904 in 0.79s, 4.9s elapsed, peak 211.3 MiB
+01:16:26  Cached 12 training origins, 8.2s elapsed, peak 588.7 MiB
+01:16:27  First five batches 0.170s, peak 588.7 MiB
+01:16:30  Epoch 1, filtered validation MRR 40.6556, 2.7s, peak 588.7 MiB
+01:16:32  Epoch 2, filtered validation MRR 40.6581, 2.5s, peak 588.7 MiB
+01:16:35  Epoch 3, filtered validation MRR 40.8978, 2.5s, peak 588.7 MiB
+01:16:37  Epoch 4, filtered validation MRR 41.1773, 2.5s, peak 588.7 MiB
+01:16:40  Epoch 5, filtered validation MRR 41.1060, 2.6s, peak 588.7 MiB
+01:16:42  Epoch 6, filtered validation MRR 41.3281, 2.5s, peak 588.7 MiB
+01:16:45  Epoch 7, filtered validation MRR 41.1986, 2.6s, peak 588.7 MiB
+01:16:48  Epoch 8, filtered validation MRR 40.9154, 2.5s, peak 588.7 MiB
+01:16:50  Epoch 9, filtered validation MRR 41.1869, 2.5s, peak 588.7 MiB
+01:16:50  Preliminary validation only, 31.8s elapsed, peak 588.7 MiB
+01:16:52  test_baseline MRR 38.5787 in 0.75s, 33.5s elapsed, peak 588.7 MiB
+01:16:53  test_memory MRR 40.0753 in 1.14s, 34.7s elapsed, peak 588.7 MiB
+01:16:54  test_baseline_raw MRR 37.6769 in 0.72s, 35.4s elapsed, peak 588.7 MiB
+01:16:55  test_memory_raw MRR 39.1438 in 1.10s, 36.5s elapsed, peak 588.7 MiB
+01:16:55  Complete baseline and memory, 36.5s elapsed, peak 588.7 MiB
+01:16:59  test_frequency MRR 40.5528 in 2.60s, 40.5s elapsed, peak 588.7 MiB
+01:16:59  Complete, 40.5s elapsed, peak 588.7 MiB

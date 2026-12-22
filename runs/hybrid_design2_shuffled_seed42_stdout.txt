@@ -1,0 +1,4 @@
+﻿42 frequency valid 0.5
+42 hybrid valid 0.2
+42 frequency test 0.5
+42 hybrid test 0.2

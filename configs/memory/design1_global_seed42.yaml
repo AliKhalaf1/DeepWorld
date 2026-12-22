@@ -1,0 +1,21 @@
+# Global memory (also uses economic similarity between countries) on our own frozen backbone (design1, seed 42).
+backbone: runs/deepworld_ICEWS05-15_his10_lr0.001_econ-on-slow+fast_seed42
+seed: 42
+backbone_mode: "on"
+memory_econ: true
+budget_seconds: 1800
+cutoffs: 12
+horizon_days: 370
+examples_per_cutoff: 8192
+events: 32
+attention:
+  dim: 64
+  heads: 2
+  dropout: 0.1
+batch_size: 256
+epochs: 10
+patience: 3
+lr: 0.001
+weight_decay: 1.0e-5
+grad_norm: 1.0
+compare_frequency: true

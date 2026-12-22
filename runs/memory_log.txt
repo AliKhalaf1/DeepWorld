@@ -1,0 +1,47 @@
+2026-12-22T01:11:59 start design2 seed42 memory
+2026-12-22T01:12:02 memory exit 1; start hybrid
+2026-12-22T01:12:04 hybrid exit 1
+2026-12-22T01:12:18 start design2 seed42 memory (retry, quoted mode)
+2026-12-22T01:13:06 memory exit 0
+2026-12-22T01:14:18 hybrid exit 0
+2026-12-22T01:14:37 start regcn seed42 memory
+2026-12-22T01:15:16 memory exit 0
+2026-12-22T01:16:18 hybrid exit 0
+2026-12-22T01:16:18 start regcn seed43 memory
+2026-12-22T01:16:59 memory exit 0
+2026-12-22T01:18:01 hybrid exit 0
+2026-12-22T01:18:01 start regcn seed44 memory
+2026-12-22T01:18:42 memory exit 0
+2026-12-22T01:19:45 hybrid exit 0
+2026-12-22T01:19:45 start design2 seed43 memory
+2026-12-22T01:20:31 memory exit 0
+2026-12-22T01:21:39 hybrid exit 0
+2026-12-22T01:21:39 start design2 seed44 memory
+2026-12-22T01:22:21 memory exit 0
+2026-12-22T01:23:30 hybrid exit 0
+2026-12-22T01:23:30 start design2_shuffled seed42 memory
+2026-12-22T01:24:15 memory exit 0
+2026-12-22T01:25:22 hybrid exit 0
+2026-12-22T01:25:22 start design2_shuffled seed43 memory
+2026-12-22T01:26:04 memory exit 0
+2026-12-22T01:27:14 hybrid exit 0
+2026-12-22T01:27:14 start design2_shuffled seed44 memory
+2026-12-22T01:28:01 memory exit 0
+2026-12-22T01:29:09 hybrid exit 0
+2026-12-22T01:29:09 ALL DONE
+2026-12-22T02:06:12 start design1 seed42 graph memory
+2026-12-22T02:06:52 memory exit 0
+2026-12-22T02:07:52 hybrid exit 0
+2026-12-22T02:07:52 start design1 seed42 global memory (economic similarity)
+2026-12-22T02:08:31 global memory exit 0
+2026-12-22T02:08:31 start design1 seed43 graph memory
+2026-12-22T02:09:13 memory exit 0
+2026-12-22T02:10:17 hybrid exit 0
+2026-12-22T02:10:17 start design1 seed43 global memory (economic similarity)
+2026-12-22T02:11:01 global memory exit 0
+2026-12-22T02:11:01 start design1 seed44 graph memory
+2026-12-22T02:11:47 memory exit 0
+2026-12-22T02:12:51 hybrid exit 0
+2026-12-22T02:12:51 start design1 seed44 global memory (economic similarity)
+2026-12-22T02:13:35 global memory exit 0
+2026-12-22T02:13:35 DESIGN 1 DONE
